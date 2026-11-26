@@ -6,6 +6,7 @@ Debug/**/*.cyclo
 Debug/*.elf
 Debug/*.map
 Debug/*.list
+!Debug/objects.list
 Debug/*.bin
 Debug/*.hex
 Debug/st-link_gdbserver_log.txt
