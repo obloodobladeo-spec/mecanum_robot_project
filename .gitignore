@@ -1,0 +1,14 @@
+# CubeIDE 빌드 결과물 (makefile류는 CLI 빌드용으로 남긴다)
+Debug/**/*.o
+Debug/**/*.d
+Debug/**/*.su
+Debug/**/*.cyclo
+Debug/*.elf
+Debug/*.map
+Debug/*.list
+Debug/*.bin
+Debug/*.hex
+Debug/st-link_gdbserver_log.txt
+Release/
+.metadata/
+*.launch.bak
