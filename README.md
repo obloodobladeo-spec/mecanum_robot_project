@@ -5,6 +5,8 @@
 ## 하드웨어
 - NUCLEO-F446RE, MDD10A 2개(뒤 바퀴용 기존 1개 + 앞 바퀴용 추가 1개), JGB37-520 12V 178RPM 모터 4개, 메카넘 휠 4개
 - 알루미늄 섀시와 브라켓
+- BNO085 IMU (I2C). 펌웨어는 Game Rotation Vector + 보정 자이로만 켠다(`imu_app.c`) → 가속도+자이로 6축 융합, 지자기 미사용. yaw는 전원 켤 때 0인 상대값
+- STM32 HAT (만능기판 120 × 80 mm, Nucleo 아래에 꽂음, 2026-12-07 납땜) — 아래 "STM32 HAT" 절
 
 ## 핀 배치 (2026-11-25, 역할별로 헤더 핀이 붙도록 배치)
 엔코더 선 색: 파랑 3.3 V, 검정 GND, **초록 A, 노랑 B** (구 차체 학습 노트 기록).
@@ -28,7 +30,13 @@
 - 엔코더 입력 핀은 모두 5 V 신호를 받아도 된다.
 - 2026-12-07: 엔코더 입력 8핀(PA0·PA1·PA6·PA7·PA8·PA9·PB6·PB7)을 내부 풀업(`GPIO_PULLUP`, 약 40 kΩ)으로 바꿨다(이전 `GPIO_NOPULL`). 엔코더가 빠지면 핀이 떠서 60 Hz 잡음을 엔코더로 세는 현상(바퀴당 약 24 mm/s)이 HAT만 꽂은 상태에서 확인됐기 때문. `.ioc`에도 같이 반영. HAT는 엔코더를 3.3 V로 공급한다.
 
-## 현재 단계 (2026-11-26)
+## 현재 단계 (2026-12-07)
+- STM32 HAT 납땜 완료, Nucleo에 꽂음. 엔코더·IMU·MDD10A는 아직 HAT에 연결하지 않았다.
+  - HAT만 꽂은 상태(풀업 변경 전 펌웨어): MCU 리셋 없이 동작 → 3V3–GND 직접 합선은 없음. 엔코더 핀이 떠서 60 Hz 잡음을 바퀴당 약 24 mm/s로 셈. HAT를 빼면 0.
+  - 그래서 엔코더 입력을 내부 풀업으로 바꿈(커밋 `dd92e59`). **빌드만 확인, 보드 업로드·실기 확인 전.**
+  - 남은 확인: 멀티미터 통전(이웃 핀 합선, 선마다 양 끝), 엔코더 손 돌리기(`robot_ros2_ws/tools/enc_check.py`), IMU `IS=1`, 그다음 MDD10A 연결 후 모터 구동.
+
+### 2026-11-26 상태
 - **메카넘 역기구학 동작 확인.** 명령 `V=<mm/s> VY=<mm/s> W=<mrad/s>` (VY 왼쪽 +, 생략하면 0). 기존 `V= W=`도 받는다.
   - 바퀴 목표: `FL = V - VY - kW`, `FR = V + VY + kW`, `RL = V + VY - kW`, `RR = V - VY + kW`, k = (윤거 + 앞뒤 간격)/2 = 175.95 mm
   - odometry: 바퀴 4개 순기구학으로 X, Y, 회전을 함께 적분한다.
@@ -42,6 +50,24 @@
 - 시험 기록 도구: `robot_ros2_ws/tools/mecanum_log_test.py` (`cross`/`square`/`circle`/`rotate`/`spin`). 명령, 바퀴 4개 엔코더(SWD), telemetry를 50 ms마다 `tools/logs/mecanum_*.csv`로 남긴다.
 - `robot_ros2_ws/tools`의 `fw_symbols.py`, `swd_param.py`는 구 펌웨어 기준이다(`motor1`/`motor2`, `board_practice` 경로). 이 펌웨어에는 아직 쓸 수 없다.
 - ROS 쪽 미반영: 브리지 `wheel_track_m`은 0.3519(= 217.4 + 134.5 mm)여야 회전 속도가 맞는다. `cmd_vel.linear.y` → `VY` 전송, `INTERFACES.md` 갱신 필요.
+
+## STM32 HAT (2026-12-07 납땜)
+Nucleo 아래에 꽂는 만능기판(2.54 mm, 42열 × 30행). 윗면(Nucleo 쪽)에 암 헤더·XH2.54 몸체, 아랫면(로봇 판 쪽)에서 모두 납땜. 헤더는 CN7 = 9·10열, CN10 = 33·34열, 핀 1이 6행. 설계 파일과 배선 계산은 로컬 `~/robot_hardware_design/stm32_hat_20261127/` (`hat_layouts_under.json` 'under', 페이지 `stm32_hat_under.html`).
+
+| 커넥터 (XH2.54) | 위치 | 핀 순서 (1번부터) |
+|---|---|---|
+| 엔코더 FL | 왼쪽, 2~5행 | 3V3, GND, A PA8, B PA9 |
+| 엔코더 RL | 왼쪽, 16~19행 | 3V3, GND, A PA0, B PA1 |
+| 뒤 MDD10A | 왼쪽, 24~28행 | PWM2 PC9, PWM1 PC8, DIR2 PC1, DIR1 PC0, GND |
+| 앞 MDD10A | 아래, 27행 24~28열 | DIR2 PC3, DIR1 PC2, PWM2 PB15, PWM1 PB14, GND |
+| 엔코더 FR | 오른쪽, 2~5행 | 3V3, GND, A PB6, B PB7 |
+| IMU | 오른쪽, 7~12행 | INT PC6, RST PC5, SCL PB8, SDA PB9, 3V3, GND |
+| 엔코더 RR | 오른쪽, 16~19행 | 3V3, GND, A PA6, B PA7 |
+
+- 전원 레일(아랫면 맨선): 1·42열 3V3(CN7-16에서), 7·36열 GND(CN7-20, CN10-20에서). 엔코더·IMU는 3.3 V로 공급한다.
+- 엔코더 선 색(파랑 3.3 V, 검정 GND, 초록 A, 노랑 B)을 위 순서에 맞춰 커넥터를 만든다. FL은 초록/노랑이 반대(아래 배선 변경 기록).
+- 디커플링 콘덴서(엔코더·IMU 100 nF, CN7-16/20 10 µF)는 설계에만 있고 달지 않았다. 엔코더 튐·IMU 끊김이 보이면 추가.
+- 실물 확인 필요: Nucleo 기판 끝이 HAT 26행 안쪽인지(앞 MDD10A 커넥터와 간섭), 헤더 열 맞춤, 로봇 판과 간격.
 
 ## 배선 변경 기록 (2026-11-25)
 - FL 엔코더 초록/노랑을 서로 바꿨다(손으로 앞으로 돌렸을 때 음수였음).
