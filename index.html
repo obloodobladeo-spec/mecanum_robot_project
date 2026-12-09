@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메카넘 로봇 프로젝트 로드맵</title>
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1f2328; --muted: #656d76; --line: #d8dee4;
+    --card: #ffffff; --accent: #0b6bcb; --code: #f3f4f6;
+    --ok: #1a7f37; --warn: #9a6700; --todo: #656d76; --test: #8250df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e6e8eb; --muted: #9aa4af; --line: #2d333b;
+      --card: #161a20; --accent: #58a6ff; --code: #1c2128;
+      --ok: #3fb950; --warn: #d29922; --todo: #9aa4af; --test: #bc8cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.65 -apple-system, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 16px;
+    border-right: 1px solid var(--line); font-size: 14px; }
+  nav .brand { font-weight: 700; margin-bottom: 14px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 3px 6px; border-radius: 6px; }
+  nav a:hover { color: var(--fg); background: var(--code); }
+  nav .progress { margin-top: 18px; font-size: 13px; color: var(--muted); }
+  nav .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  nav .bar > div { height: 100%; width: 0; background: var(--ok); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  header.hero { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 8px; }
+  header.hero .kicker { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+  h1 { font-size: 28px; margin: 6px 0 4px; }
+  h2 { font-size: 21px; margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p, li { max-width: 70ch; }
+  .sub { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 6px; font-size: 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--code); font-weight: 600; }
+  .tablewrap { overflow-x: auto; }
+  pre { background: var(--code); padding: 14px 16px; border-radius: 8px; overflow-x: auto;
+    font: 13px/1.5 ui-monospace, "SFMono-Regular", "D2Coding", Menlo, Consolas, monospace; }
+  code { font-family: ui-monospace, "SFMono-Regular", "D2Coding", Menlo, Consolas, monospace;
+    background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre code { background: none; padding: 0; }
+  .callout { border-left: 3px solid var(--accent); background: var(--card); padding: 10px 14px; margin: 14px 0;
+    border-radius: 0 6px 6px 0; }
+  .s { font-weight: 600; white-space: nowrap; }
+  .s.ok { color: var(--ok); } .s.warn { color: var(--warn); } .s.todo { color: var(--todo); } .s.test { color: var(--test); }
+  td.chk { text-align: center; width: 36px; }
+  .gate td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .legend span { margin-right: 14px; }
+  button { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--card); color: var(--fg); cursor: pointer; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">메카넘 로봇 로드맵</div>
+  <a href="#principles">0. 원칙</a>
+  <a href="#hardware">1. 하드웨어 구성</a>
+  <a href="#graph">2. 노드 그래프</a>
+  <a href="#flow">3. 작업 흐름과 게이트</a>
+  <a href="#stages">4. 단계표</a>
+  <a href="#board">5. 지금 작업판</a>
+  <a href="#values">6. 값 확정 표</a>
+  <a href="#habits">7. 점검 습관</a>
+  <a href="#repo">8. 저장소 구조</a>
+  <div class="progress">
+    진행 <span id="progText">0 / 0</span>
+    <div class="bar"><div id="progBar"></div></div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">00 · 프로젝트 로드맵 · 2026-12-09 기준</div>
+  <h1>4륜 메카넘 로봇 — ROS 2 자율주행 구성</h1>
+  <div class="sub">NUCLEO-F446RE + Jetson Orin Nano + ROS 2 Humble · C1 LiDAR · BNO085</div>
+</header>
+
+<p>펌웨어 소스는 이 저장소의 <code>main</code> 브랜치에 있고, 이 페이지는 <code>gh-pages</code> 브랜치에 따로 둔다.
+상태 표시는 실제로 확인한 것만 완료로 적는다.</p>
+
+<h2 id="principles">0. 원칙</h2>
+<ol>
+  <li>순서대로 진행한다. <b>실측 게이트(G)</b>를 통과하기 전에는 SLAM·Nav2를 정식 단계로 올리지 않는다.</li>
+  <li>펌웨어 업로드와 모터 구동 같은 하드웨어 상태 변경은 사용자가 하거나 승인한 경우에만 한다.</li>
+  <li>시험용 설정(<code>slam_test_tmp</code>)은 정식 단계와 분리한다. 정식 반영은 따로 결정한다.</li>
+  <li>측정하지 않은 값은 측정값처럼 쓰지 않는다. 값의 상태는 <a href="#values">§6 표기</a>를 따른다.</li>
+  <li>세부 검토는 문제가 생겼을 때 한다.</li>
+  <li>다른 작업 공간을 수정하기 전에 백업한다.</li>
+</ol>
+
+<h2 id="hardware">1. 하드웨어 구성</h2>
+<div class="tablewrap"><table>
+  <tr><th>구분</th><th>부품</th><th>역할</th></tr>
+  <tr><td>MCU</td><td>NUCLEO-F446RE + 자작 HAT</td><td>모터 PI 제어, 엔코더 적분, 메카넘 기구학, IMU 읽기, telemetry</td></tr>
+  <tr><td>모터 드라이버</td><td>MDD10A × 2</td><td>4개 모터 PWM/DIR 구동</td></tr>
+  <tr><td>모터</td><td>JGB37-520 × 4 (엔코더 내장) + 메카넘 휠</td><td>전후·좌우·대각·회전 이동</td></tr>
+  <tr><td>IMU</td><td>BNO085 (I2C, Game Rotation Vector)</td><td>yaw, 각속도</td></tr>
+  <tr><td>LiDAR</td><td>Slamtec C1 (뒤 방향 장착, yaw 180°)</td><td><code>/scan</code></td></tr>
+  <tr><td>상위 컴퓨터</td><td>Jetson Orin Nano + Waveshare UPS (C), Samsung 40T 21700 × 3</td><td>ROS 2 노드, 브리지</td></tr>
+  <tr><td>주행 전원</td><td>3S 배터리 (1층 트레이), 퓨즈 15 A, LED 로커 스위치, 충전 XT60, 밸런스 연장선</td><td>모터 전원 (배선 진행 중)</td></tr>
+  <tr><td>카메라</td><td>보류 (Orbbec Astra Pro 유력)</td><td>사람 인식, LiDAR 평면 밖 장애물</td></tr>
+</table></div>
+
+<h2 id="graph">2. 노드 그래프</h2>
+<pre><code>[센서/구동]                 [추정]                  [계획/감독]              [제어]
+C1 LiDAR ── /scan ───────┬─&gt; slam_toolbox ─ /map ─&gt; Nav2 (holonomic) ─ /cmd_vel ─┐
+BNO085 ─┐                │      ▲                    ▲                           │
+엔코더×4 ┼─ STM32 ─ serial ─&gt; motor_bridge ─ /odom ─&gt; EKF ─ odom→base_link        │
+MDD10A×2┘    ▲            └ /imu/data ──────────────┘                            │
+             └──────────── V= W= VY= ◄───────────────────────────────────────────┘
+카메라(예정) ─ /image, /depth ─&gt; 사람 인식(YOLO) ─ /person ─&gt; 따라가기 / 회피
+UPS INA219 ─ ups_monitor ─ (저전압 시 정지·종료)</code></pre>
+
+<div class="tablewrap"><table>
+  <tr><th>기능</th><th>ROS 2 구성</th><th>데이터</th><th>단계</th></tr>
+  <tr><td>바퀴 구동·적분</td><td>STM32 펌웨어 + <code>motor_bridge</code></td><td><code>V W VY</code> 명령, telemetry</td><td>F, R3</td></tr>
+  <tr><td>자세</td><td>BNO085 → <code>/imu/data</code></td><td>quaternion, gyro</td><td>F5, R5</td></tr>
+  <tr><td>위치 추정</td><td><code>robot_localization</code> EKF</td><td><code>/odom</code>, <code>/imu/data</code></td><td>R5</td></tr>
+  <tr><td>지도</td><td><code>slam_toolbox</code></td><td><code>/scan</code>, <code>/map</code></td><td>S1</td></tr>
+  <tr><td>이동 계획</td><td>Nav2</td><td><code>/map</code>, costmap, <code>/cmd_vel</code></td><td>S2</td></tr>
+  <tr><td>탐사</td><td>frontier (Nav2 기반)</td><td><code>/map</code></td><td>S3</td></tr>
+  <tr><td>사람 인식</td><td>카메라 + YOLO</td><td><code>/image</code>, <code>/depth</code></td><td>C</td></tr>
+  <tr><td>전원 감시</td><td><code>ups_monitor</code></td><td>INA219 I2C</td><td>H3</td></tr>
+</table></div>
+
+<h3>STM32 ↔ 브리지 serial 형식</h3>
+<pre><code>명령      V=&lt;mm/s&gt; W=&lt;mrad/s&gt; VY=&lt;mm/s&gt;
+telemetry L R X Y A T N H VY IS [QX QY QZ QW GX GY GZ QA GA]   (10 Hz)</code></pre>
+<p class="sub">ROS 쪽 <code>motor_bridge</code>는 아직 VY를 지원하지 않는다(R3). 형식 변경은 <code>INTERFACES.md</code> 승인 후 반영한다.</p>
+
+<h2 id="flow">3. 작업 흐름과 게이트</h2>
+<pre><code>펌웨어   F1─F2─F3─F4─F5─F6 ✅ ─────────────┐
+하드웨어 H1 ✅─H2─H3 ──────────────────────┼─&gt; G (실측 게이트) ─&gt; S1 ─&gt; S2 ─&gt; S3 ─&gt; A (자율)
+ROS      R1 ✅─R2─R3─R4─R5 (R6 ✅) ────────┘                          ▲
+카메라                                      C1─C2─C3─C4 ──────────────┘</code></pre>
+<ul>
+  <li>펌웨어 흐름은 거의 끝났다. 지금 병목은 <b>하드웨어(전원)와 ROS 정식 반영</b>이다.</li>
+  <li>카메라 흐름은 S1 이후 아무 때나 병행할 수 있다.</li>
+</ul>
+
+<h2 id="stages">4. 단계표</h2>
+<p class="legend sub">
+  <span class="s ok">✅ 완료</span><span class="s warn">⚠ 문제 있음</span><span class="s test">🔸 시험만 됨</span><span class="s todo">⏳ 예정</span>
+  · 체크 상자는 이 브라우저에만 저장된다.
+</p>
+<div class="tablewrap"><table id="stageTable">
+  <tr><th>✓</th><th>ID</th><th>단계</th><th>끝나면 할 수 있는 것</th><th>상태</th></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="F1"></td><td>F1</td><td>엔코더 4개 + 풀업</td><td>바퀴별 방향·속도 확인</td><td><span class="s ok">✅</span> 풀업, 왼쪽 A/B 교체 완료</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="F2"></td><td>F2</td><td>모터 4개 PI 제어</td><td>바퀴 속도 제어</td><td><span class="s ok">✅</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="F3"></td><td>F3</td><td>메카넘 기구학 <code>V W VY</code></td><td>전후·좌우·대각·회전</td><td><span class="s ok">✅</span> 회전 반경 k 175.95, IMU 대비 0.27% 차이</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="F4"></td><td>F4</td><td>heading hold</td><td>직진·횡이동 방향 유지</td><td><span class="s warn">⚠</span> 오른쪽 횡이동 보정량이 큼</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="F5"></td><td>F5</td><td>BNO085 IMU</td><td>yaw·gyro telemetry</td><td><span class="s ok">✅</span> SCL 단선 수리 후</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="F6"></td><td>F6</td><td>telemetry 형식</td><td>브리지로 상태 전달</td><td><span class="s ok">✅</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="H1"></td><td>H1</td><td>STM32 HAT</td><td>커넥터 정리</td><td><span class="s ok">✅</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="H2"></td><td>H2</td><td>전원 배선: 퓨즈, 스위치, 충전 XT60, 밸런스 연장선, 트레이 고정</td><td>배터리 탑재로 단독 주행</td><td><span class="s todo">⏳</span> 부품 구매 중</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="H3"></td><td>H3</td><td>UPS I2C → 젯슨 버스 7 + <code>ups_monitor</code> 서비스</td><td>저전압 자동 종료, SLAM 젯슨 이전</td><td><span class="s todo">⏳</span> 배선 필요</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="R1"></td><td>R1</td><td>젯슨 설정, udev <code>/dev/stm32</code> <code>/dev/lidar</code></td><td>장치 이름 고정</td><td><span class="s ok">✅</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="R2"></td><td>R2</td><td>네트워크와 DDS</td><td>노트북↔젯슨 토픽 안정</td><td><span class="s warn">⚠</span> 핫스팟 + peers XML(시험용)만</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="R3"></td><td>R3</td><td><code>motor_bridge</code> VY 지원</td><td><code>/cmd_vel</code> linear.y 사용</td><td><span class="s todo">⏳</span> <code>INTERFACES.md</code> 승인 필요</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="R4"></td><td>R4</td><td>URDF를 메카넘 차체로 갱신</td><td>TF·footprint 정확</td><td><span class="s todo">⏳</span> 지금 URDF는 이전 2륜 차체</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="R5"></td><td>R5</td><td>EKF에 vy 반영</td><td>횡이동 odom</td><td><span class="s todo">⏳</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="R6"></td><td>R6</td><td>C1 LiDAR</td><td><code>/scan</code></td><td><span class="s ok">✅</span> 뒤 방향, yaw 약 180°</td></tr>
+  <tr class="gate"><td class="chk"><input type="checkbox" data-id="G"></td><td><b>G</b></td><td><b>실측 게이트</b>: 바퀴 둘레, 횡이동 배율, FL/RR 미끄러짐, LiDAR 위치, IMU 위치</td><td>지도 휘어짐 방지</td><td><span class="s todo">⏳</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="S1"></td><td>S1</td><td>정식 SLAM bringup</td><td>지도 생성·저장</td><td><span class="s test">🔸</span> 시험만 됨 (노트북 실행)</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="S2"></td><td>S2</td><td>Nav2 holonomic</td><td>목표점 이동</td><td><span class="s todo">⏳</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="S3"></td><td>S3</td><td>Nav2 기반 frontier 탐사</td><td>자동 지도 작성</td><td><span class="s test">🔸</span> 반응형 시험만 됨</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="C1"></td><td>C1</td><td>카메라 선택</td><td>—</td><td><span class="s todo">⏳</span> 보류 (Astra Pro 유력)</td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="C2"></td><td>C2</td><td>드라이버·장착·TF</td><td><code>/image</code> <code>/depth</code></td><td><span class="s todo">⏳</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="C3"></td><td>C3</td><td>YOLO 사람 인식</td><td><code>/person</code></td><td><span class="s todo">⏳</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="C4"></td><td>C4</td><td>깊이 → costmap</td><td>LiDAR 평면 밖 장애물 회피</td><td><span class="s todo">⏳</span></td></tr>
+  <tr><td class="chk"><input type="checkbox" data-id="A"></td><td>A</td><td>통합 자율주행</td><td>탐사 + 사람 대응</td><td><span class="s todo">⏳</span></td></tr>
+</table></div>
+<p><button id="resetBtn">체크 초기화</button></p>
+
+<h2 id="board">5. 지금 작업판 — 막혔을 때 할 수 있는 것</h2>
+<div class="tablewrap"><table>
+  <tr><th>지금 상황</th><th>막히는 이유</th><th>그동안 할 수 있는 것</th></tr>
+  <tr><td>전원 부품 배송 대기</td><td>H2 못 함 → 배터리 단독 주행 불가</td><td>R3·R4 코드 작업(테이블 위), 게이트 측정 계획</td></tr>
+  <tr><td>UPS I2C 미연결</td><td>H3 못 함 → SLAM을 노트북에서 돌림</td><td>노트북 SLAM으로 S1 시험 계속</td></tr>
+  <tr><td><code>INTERFACES.md</code> 미승인</td><td>R3 정식 반영 못 함</td><td>VY 형식 초안 작성 후 승인 요청</td></tr>
+  <tr><td>집 와이파이와 핫스팟 혼용</td><td>R2 불안정</td><td>젯슨 네트워크 고정 방식 결정</td></tr>
+  <tr><td>카메라 미구매</td><td>C 흐름 정지</td><td>YOLO를 노트북 웹캠으로 미리 시험</td></tr>
+</table></div>
+
+<h2 id="values">6. 값 확정 표</h2>
+<div class="tablewrap"><table>
+  <tr><th>표기</th><th>뜻</th></tr>
+  <tr><td><code>EMPTY</code></td><td>아직 정하지 않음</td></tr>
+  <tr><td><code>NOMINAL(출처)</code></td><td>사양이나 추정에서 온 임시값</td></tr>
+  <tr><td><code>MEASURED(날짜, 방법)</code></td><td>실측값</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+  <tr><th>항목</th><th>현재 값</th><th>상태</th><th>확정 시점</th></tr>
+  <tr><td>엔코더 CPR</td><td>약 2474</td><td><code>NOMINAL(모터 사양)</code></td><td>G</td></tr>
+  <tr><td>바퀴 둘레</td><td>251.3 mm</td><td><code>NOMINAL(지름 80 mm)</code></td><td>G (바닥 직진 실측)</td></tr>
+  <tr><td>회전 반경 k</td><td>175.95</td><td><code>MEASURED(2026-12-08, IMU 360° 비교)</code></td><td>✅</td></tr>
+  <tr><td>횡이동 배율</td><td>—</td><td><code>EMPTY</code></td><td>G</td></tr>
+  <tr><td>IMU yaw 배율</td><td>1.0053</td><td><code>MEASURED(2026-11-22, 이전 차체)</code></td><td>G에서 재확인</td></tr>
+  <tr><td>LiDAR yaw</td><td>180°</td><td><code>MEASURED(스캔 매칭, 약 178°)</code></td><td>✅</td></tr>
+  <tr><td>LiDAR 위치 xyz</td><td>0.05 / 0 / 0.15 m</td><td><code>NOMINAL(시험용 추정)</code></td><td>G</td></tr>
+  <tr><td>IMU 위치</td><td>—</td><td><code>EMPTY</code> (메카넘 차체 기준)</td><td>G</td></tr>
+  <tr><td>Nav2 footprint</td><td>—</td><td><code>EMPTY</code> (이전 차체 값은 무효)</td><td>R4</td></tr>
+  <tr><td>젯슨 배터리 경고·종료</td><td>10.8 V / 10.5 V (30 s)</td><td><code>NOMINAL(3S 일반 기준)</code></td><td>H3</td></tr>
+  <tr><td>주행 배터리 퓨즈</td><td>15 A</td><td><code>NOMINAL</code></td><td>H2</td></tr>
+</table></div>
+<div class="callout">대각선 주행에서 FL·RR 바퀴가 미끄러진다. 강체 차체에서 대각선 하중이 고르지 않을 때 나타나는 증상으로 추정하며, 게이트(G)에서 모서리 누르기·종이 당기기 시험으로 확인한다.</div>
+
+<h2 id="habits">7. 점검 습관</h2>
+<pre><code>python3 tools/enc_check.py /dev/stm32        # 바퀴 방향·엔코더 확인 (하드웨어를 만진 뒤 매번)
+ros2 node list &amp;&amp; ros2 topic list
+ros2 topic hz /scan /odom /imu/data
+ros2 run tf2_tools view_frames               # TF 트리
+ros2 bag record /scan /odom /imu/data /tf    # 주행 시험마다 기록</code></pre>
+<ul>
+  <li>주행 스크립트에는 바퀴 부호와 속도 이상 시 정지 조건을 넣는다.</li>
+  <li>원격으로 노드를 띄울 때는 <code>setsid nohup ... &lt; /dev/null &amp;</code>로 띄워 ssh 종료와 분리한다.</li>
+</ul>
+
+<h2 id="repo">8. 저장소 구조</h2>
+<div class="tablewrap"><table>
+  <tr><th>위치</th><th>내용</th></tr>
+  <tr><td><code>mecanum_robot_project</code> · <code>main</code></td><td>STM32 펌웨어 (F)</td></tr>
+  <tr><td><code>mecanum_robot_project</code> · <code>gh-pages</code></td><td>이 로드맵 페이지</td></tr>
+  <tr><td><code>robot_ros2_ws/src</code></td><td><code>motor_bridge</code>, <code>robot_description</code>, <code>sllidar_ros2</code> (R, S)</td></tr>
+  <tr><td><code>robot_ros2_ws/tools</code></td><td>시험 스크립트 (<code>enc_check</code>, <code>diag</code>, <code>spin_imu</code>, <code>mecanum_log_test</code>)</td></tr>
+  <tr><td><code>robot_project/*.md</code></td><td><code>INTERFACES</code> <code>BOM</code> <code>DECISIONS</code> <code>ROADMAP</code> (공유 계약)</td></tr>
+  <tr><td><code>slam_test_tmp</code></td><td>시험 전용, 정식 단계 아님</td></tr>
+</table></div>
+
+<div class="callout"><b>다음 순서:</b> H2(전원 배선) → H3(UPS) → G(실측) → R3·R4·R5 → S1.
+부품을 기다리는 동안에는 R3(VY 인터페이스 초안)과 R4(URDF)를 먼저 진행할 수 있다.</div>
+
+<footer>마지막 갱신 2026-12-09</footer>
+</main>
+</div>
+
+<script>
+  const KEY = "mecanum-roadmap-progress";
+  const boxes = [...document.querySelectorAll('#stageTable input[type=checkbox]')];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  function update() {
+    const done = boxes.filter(b => b.checked).length;
+    document.getElementById("progText").textContent = done + " / " + boxes.length;
+    document.getElementById("progBar").style.width = (100 * done / boxes.length) + "%";
+  }
+  boxes.forEach(b => {
+    b.checked = !!saved[b.dataset.id];
+    b.addEventListener("change", () => {
+      saved[b.dataset.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    saved = {}; boxes.forEach(b => b.checked = false);
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    update();
+  });
+  update();
+</script>
+</body>
+</html>
