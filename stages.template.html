@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단계 — 메카넘 로봇 프로젝트</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1f2328; --muted: #656d76; --line: #d8dee4;
+    --card: #ffffff; --accent: #0b6bcb; --code: #f3f4f6; --active: #e7f0fb;
+    --ok: #1a7f37; --warn: #9a6700; --todo: #656d76; --test: #8250df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e6e8eb; --muted: #9aa4af; --line: #2d333b;
+      --card: #161a20; --accent: #58a6ff; --code: #1c2128; --active: #1b2a3d;
+      --ok: #3fb950; --warn: #d29922; --todo: #9aa4af; --test: #bc8cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.65 -apple-system, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+  .topbar { display: flex; gap: 18px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  .topbar .brand { font-weight: 700; }
+  .topbar a { color: var(--muted); text-decoration: none; }
+  .topbar a.on { color: var(--fg); font-weight: 600; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+  aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 10px 40px;
+    border-right: 1px solid var(--line); font-size: 14px; }
+  aside ul { list-style: none; margin: 0; padding: 0; }
+  aside .lvl2 { padding-left: 14px; margin: 2px 0 8px; }
+  aside .lvl3 { padding-left: 18px; margin: 2px 0 4px; }
+  .node { display: flex; align-items: baseline; gap: 6px; padding: 4px 8px; border-radius: 6px;
+    color: var(--fg); text-decoration: none; }
+  .node:hover { background: var(--code); }
+  .node.active { background: var(--active); font-weight: 600; }
+  .cat-node { font-weight: 700; font-size: 15px; margin-top: 4px; }
+  .cat-node .csub2 { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .caret { display: inline-block; width: 12px; color: var(--muted); transition: transform .15s; }
+  .open > .cat-node .caret { transform: rotate(90deg); }
+  .issue-node { color: var(--muted); font-size: 13px; }
+  .cnt { margin-left: auto; font-size: 11px; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 10px; padding: 0 6px; font-weight: 400; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; background: var(--todo); }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.test { background: var(--test); }
+  main { padding: 26px 40px 80px; min-width: 0; }
+  h1 { font-size: 26px; margin: 4px 0 8px; }
+  h2 { font-size: 22px; margin: 4px 0 4px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h4 { font-size: 14px; margin: 14px 0 6px; }
+  p, li, dd { max-width: 78ch; }
+  .sub { color: var(--muted); font-weight: 400; }
+  .crumb { color: var(--muted); font-size: 13px; }
+  .crumb a { color: var(--muted); }
+  .date { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+  .badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor;
+    vertical-align: middle; white-space: nowrap; }
+  .badge.ok { color: var(--ok); } .badge.warn { color: var(--warn); } .badge.todo { color: var(--todo); } .badge.test { color: var(--test); }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0;
+    font: 13px/1.5 ui-monospace, "SFMono-Regular", "D2Coding", Menlo, Consolas, monospace; }
+  code { font-family: ui-monospace, "SFMono-Regular", "D2Coding", Menlo, Consolas, monospace;
+    background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre code, pre code.hljs { background: none; padding: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--card);
+    color: var(--fg); text-decoration: none; }
+  .card:hover { border-color: var(--accent); }
+  .ctitle { font-weight: 700; font-size: 18px; }
+  .csub { color: var(--muted); font-size: 13px; }
+  .cmeta { margin-top: 8px; font-size: 13px; }
+  .issuelist { padding-left: 0; list-style: none; }
+  .issuelist li { margin: 4px 0; }
+  dl.issue { display: grid; grid-template-columns: 56px 1fr; gap: 8px 12px; margin-top: 16px; }
+  dl.issue dt { font-weight: 700; color: var(--muted); }
+  dl.issue dd { margin: 0; }
+  .codeblock { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 14px 0; background: var(--card); }
+  .codehead { font-size: 15px; }
+  .by { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; margin-left: 6px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); }
+  .codetools { text-align: right; }
+  button.copy { font: inherit; font-size: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--card); color: var(--fg); cursor: pointer; }
+  details pre { max-height: 75vh; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 18px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">메카넘 로봇</span>
+  <a href="index.html">로드맵</a>
+  <a href="stages.html" class="on">단계</a>
+</div>
+<div class="layout">
+<aside>
+  <ul class="lvl1">
+    <li><a class="node" href="#home" data-id="home">전체 보기</a></li>
+    {{TREE}}
+  </ul>
+</aside>
+<main>
+{{PANELS}}
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  const nodes = [...document.querySelectorAll('aside .node')];
+  const panels = [...document.querySelectorAll('main .panel')];
+  let current = null;
+
+  function openAncestors(el) {
+    let p = el.parentElement;
+    while (p && p.tagName !== 'ASIDE') {
+      if (p.tagName === 'UL' && p.hasAttribute('hidden')) p.removeAttribute('hidden');
+      if (p.tagName === 'LI' && p.querySelector(':scope > .cat-node')) p.classList.add('open');
+      p = p.parentElement;
+    }
+  }
+  function setChildren(node, show) {
+    const ul = node.parentElement.querySelector(':scope > ul');
+    if (!ul) return;
+    if (show) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', '');
+    if (node.classList.contains('cat-node')) node.parentElement.classList.toggle('open', show);
+  }
+  function show(id) {
+    if (!document.getElementById('p-' + id)) id = 'home';
+    panels.forEach(p => p.hidden = p.dataset.id !== id);
+    nodes.forEach(n => n.classList.toggle('active', n.dataset.id === id));
+    const node = nodes.find(n => n.dataset.id === id);
+    if (node) { openAncestors(node); setChildren(node, true); }
+    const panel = document.getElementById('p-' + id);
+    panel.querySelectorAll('pre code:not(.hljs)').forEach(el => { if (window.hljs) hljs.highlightElement(el); });
+    current = id;
+    window.scrollTo(0, 0);
+  }
+  // 이미 열려 있는 카테고리·단계를 다시 누르면 접는다.
+  nodes.forEach(n => n.addEventListener('click', e => {
+    const id = n.dataset.id;
+    if (id === current && (n.classList.contains('cat-node') || n.classList.contains('stage-node'))) {
+      const ul = n.parentElement.querySelector(':scope > ul');
+      if (ul) { e.preventDefault(); setChildren(n, ul.hasAttribute('hidden')); }
+    }
+  }));
+  // 펼친 전체 코드는 열릴 때 강조한다.
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open && window.hljs) d.querySelectorAll('pre code:not(.hljs)').forEach(el => hljs.highlightElement(el));
+  }));
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.target).innerText;
+    navigator.clipboard.writeText(t).then(() => { b.textContent = '복사됨'; setTimeout(() => b.textContent = '복사', 1500); });
+  }));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'home'));
+  show(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>

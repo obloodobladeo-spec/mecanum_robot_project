@@ -1,0 +1,4694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단계 — 메카넘 로봇 프로젝트</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1f2328; --muted: #656d76; --line: #d8dee4;
+    --card: #ffffff; --accent: #0b6bcb; --code: #f3f4f6; --active: #e7f0fb;
+    --ok: #1a7f37; --warn: #9a6700; --todo: #656d76; --test: #8250df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e6e8eb; --muted: #9aa4af; --line: #2d333b;
+      --card: #161a20; --accent: #58a6ff; --code: #1c2128; --active: #1b2a3d;
+      --ok: #3fb950; --warn: #d29922; --todo: #9aa4af; --test: #bc8cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.65 -apple-system, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+  .topbar { display: flex; gap: 18px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  .topbar .brand { font-weight: 700; }
+  .topbar a { color: var(--muted); text-decoration: none; }
+  .topbar a.on { color: var(--fg); font-weight: 600; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+  aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 18px 10px 40px;
+    border-right: 1px solid var(--line); font-size: 14px; }
+  aside ul { list-style: none; margin: 0; padding: 0; }
+  aside .lvl2 { padding-left: 14px; margin: 2px 0 8px; }
+  aside .lvl3 { padding-left: 18px; margin: 2px 0 4px; }
+  .node { display: flex; align-items: baseline; gap: 6px; padding: 4px 8px; border-radius: 6px;
+    color: var(--fg); text-decoration: none; }
+  .node:hover { background: var(--code); }
+  .node.active { background: var(--active); font-weight: 600; }
+  .cat-node { font-weight: 700; font-size: 15px; margin-top: 4px; }
+  .cat-node .csub2 { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .caret { display: inline-block; width: 12px; color: var(--muted); transition: transform .15s; }
+  .open > .cat-node .caret { transform: rotate(90deg); }
+  .issue-node { color: var(--muted); font-size: 13px; }
+  .cnt { margin-left: auto; font-size: 11px; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 10px; padding: 0 6px; font-weight: 400; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; background: var(--todo); }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.test { background: var(--test); }
+  main { padding: 26px 40px 80px; min-width: 0; }
+  h1 { font-size: 26px; margin: 4px 0 8px; }
+  h2 { font-size: 22px; margin: 4px 0 4px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h4 { font-size: 14px; margin: 14px 0 6px; }
+  p, li, dd { max-width: 78ch; }
+  .sub { color: var(--muted); font-weight: 400; }
+  .crumb { color: var(--muted); font-size: 13px; }
+  .crumb a { color: var(--muted); }
+  .date { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+  .badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor;
+    vertical-align: middle; white-space: nowrap; }
+  .badge.ok { color: var(--ok); } .badge.warn { color: var(--warn); } .badge.todo { color: var(--todo); } .badge.test { color: var(--test); }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0;
+    font: 13px/1.5 ui-monospace, "SFMono-Regular", "D2Coding", Menlo, Consolas, monospace; }
+  code { font-family: ui-monospace, "SFMono-Regular", "D2Coding", Menlo, Consolas, monospace;
+    background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre code, pre code.hljs { background: none; padding: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--card);
+    color: var(--fg); text-decoration: none; }
+  .card:hover { border-color: var(--accent); }
+  .ctitle { font-weight: 700; font-size: 18px; }
+  .csub { color: var(--muted); font-size: 13px; }
+  .cmeta { margin-top: 8px; font-size: 13px; }
+  .issuelist { padding-left: 0; list-style: none; }
+  .issuelist li { margin: 4px 0; }
+  dl.issue { display: grid; grid-template-columns: 56px 1fr; gap: 8px 12px; margin-top: 16px; }
+  dl.issue dt { font-weight: 700; color: var(--muted); }
+  dl.issue dd { margin: 0; }
+  .codeblock { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 14px 0; background: var(--card); }
+  .codehead { font-size: 15px; }
+  .by { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; margin-left: 6px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); }
+  .codetools { text-align: right; }
+  button.copy { font: inherit; font-size: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--card); color: var(--fg); cursor: pointer; }
+  details pre { max-height: 75vh; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 18px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">메카넘 로봇</span>
+  <a href="index.html">로드맵</a>
+  <a href="stages.html" class="on">단계</a>
+</div>
+<div class="layout">
+<aside>
+  <ul class="lvl1">
+    <li><a class="node" href="#home" data-id="home">전체 보기</a></li>
+    <li><a class="node cat-node" href="#MCU" data-id="MCU"><span class="caret">▸</span>MCU <span class="csub2">STM32 펌웨어 · 모터 구동</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#MCU-1" data-id="MCU-1"><span class="dot ok"></span>MCU-1 메카넘 기구학과 바퀴 속도 제어 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-1-E1" data-id="MCU-1-E1"><span class="dot warn"></span>오른쪽 횡이동에서 heading 보정량이 큼</a></li></ul></li><li><a class="node stage-node" href="#MCU-2" data-id="MCU-2"><span class="dot ok"></span>MCU-2 명령 수신과 telemetry (serial 통신) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-2-E1" data-id="MCU-2-E1"><span class="dot ok"></span>USB 케이블 불량으로 통신 끊김</a></li></ul></li><li><a class="node stage-node" href="#MCU-3" data-id="MCU-3"><span class="dot ok"></span>MCU-3 엔코더 풀업과 방향 점검 <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-3-E1" data-id="MCU-3-E1"><span class="dot ok"></span>떠 있는 입력이 잡음을 받음</a></li><li><a class="node issue-node" href="#MCU-3-E2" data-id="MCU-3-E2"><span class="dot ok"></span>왼쪽 엔코더 두 개 방향 반대</a></li><li><a class="node issue-node" href="#MCU-3-E3" data-id="MCU-3-E3"><span class="dot ok"></span>FR 바퀴 폭주(−350 mm/s)</a></li><li><a class="node issue-node" href="#MCU-3-E4" data-id="MCU-3-E4"><span class="dot ok"></span>바퀴를 옮겨 돌릴 때 "판단 불가" 표시</a></li></ul></li><li><a class="node stage-node" href="#MCU-4" data-id="MCU-4"><span class="dot warn"></span>MCU-4 주행 시험 (십자·사각·원·대각선) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-4-E1" data-id="MCU-4-E1"><span class="dot warn"></span>대각선에서 FL·RR 미끄러짐</a></li><li><a class="node issue-node" href="#MCU-4-E2" data-id="MCU-4-E2"><span class="dot ok"></span>안전 정지 기준이 너무 느슨했음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#IMU" data-id="IMU"><span class="caret">▸</span>IMU <span class="csub2">BNO085 자세 센서</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#IMU-1" data-id="IMU-1"><span class="dot ok"></span>IMU-1 BNO085 연결과 yaw 보정 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-1-E1" data-id="IMU-1-E1"><span class="dot ok"></span>젯슨에서 IS=0 (IMU 안 잡힘)</a></li><li><a class="node issue-node" href="#IMU-1-E2" data-id="IMU-1-E2"><span class="dot ok"></span>회전 중 yaw가 108° → 0°로 튐</a></li></ul></li><li><a class="node stage-node" href="#IMU-2" data-id="IMU-2"><span class="dot ok"></span>IMU-2 IMU 기준 정밀 회전 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-2-E1" data-id="IMU-2-E1"><span class="dot ok"></span>회전 후 관성으로 더 돎</a></li><li><a class="node issue-node" href="#IMU-2-E2" data-id="IMU-2-E2"><span class="dot ok"></span>잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다"</a></li></ul></li></ul></li><li><a class="node cat-node" href="#SCAN" data-id="SCAN"><span class="caret">▸</span>SCAN <span class="csub2">C1 LiDAR</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#SCAN-1" data-id="SCAN-1"><span class="dot ok"></span>SCAN-1 LiDAR 연결과 RViz 확인</a></li><li><a class="node stage-node" href="#SCAN-2" data-id="SCAN-2"><span class="dot ok"></span>SCAN-2 장착 방향 측정 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#SCAN-2-E1" data-id="SCAN-2-E1"><span class="dot ok"></span>scipy가 numpy 2.2와 호환되지 않음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#ROS" data-id="ROS"><span class="caret">▸</span>ROS <span class="csub2">ROS 2 Humble · 통신 · SLAM · 탐사</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#ROS-1" data-id="ROS-1"><span class="dot warn"></span>ROS-1 젯슨 ↔ 노트북 통신 (DDS) <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-1-E1" data-id="ROS-1-E1"><span class="dot ok"></span>핫스팟에서 노드끼리 못 찾음</a></li><li><a class="node issue-node" href="#ROS-1-E2" data-id="ROS-1-E2"><span class="dot ok"></span>ssh를 끊으면 노드가 같이 죽음</a></li><li><a class="node issue-node" href="#ROS-1-E3" data-id="ROS-1-E3"><span class="dot ok"></span>pgrep/pkill이 자기 자신을 잡음</a></li><li><a class="node issue-node" href="#ROS-1-E4" data-id="ROS-1-E4"><span class="dot warn"></span>와이파이가 바뀌면 연결 끊김</a></li></ul></li><li><a class="node stage-node" href="#ROS-2" data-id="ROS-2"><span class="dot test"></span>ROS-2 SLAM 지도 만들기 (시험) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-2-E1" data-id="ROS-2-E1"><span class="dot ok"></span>노트북 SLAM이 스캔을 못 받음</a></li></ul></li><li><a class="node stage-node" href="#ROS-3" data-id="ROS-3"><span class="dot test"></span>ROS-3 반응형 장애물 회피 주행 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-3-E1" data-id="ROS-3-E1"><span class="dot ok"></span>좁은 곳에서 갇힘</a></li><li><a class="node issue-node" href="#ROS-3-E2" data-id="ROS-3-E2"><span class="dot ok"></span>목표 없이 돌아다님</a></li></ul></li><li><a class="node stage-node" href="#ROS-4" data-id="ROS-4"><span class="dot test"></span>ROS-4 Frontier 탐사 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-4-E1" data-id="ROS-4-E1"><span class="dot warn"></span>지도에 벽이 두 줄로 생김</a></li><li><a class="node issue-node" href="#ROS-4-E2" data-id="ROS-4-E2"><span class="dot warn"></span>아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m)</a></li></ul></li></ul></li><li><a class="node cat-node" href="#POWER" data-id="POWER"><span class="caret">▸</span>POWER <span class="csub2">전원 · 배터리</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#POWER-1" data-id="POWER-1"><span class="dot warn"></span>POWER-1 젯슨 UPS 배터리 감시 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#POWER-1-E1" data-id="POWER-1-E1"><span class="dot warn"></span>I2C 미연결</a></li></ul></li><li><a class="node stage-node" href="#POWER-2" data-id="POWER-2"><span class="dot warn"></span>POWER-2 주행 배터리 배선</a></li></ul></li><li><a class="node cat-node" href="#CAMERA" data-id="CAMERA"><span class="caret">▸</span>CAMERA <span class="csub2">사람 인식 · 3D 장애물</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#CAMERA-1" data-id="CAMERA-1"><span class="dot todo"></span>CAMERA-1 카메라 선택</a></li></ul></li>
+  </ul>
+</aside>
+<main>
+
+<section class="panel" id="p-home" data-id="home">
+  <h1>단계</h1>
+  <p class="sub">큰 카테고리부터 잡고, 진행하면서 세부 단계와 오류를 아래에 추가한다. 왼쪽에서 카테고리 → 단계 → 세부·오류 순으로 펼쳐진다.
+  각 단계에는 진행 요약과, 그 단계에서 쓴 코드의 설명과 전체 코드가 있다.</p>
+  <p>완료 7 / 전체 15 단계</p>
+  <div class="cards"><a class="card" href="#MCU"><div class="ctitle">MCU</div>
+<div class="csub">STM32 펌웨어 · 모터 구동</div>
+<div class="cmeta">3 / 4 완료</div></a><a class="card" href="#IMU"><div class="ctitle">IMU</div>
+<div class="csub">BNO085 자세 센서</div>
+<div class="cmeta">2 / 2 완료</div></a><a class="card" href="#SCAN"><div class="ctitle">SCAN</div>
+<div class="csub">C1 LiDAR</div>
+<div class="cmeta">2 / 2 완료</div></a><a class="card" href="#ROS"><div class="ctitle">ROS</div>
+<div class="csub">ROS 2 Humble · 통신 · SLAM · 탐사</div>
+<div class="cmeta">0 / 4 완료</div></a><a class="card" href="#POWER"><div class="ctitle">POWER</div>
+<div class="csub">전원 · 배터리</div>
+<div class="cmeta">0 / 2 완료</div></a><a class="card" href="#CAMERA"><div class="ctitle">CAMERA</div>
+<div class="csub">사람 인식 · 3D 장애물</div>
+<div class="cmeta">0 / 1 완료</div></a></div>
+  <p class="sub">코드 작성 구분: <b>Claude 작성</b> = Claude가 작성 · <b>사용자 원본 + Claude 수정</b> · <b>CubeMX 생성 + Claude 수정</b> = CubeMX 생성 파일의 USER CODE 구역에 추가.</p>
+</section>
+<section class="panel" id="p-MCU-1" data-id="MCU-1" hidden>
+  <div class="crumb"><a href="#MCU">MCU</a> › MCU-1</div>
+  <h2>MCU-1 · 메카넘 기구학과 바퀴 속도 제어 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-11-25</div>
+  <h3>진행 요약</h3>
+  
+<p>로봇 속도 명령(앞 <code>V</code>, 옆 <code>VY</code>, 회전 <code>W</code>)을 바퀴 4개 목표 속도로 바꾸고(역기구학),
+바퀴마다 PI 제어로 그 속도를 맞춘다. 반대로 바퀴 4개가 실제로 간 거리로 로봇 위치를 적분한다(순기구학).</p>
+<ul>
+<li>회전 반경 <code>k = (윤거 + 축거) / 2 = 175.95 mm</code>. 2026-12-08 IMU 360° 비교에서 엔코더와 0.27% 차이로 확인.</li>
+<li>바퀴를 띄운 시험에서 4바퀴 부호 정상, 바닥에서 <code>VY=+80</code>이면 왼쪽으로 이동(X자 롤러 배치 확인).</li>
+<li>직진·옆 이동 중에는 heading hold가 엔코더와 IMU yaw로 방향을 붙잡는다.</li>
+</ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge warn">미해결</span> <a href="#MCU-1-E1">오른쪽 횡이동에서 heading 보정량이 큼</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>robot_control.c — 기구학·heading hold</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>로봇 전체 단위의 계산을 모은 파일이다. 바퀴 하나의 제어는 <code>motor_control.c</code>에 맡기고,
+여기서는 "로봇이 이렇게 움직이려면 바퀴 4개가 각각 얼마로 돌아야 하나"와 그 반대를 계산한다.</p>
+<h4>핵심 1 — 역기구학 <code>Robot_SetVelocity</code></h4>
+<pre><code class="language-c">target[WHEEL_FL] = vx - vy - turn;
+target[WHEEL_FR] = vx + vy + turn;
+target[WHEEL_RL] = vx + vy - turn;
+target[WHEEL_RR] = vx - vy + turn;   // turn = w * k</code></pre>
+<ul>
+<li>메카넘 롤러가 45°로 붙어 있어서, 바퀴가 돌면 앞뒤 힘과 옆 힘이 같이 생긴다. 대각선 바퀴(FL↔RR, FR↔RL)는 옆 힘 방향이 같다.</li>
+<li>그래서 옆으로 가려면(<code>vy</code>) 한 대각선 쌍은 앞으로, 다른 쌍은 뒤로 돌린다. 회전(<code>turn</code>)은 왼쪽 두 바퀴와 오른쪽 두 바퀴를 반대로 돌린다.</li>
+<li>한 바퀴라도 속도 제한을 넘으면 4바퀴를 <b>같은 비율로</b> 줄인다. 하나만 자르면 바퀴 속도 비율이 깨져서 진행 방향이 틀어지기 때문이다.</li>
+</ul>
+<h4>핵심 2 — 순기구학 <code>Robot_Update</code></h4>
+<pre><code class="language-c">dx   = 0.25 * (fl + fr + rl + rr);
+dy   = 0.25 * (-fl + fr + rl - rr);
+dyaw = 0.25 * (-fl + fr - rl + rr) / k;</code></pre>
+<ul>
+<li>역기구학 식을 거꾸로 푼 것이다. 바퀴 4개의 이번 주기 이동 거리로 로봇의 앞·옆·회전 이동량을 구한다.</li>
+<li>위치 적분은 <b>회전 중간각</b>(<code>yaw + dyaw/2</code>)으로 앞·옆 이동을 지도 좌표로 돌린다. 주기 시작 각을 쓰는 것보다 곡선 주행 오차가 작다.</li>
+</ul>
+<h4>핵심 3 — heading hold <code>Robot_HeadingHold</code></h4>
+<ul>
+<li>회전 명령이 0이고 이동 중일 때만 동작한다. 출발하거나 이동 방향이 바뀌는 순간의 yaw를 기준으로 잡고, 벗어난 만큼 회전 보정을 더한다.</li>
+<li>엔코더 yaw(빠르지만 미끄러지면 틀림)와 IMU yaw(느리게 정확)를 같이 쓴다: 엔코더 오차에 P, "IMU가 엔코더보다 더 본 틀어짐"에 또 P, IMU 오차 적분에 I.</li>
+<li>출력이 제한에 걸린 방향으로는 적분을 더 쌓지 않는다(anti-windup). 안 그러면 제한이 풀린 뒤 반대로 크게 넘어간다.</li>
+<li>IMU가 끊겼다 돌아오면 IMU 기준만 다시 잡고 엔코더로 그 사이를 이어 간다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>robot_control.c</code> (220줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-1-code1">복사</button></div>
+    <pre><code id="MCU-1-code1" class="language-c">/*
+ * robot_control.c
+ *
+ *  Created on: 2026. 10. 21.
+ *      Author: heosi
+ */
+
+
+#include "robot_control.h"
+#include &lt;math.h&gt;
+
+#define ROBOT_PI 3.14159265f
+
+static float rotation_radius_mm(const Robot *robot)
+{
+	return 0.5f * (robot-&gt;wheel_track_mm + robot-&gt;wheel_base_mm);
+}
+
+static float vy_sign(const Robot *robot)
+{
+	return (robot-&gt;vy_sign &lt; 0.0f) ? -1.0f : 1.0f;
+}
+
+void Robot_SetVelocity(
+	Robot *robot,
+	float linear_speed_mm_s,
+	float side_speed_mm_s,
+	float angular_speed_rad_s)
+{
+	const float vx = linear_speed_mm_s;
+	const float vy = vy_sign(robot) * side_speed_mm_s;
+	const float turn = angular_speed_rad_s * rotation_radius_mm(robot);
+
+	float target[WHEEL_COUNT];
+	target[WHEEL_FL] = vx - vy - turn;
+	target[WHEEL_FR] = vx + vy + turn;
+	target[WHEEL_RL] = vx + vy - turn;
+	target[WHEEL_RR] = vx - vy + turn;
+
+	float max_target = 0.0f;
+	for (uint32_t i = 0U; i &lt; WHEEL_COUNT; i++) {
+		if (!isfinite(target[i])) {
+			for (uint32_t j = 0U; j &lt; WHEEL_COUNT; j++) {
+				Motor_Stop(robot-&gt;wheels[j]);
+			}
+			return;
+		}
+		max_target = fmaxf(max_target, fabsf(target[i]));
+	}
+
+	/* 한 바퀴라도 제한을 넘으면 4바퀴를 같은 비율로 줄여 이동 방향을 유지한다. */
+	if (max_target &gt; MOTOR_SPEED_LIMIT_MM_S) {
+		const float scale = MOTOR_SPEED_LIMIT_MM_S / max_target;
+		for (uint32_t i = 0U; i &lt; WHEEL_COUNT; i++) {
+			target[i] *= scale;
+		}
+	}
+
+	for (uint32_t i = 0U; i &lt; WHEEL_COUNT; i++) {
+		Motor_SetTargetSpeed(robot-&gt;wheels[i], target[i]);
+	}
+}
+
+void Robot_SetFeedforward(
+	Robot *robot,
+	float linear_speed_mm_s,
+	float side_speed_mm_s,
+	float angular_speed_rad_s)
+{
+	/* 정지 명령이 아니면 모든 속도·회전에 적용한다. */
+	const uint8_t enable =
+		(linear_speed_mm_s != 0.0f || side_speed_mm_s != 0.0f ||
+		 angular_speed_rad_s != 0.0f) ? 1U : 0U;
+
+	for (uint32_t i = 0U; i &lt; WHEEL_COUNT; i++) {
+		Motor_SetFeedforward(robot-&gt;wheels[i], enable);
+	}
+}
+
+static float wrap_pi(float angle)
+{
+	while (angle &gt; ROBOT_PI) {
+		angle -= 2.0f * ROBOT_PI;
+	}
+	while (angle &lt; -ROBOT_PI) {
+		angle += 2.0f * ROBOT_PI;
+	}
+	return angle;
+}
+
+static void heading_hold_reset(HeadingHold *hold)
+{
+	hold-&gt;active = 0U;
+	hold-&gt;error_rad = 0.0f;
+	hold-&gt;slow_error_rad = 0.0f;
+	hold-&gt;integral = 0.0f;
+	hold-&gt;correction_rad_s = 0.0f;
+}
+
+float Robot_HeadingHold(
+	Robot *robot,
+	float linear_speed_mm_s,
+	float side_speed_mm_s,
+	float angular_speed_rad_s,
+	uint8_t imu_valid,
+	float imu_yaw_rad,
+	uint32_t sample_dt_ms)
+{
+	HeadingHold *hold = &amp;robot-&gt;hold;
+
+	/* 회전 명령이 있거나 정지 명령이면 개입하지 않는다. 옆 이동·대각선 이동도 방향을 유지한다. */
+	if (angular_speed_rad_s != 0.0f ||
+	    (linear_speed_mm_s == 0.0f &amp;&amp; side_speed_mm_s == 0.0f) ||
+	    sample_dt_ms == 0U) {
+		heading_hold_reset(hold);
+		return angular_speed_rad_s;
+	}
+
+	const uint8_t use_imu = (imu_valid != 0U &amp;&amp; isfinite(imu_yaw_rad)) ? 1U : 0U;
+	const float imu_yaw = HEADING_IMU_SIGN * imu_yaw_rad;
+	const float encoder_yaw = robot-&gt;state.yaw_rad;
+	const int8_t direction = (int8_t)(
+		((linear_speed_mm_s &gt; 0.0f) ? 1 : (linear_speed_mm_s &lt; 0.0f) ? -1 : 0)
+		+ 3 * ((side_speed_mm_s &gt; 0.0f) ? 1 : (side_speed_mm_s &lt; 0.0f) ? -1 : 0));
+
+	/* 직진 시작·방향 전환 시 두 센서의 현재 yaw를 기준으로 잡는다. */
+	if (hold-&gt;active == 0U || hold-&gt;direction != direction) {
+		heading_hold_reset(hold);
+		hold-&gt;active = 1U;
+		hold-&gt;use_imu = use_imu;
+		hold-&gt;direction = direction;
+		hold-&gt;reference_rad = encoder_yaw;
+		hold-&gt;imu_reference_rad = imu_yaw;
+		return 0.0f;
+	}
+
+	/* IMU가 끊겼다 돌아오면 IMU 기준만 현재 값으로 다시 잡고 적분은 유지한다.
+	 * 그 사이 오차는 엔코더 적분으로 이어 간다. */
+	if (use_imu != 0U &amp;&amp; hold-&gt;use_imu == 0U) {
+		hold-&gt;imu_reference_rad = imu_yaw
+			- wrap_pi(hold-&gt;reference_rad - encoder_yaw);
+	}
+	hold-&gt;use_imu = use_imu;
+
+	const float dt_s = (float)sample_dt_ms / 1000.0f;
+	const float error = wrap_pi(hold-&gt;reference_rad - encoder_yaw);
+	const float slow_error = (use_imu != 0U)
+		? wrap_pi(hold-&gt;imu_reference_rad - imu_yaw)
+		: error;
+
+	/* 엔코더 P + (IMU가 엔코더보다 더 본 실제 틀어짐) P */
+	const HeadingConfig *cfg = &amp;robot-&gt;heading;
+	const float p_output = cfg-&gt;kp_encoder * error
+		+ ((use_imu != 0U) ? cfg-&gt;kp_imu * wrap_pi(slow_error - error) : 0.0f);
+	const float i_candidate = hold-&gt;integral + slow_error * dt_s;
+	float output = p_output + cfg-&gt;ki * i_candidate;
+
+	/* 제한에 걸린 방향으로는 적분을 더 쌓지 않는다. */
+	if (output &gt; cfg-&gt;max_corr_rad_s) {
+		output = cfg-&gt;max_corr_rad_s;
+		if (slow_error &lt; 0.0f) {
+			hold-&gt;integral = i_candidate;
+		}
+	}
+	else if (output &lt; -cfg-&gt;max_corr_rad_s) {
+		output = -cfg-&gt;max_corr_rad_s;
+		if (slow_error &gt; 0.0f) {
+			hold-&gt;integral = i_candidate;
+		}
+	}
+	else {
+		hold-&gt;integral = i_candidate;
+	}
+
+	hold-&gt;error_rad = error;
+	hold-&gt;slow_error_rad = slow_error;
+	hold-&gt;correction_rad_s = output;
+	return output;
+}
+
+void Robot_Update(Robot *robot, uint32_t sample_dt_ms){
+	if (sample_dt_ms == 0U){
+		return;
+	}
+
+	for (uint32_t i = 0U; i &lt; WHEEL_COUNT; i++) {
+		Motor_Update(robot-&gt;wheels[i], sample_dt_ms);
+	}
+
+	/* 메카넘 순기구학: 바퀴 4개 이동 거리 -&gt; 로봇 축 이동 (역기구학의 역) */
+	const float fl = robot-&gt;wheels[WHEEL_FL]-&gt;state.delta_distance_mm;
+	const float fr = robot-&gt;wheels[WHEEL_FR]-&gt;state.delta_distance_mm;
+	const float rl = robot-&gt;wheels[WHEEL_RL]-&gt;state.delta_distance_mm;
+	const float rr = robot-&gt;wheels[WHEEL_RR]-&gt;state.delta_distance_mm;
+
+	const float dx = 0.25f * (fl + fr + rl + rr);
+	const float dy = 0.25f * vy_sign(robot) * (-fl + fr + rl - rr);
+	const float dyaw = 0.25f * (-fl + fr - rl + rr) / rotation_radius_mm(robot);
+
+	robot-&gt;state.delta_s_mm = dx;
+	robot-&gt;state.delta_side_mm = dy;
+	robot-&gt;state.delta_yaw_rad = dyaw;
+
+	/* 속도는 바퀴별 평균 속도(speed_window)로 계산한다 (주기별 이동량보다 덜 출렁인다). */
+	const float sfl = robot-&gt;wheels[WHEEL_FL]-&gt;state.speed_mm_s;
+	const float sfr = robot-&gt;wheels[WHEEL_FR]-&gt;state.speed_mm_s;
+	const float srl = robot-&gt;wheels[WHEEL_RL]-&gt;state.speed_mm_s;
+	const float srr = robot-&gt;wheels[WHEEL_RR]-&gt;state.speed_mm_s;
+	robot-&gt;state.vx_mm_s = 0.25f * (sfl + sfr + srl + srr);
+	robot-&gt;state.vy_mm_s = 0.25f * vy_sign(robot) * (-sfl + sfr + srl - srr);
+	robot-&gt;state.w_rad_s = 0.25f * (-sfl + sfr - srl + srr) / rotation_radius_mm(robot);
+
+	const float mid_yaw_rad = robot-&gt;state.yaw_rad + dyaw * 0.5f;
+	const float c = cosf(mid_yaw_rad);
+	const float sn = sinf(mid_yaw_rad);
+
+	robot-&gt;state.x_mm += dx * c - dy * sn;
+	robot-&gt;state.y_mm += dx * sn + dy * c;
+	robot-&gt;state.yaw_rad += dyaw;
+}
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>motor_control.c — 바퀴 하나의 PI 속도 제어</b> <span class="by">사용자 원본 + Claude 수정</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>바퀴 하나(모터 + 엔코더 + MDD10A 채널)를 다룬다. 같은 코드를 바퀴 4개가 각자의 <code>Motor</code> 구조체로 쓴다.</p>
+<h4>흐름 — <code>Motor_Update</code> (제어 주기마다)</h4>
+<ol>
+<li><b>엔코더 읽기</b>: 타이머 카운터 차이를 구한다. 16비트 타이머는 65535→0으로 넘어가므로 ±32768 범위로 펴 준다(wrap 처리).</li>
+<li><b>속도 계산</b>: 최근 <code>speed_window</code>개 주기의 카운트를 합쳐 속도를 낸다. 한 주기만 쓰면 카운트가 적어 값이 출렁인다.</li>
+<li><b>방향 전환</b>: MDD10A는 DIR 핀으로 방향을 바꾼다. 돌고 있는 중에 DIR을 바꾸면 충격이 크므로, 바퀴가 멈춘 것을 확인한 뒤(<code>stop_time_ms</code>) 바꾼다. 이미 멈춰 있던 바퀴는 기다리지 않고 바로 바꾼다.</li>
+<li><b>가속 제한</b>: 목표 속도를 한 번에 주지 않고 <code>MOTOR_ACCELERATION_LIMIT_MM_S2</code>만큼씩 올린다.</li>
+<li><b>출력 = 피드포워드 + P + I</b>: 피드포워드는 "이 속도면 대략 이 듀티"라는 기본값(정지 마찰 보상 + 속도 비례)이다. PI는 나머지 오차만 메운다.</li>
+</ol>
+<h4>배울 점</h4>
+<ul>
+<li>가속 중에는 양의 적분을 쌓지 않는다. 가속 제한 때문에 생기는 오차까지 적분하면 목표에 닿는 순간 과속한다.</li>
+<li>출력이 0~100%를 벗어나는 방향의 적분은 저장하지 않는다(anti-windup).</li>
+<li><code>isfinite()</code>로 NaN·무한대 명령을 걸러서 정지시킨다. 계산 오류가 모터 폭주로 이어지지 않게 하는 방어 코드다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>motor_control.c</code> (314줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-1-code2">복사</button></div>
+    <pre><code id="MCU-1-code2" class="language-c">/*
+ * motor_control.c
+ *
+ *  Created on: 2026. 10. 18.
+ *      Author: heosi
+ */
+
+
+#include "motor_control.h"
+#include &lt;math.h&gt;
+
+static void Motor_ApplyDuty(Motor *motor, float duty_percent)
+{
+    if (duty_percent &lt; 0.0f){
+        duty_percent = 0.0f;
+    }
+    else if (duty_percent &gt; MOTOR_DUTY_LIMIT_PERCENT){
+        duty_percent = MOTOR_DUTY_LIMIT_PERCENT;
+    }
+
+    motor-&gt;state.duty_percent = duty_percent;
+
+    const uint32_t period_counts =
+    		__HAL_TIM_GET_AUTORELOAD(motor-&gt;config.pwm_timer) + 1U;
+    const uint32_t compare =
+    		(uint32_t)((float)period_counts * duty_percent / 100.0f);
+    __HAL_TIM_SET_COMPARE(
+    		motor-&gt;config.pwm_timer,
+			motor-&gt;config.pwm_channel,
+			compare
+	);
+}
+
+/* 엔코더 변화가 0이면 정지 확인 시간을 더하고, 움직이면 0으로 되돌린다. */
+static void Motor_CountStopTime(Motor *motor, int32_t delta_count, uint32_t sample_dt_ms)
+{
+	if (delta_count != 0){
+		motor-&gt;state.stop_time_ms = 0U;
+		return;
+	}
+	const uint32_t elapsed = motor-&gt;state.stop_time_ms + sample_dt_ms;
+	motor-&gt;state.stop_time_ms = (uint16_t)((elapsed &gt; MOTOR_STOP_CONFIRM_MS)
+			? MOTOR_STOP_CONFIRM_MS : elapsed);
+}
+
+void Motor_Stop(Motor *motor){
+	motor-&gt;state.target_speed_mm_s = 0.0f;
+	motor-&gt;state.control_target_speed_mm_s = 0.0f;
+	motor-&gt;state.speed_error = -motor-&gt;state.speed_mm_s;
+	motor-&gt;state.i_output = 0.0f;
+	motor-&gt;state.feedforward_percent = 0.0f;
+	/* stop_time_ms는 여기서 지우지 않는다. 정지 중에도 Motor_Update가 정지 확인 시간을
+	 * 세어 두어, 이미 멈춰 있던 바퀴는 방향 전환을 기다리지 않고 바로 출발한다. */
+
+	Motor_ApplyDuty(motor, 0.0f);
+}
+
+void Motor_SetFeedforward(Motor *motor, uint8_t enable){
+	motor-&gt;state.feedforward_enable =
+		(FEEDFORWARD_ENABLE != 0U &amp;&amp; enable != 0U) ? 1U : 0U;
+}
+
+HAL_StatusTypeDef Motor_Init(Motor *motor){
+	motor-&gt;state = (MotorState){
+		/* 반복한 바닥 시험에서 목표 부근의 속도 변동이 작았던 값입니다.
+		 * Kp가 크면 속도 변화에 따른 듀티 변화도 커집니다. */
+		/* 2026-11-21 직진 시험: Ki 0.1 -&gt; 0.2에서 IMU 최종 방향 오차 1.93° -&gt; 1.40°
+		 * 2026-11-22 볼 캐스터 1개: Kp 0.15 / Ki 0.25에서 50 cm 왕복 최종 방향 ±0.15°
+		 * (Kp 0.1: ±0.4°). 대신 roll 흔들림 σ 0.17° -&gt; 0.33°. */
+		/* 2026-11-23 제어 20 ms로 바꾸며 Kp 0.15 -&gt; 0.3, Ki 0.25 -&gt; 0.6. 바닥 30 cm 왕복(heading hold 켬)
+		 * 바퀴 속도 σ 전진 4.5/3.3 -&gt; 1.8/2.0 mm/s, 차체 yaw 흔들림 폭 0.65 -&gt; 0.24°.
+		 * 바퀴를 띄우면 σ 0.8 mm/s: 남은 출렁임은 바닥 접촉(볼 캐스터 등) 쪽으로 추정. */
+		.kp = 0.30f,
+		.ki = 0.60f,
+		.direction = 1
+	};
+
+	Motor_ApplyDuty(motor, 0.0f);
+
+	HAL_GPIO_WritePin(
+			motor-&gt;config.dir_port,
+			motor-&gt;config.dir_pin,
+			GPIO_PIN_SET
+		);
+
+	__HAL_TIM_SET_COUNTER(motor-&gt;config.encoder_timer, 0);
+
+	if (HAL_TIM_Encoder_Start(
+			motor-&gt;config.encoder_timer,
+			TIM_CHANNEL_ALL) != HAL_OK)
+	{
+		return HAL_ERROR;
+	}
+
+	motor-&gt;state.previous_count =
+			__HAL_TIM_GET_COUNTER(motor-&gt;config.encoder_timer);
+
+	if (HAL_TIM_PWM_Start(
+			motor-&gt;config.pwm_timer,
+			motor-&gt;config.pwm_channel) != HAL_OK)
+	{
+		Motor_Stop(motor);
+		return HAL_ERROR;
+	}
+
+	return HAL_OK;
+}
+
+void Motor_Update(Motor *motor, uint32_t sample_dt_ms){
+	if (sample_dt_ms == 0U){
+		return;
+	}
+	const uint32_t current_count =
+			__HAL_TIM_GET_COUNTER(motor-&gt;config.encoder_timer);
+
+	int32_t delta_count;
+
+	if (motor-&gt;config.encoder_bits == 16U){
+		delta_count =
+				(int32_t)current_count - (int32_t)motor-&gt;state.previous_count;
+
+		if (delta_count &gt; 32767){
+			delta_count -= 65536;
+		}
+		else if (delta_count &lt; -32768){
+			delta_count += 65536;
+		}
+	}
+	else {
+		delta_count =
+				(int32_t)(current_count - motor-&gt;state.previous_count);
+	}
+	motor-&gt;state.previous_count = current_count;
+
+	delta_count *= motor-&gt;config.encoder_sign;
+	motor-&gt;state.delta_count = delta_count;
+
+	const float turns =
+			(float)delta_count / motor-&gt;config.counts_per_turn;
+
+	motor-&gt;state.delta_distance_mm =
+			turns * motor-&gt;config.wheel_circumference_mm;
+
+	/* 속도: 최근 speed_window개 제어 주기의 엔코더 변화를 합쳐 계산한다.
+	 * 1이면 이번 주기만 쓴다(기존과 같은 값). odom 거리는 위 delta_distance_mm을 쓴다. */
+	motor-&gt;state.window_count[motor-&gt;state.window_index] = delta_count;
+	motor-&gt;state.window_dt_ms[motor-&gt;state.window_index] =
+			(uint16_t)((sample_dt_ms &gt; 65535U) ? 65535U : sample_dt_ms);
+
+	uint32_t window = motor-&gt;config.speed_window;
+	if (window &lt; 1U){
+		window = 1U;
+	}
+	else if (window &gt; MOTOR_SPEED_WINDOW_MAX){
+		window = MOTOR_SPEED_WINDOW_MAX;
+	}
+
+	int32_t window_counts = 0;
+	uint32_t window_ms = 0U;
+	uint32_t index = motor-&gt;state.window_index;
+	for (uint32_t k = 0U; k &lt; window; k++){
+		window_counts += motor-&gt;state.window_count[index];
+		window_ms += motor-&gt;state.window_dt_ms[index];
+		index = (index == 0U) ? (MOTOR_SPEED_WINDOW_MAX - 1U) : (index - 1U);
+	}
+	motor-&gt;state.window_index =
+			(uint8_t)((motor-&gt;state.window_index + 1U) % MOTOR_SPEED_WINDOW_MAX);
+
+	const float window_turns =
+			(float)window_counts / motor-&gt;config.counts_per_turn;
+
+	motor-&gt;state.speed_mm_s =
+			window_turns * motor-&gt;config.wheel_circumference_mm
+			* 1000.0f / (float)window_ms;
+
+	motor-&gt;state.rpm =
+			window_turns * 60000.0f / (float)window_ms;
+
+	const int8_t requested_direction =
+			(motor-&gt;state.target_speed_mm_s &gt; 0.0f) ? 1 :
+			(motor-&gt;state.target_speed_mm_s &lt; 0.0f) ? -1 : 0;
+
+	if (requested_direction == 0){
+		Motor_Stop(motor);
+
+		/* 정지 명령 중 엔코더 변화가 없으면 정지 확인 시간을 센다. */
+		Motor_CountStopTime(motor, delta_count, sample_dt_ms);
+		return;
+	}
+	if (requested_direction != motor-&gt;state.direction &amp;&amp;
+	    motor-&gt;state.stop_time_ms &gt;= MOTOR_STOP_CONFIRM_MS){
+		/* 이미 충분히 멈춰 있었다: 바로 DIR을 바꾸고 이번 주기부터 제어한다.
+		 * (예전에는 직전에 반대로 돌던 바퀴만 0.3 s 늦게 출발해 방향이 틀어졌다.) */
+		HAL_GPIO_WritePin(
+			motor-&gt;config.dir_port,
+			motor-&gt;config.dir_pin,
+			requested_direction &gt; 0 ? GPIO_PIN_SET : GPIO_PIN_RESET
+		);
+		motor-&gt;state.direction = requested_direction;
+		motor-&gt;state.control_target_speed_mm_s = 0.0f;
+		motor-&gt;state.i_output = 0.0f;
+		motor-&gt;state.feedforward_percent = 0.0f;
+	}
+	if (requested_direction != motor-&gt;state.direction){
+		Motor_ApplyDuty(motor, 0.0f);
+		motor-&gt;state.control_target_speed_mm_s = 0.0f;
+		motor-&gt;state.i_output = 0.0f;
+		motor-&gt;state.feedforward_percent = 0.0f;
+
+		Motor_CountStopTime(motor, delta_count, sample_dt_ms);
+
+		if (motor-&gt;state.stop_time_ms &gt;= MOTOR_STOP_CONFIRM_MS){
+			HAL_GPIO_WritePin(
+				motor-&gt;config.dir_port,
+				motor-&gt;config.dir_pin,
+				requested_direction &gt; 0 ? GPIO_PIN_SET : GPIO_PIN_RESET
+			);
+
+			motor-&gt;state.direction = requested_direction;
+			motor-&gt;state.stop_time_ms = 0;
+		}
+
+		return;
+	}
+
+	motor-&gt;state.stop_time_ms = 0;
+
+	const float dt_s = (float)sample_dt_ms / 1000.0f;
+
+	const float max_change = MOTOR_ACCELERATION_LIMIT_MM_S2 * dt_s;
+
+	float target_change =
+			motor-&gt;state.target_speed_mm_s - motor-&gt;state.control_target_speed_mm_s;
+
+	if (target_change &gt; max_change){
+		target_change = max_change;
+	}
+
+	else if (target_change &lt; -max_change){
+		target_change = -max_change;
+	}
+
+	motor-&gt;state.control_target_speed_mm_s += target_change;
+
+	motor-&gt;state.speed_error =
+			motor-&gt;state.control_target_speed_mm_s - motor-&gt;state.speed_mm_s;
+
+	const float control_error =
+			(float)motor-&gt;state.direction * motor-&gt;state.speed_error;
+
+	const float p_output =
+		motor-&gt;state.kp * control_error;
+
+	/* 기본 듀티: 정지 마찰 보상 + 제어 목표 속도에 비례하는 값.
+	 * 제어 목표 속도가 가속 제한을 따라 오르므로 기본 듀티도 같이 오른다. */
+	const float control_speed = fabsf(motor-&gt;state.control_target_speed_mm_s);
+
+	motor-&gt;state.feedforward_percent =
+		(motor-&gt;state.feedforward_enable != 0U &amp;&amp; control_speed &gt; 0.0f)
+		? motor-&gt;config.ff_offset_percent
+		  + motor-&gt;config.ff_slope_percent_per_mm_s * control_speed
+		: 0.0f;
+
+	const float ff_output = motor-&gt;state.feedforward_percent;
+
+	/* 가속 중(제어 목표가 아직 목표에 못 미침)에는 양의 적분 누적을 억제해
+	 * 출발 직후 과속을 막는다. 과속 보정(음)은 허용. */
+	const uint8_t accelerating =
+		(fabsf(motor-&gt;state.control_target_speed_mm_s)
+		 &lt; fabsf(motor-&gt;state.target_speed_mm_s)) ? 1U : 0U;
+
+	const float i_step =
+		(accelerating != 0U &amp;&amp; control_error &gt; 0.0f)
+		? 0.0f : motor-&gt;state.ki * control_error * dt_s;
+
+	const float i_candidate = motor-&gt;state.i_output + i_step;
+
+	const float output_candidate = ff_output + p_output + i_candidate;
+
+	/* 출력 제한을 더 벗어나게 하는 적분은 저장하지 않습니다. */
+	if (!((output_candidate &gt; MOTOR_DUTY_LIMIT_PERCENT &amp;&amp;
+		   control_error &gt; 0.0f) ||
+		  (output_candidate &lt; 0.0f &amp;&amp;
+		   control_error &lt; 0.0f)))
+	{
+		motor-&gt;state.i_output = i_candidate;
+	}
+
+	/* 공통 출력 함수에서 듀티 제한과 실제 CCR 갱신을 수행합니다. */
+	Motor_ApplyDuty(
+		motor,
+		ff_output + p_output + motor-&gt;state.i_output
+	);
+}
+
+void Motor_SetTargetSpeed(Motor *motor, float target_speed_mm_s){
+	if (!isfinite(target_speed_mm_s)){ // isfinite()는 NaN·무한대 같은 잘못된 계산값을 걸러냄
+		Motor_Stop(motor);
+		return;
+	}
+
+	if (target_speed_mm_s &gt; MOTOR_SPEED_LIMIT_MM_S){
+		target_speed_mm_s = MOTOR_SPEED_LIMIT_MM_S;
+	}
+	else if (target_speed_mm_s &lt; -MOTOR_SPEED_LIMIT_MM_S){
+		target_speed_mm_s = -MOTOR_SPEED_LIMIT_MM_S;
+	}
+
+	if (target_speed_mm_s == 0){
+		Motor_Stop(motor);
+		return;
+	}
+	motor-&gt;state.target_speed_mm_s = target_speed_mm_s;
+}
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-MCU-1-E1" data-id="MCU-1-E1" hidden>
+  <div class="crumb">MCU-1 › 세부·오류</div>
+  <h2>오른쪽 횡이동에서 heading 보정량이 큼 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>오른쪽으로 옆 이동할 때 telemetry <code>H</code>(보정 각속도)가 다른 방향보다 크게 나온다.</dd>
+    <dt>원인</dt><dd>아직 확인 전. 바퀴별 바닥 접촉·하중 차이(아래 MCU-4의 FL/RR 미끄러짐과 같은 원인일 가능성)로 추정.</dd>
+    <dt>조치</dt><dd>실측 게이트에서 바퀴 접촉 확인 후 다시 측정한다.</dd>
+  </dl>
+  <p><a href="#MCU-1">← MCU-1 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-2" data-id="MCU-2" hidden>
+  <div class="crumb"><a href="#MCU">MCU</a> › MCU-2</div>
+  <h2>MCU-2 · 명령 수신과 telemetry (serial 통신) <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-11-25</div>
+  <h3>진행 요약</h3>
+  
+<p>젯슨(ROS)과 STM32는 USB 가상 COM(USART2, 115200)으로 한 줄짜리 문자 명령을 주고받는다.</p>
+<pre><code>젯슨 → STM32   V=&lt;mm/s&gt; VY=&lt;mm/s&gt; W=&lt;mrad/s&gt;
+STM32 → 젯슨   L R X Y A T N H VY IS [QX QY QZ QW GX GY GZ QA GA]   (10 Hz)</code></pre>
+<ul>
+<li>0.5 s 동안 명령이 없으면 STM32가 스스로 정지한다(통신 끊김 대비).</li>
+<li>범위를 벗어나거나 형식이 틀린 줄은 통째로 버린다. 일부 값만 적용하지 않는다.</li>
+</ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#MCU-2-E1">USB 케이블 불량으로 통신 끊김</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>main.c — 메인 루프, 명령 해석, telemetry</b> <span class="by">CubeMX 생성 + Claude 수정</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>CubeMX가 만든 초기화 코드(<code>MX_*_Init</code>) 사이의 <code>USER CODE</code> 구역에 로봇 동작을 넣었다.
+읽을 때는 <code>UART_ReceiveTask</code>, <code>UART_ApplyCommand</code>, <code>Telemetry_Format</code>, <code>main</code>의 <code>while (1)</code>만 보면 된다.</p>
+<h4>메인 루프 순서</h4>
+<ol>
+<li><code>UART_ReceiveTask</code>: 인터럽트가 링 버퍼에 쌓은 바이트를 꺼내 한 줄(<code>\n</code>)을 완성한다.</li>
+<li><code>UART_ApplyCommand</code>: <code>V= VY= W=</code>를 <code>strtol</code>로 읽고, 세 값이 모두 정상일 때만 한꺼번에 적용한다.</li>
+<li>명령 타임아웃(<code>COMMAND_TIMEOUT_MS</code>)이 지나면 속도를 0으로 만든다.</li>
+<li><code>ImuApp_Process</code>: IMU 읽기. 재연결은 수백 ms를 기다리므로 정지 상태에서만 허용한다.</li>
+<li>제어 주기마다: 피드포워드 설정 → heading hold → 역기구학 → 바퀴 제어·위치 적분.</li>
+<li>100 ms마다 telemetry 한 줄을 인터럽트 송신(<code>HAL_UART_Transmit_IT</code>)으로 보낸다. 송신을 기다리지 않아 제어가 멈추지 않는다.</li>
+</ol>
+<h4>배울 점</h4>
+<ul>
+<li>수신은 인터럽트(빠르게 버퍼에만 넣기)와 메인 루프(해석)로 나눴다. 인터럽트 안에서 문자열을 해석하면 다른 인터럽트가 밀린다.</li>
+<li>버퍼가 넘치면 그 줄을 끝까지 버린다(<code>uart_discard_line</code>). 잘린 명령이 엉뚱한 속도로 해석되는 것을 막는다.</li>
+<li>시간 비교는 <code>(uint32_t)(now - last) &gt;= period</code> 꼴로 쓴다. <code>HAL_GetTick()</code>이 49일 뒤 0으로 넘어가도 맞게 동작한다.</li>
+<li>telemetry의 <code>L</code>/<code>R</code>은 같은 쪽 앞뒤 바퀴의 평균이다. 예전 2륜 ROS 브리지와 형식을 맞추려고 남겼고, 옆 이동 속도는 <code>VY</code>로 따로 보낸다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>main.c</code> (1194줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-2-code1">복사</button></div>
+    <pre><code id="MCU-2-code1" class="language-c">/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : Main program body
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include &lt;stdio.h&gt;
+#include "motor_control.h"
+#include "robot_control.h"
+#include "imu_app.h"
+#include "drive_log.h"
+
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;math.h&gt;
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+#define COMMAND_TIMEOUT_MS 500U
+/* 2026-11-23 바닥 30 cm 왕복 10 ms 고속 기록 비교: 100 ms -&gt; 20 ms(속도는 5주기 = 100 ms 평균)에서
+ * Kp 0.3을 써도 2.7 Hz 진동이 없고 바퀴 속도 출렁임 σ 약 60% 감소 (tools/logs/drive_log/pid_2239). */
+#define CONTROL_PERIOD_MS 20U
+/* robot.control_period_ms(RAM 설정) 허용 범위. 벗어나면 CONTROL_PERIOD_MS를 쓴다. */
+#define CONTROL_PERIOD_MIN_MS 10U
+#define CONTROL_PERIOD_MAX_MS 200U
+/* ROS2 odom/TF 주기. SLAM·Nav2를 위해 1000 ms에서 100 ms(10 Hz)로 변경 */
+#define TELEMETRY_PERIOD_MS 100U
+/* 이 시간보다 오래된 IMU 값은 telemetry에 넣지 않는다(IS=0). */
+#define IMU_MAX_AGE_MS 100U
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+
+I2C_HandleTypeDef hi2c1;
+
+TIM_HandleTypeDef htim1;
+TIM_HandleTypeDef htim2;
+TIM_HandleTypeDef htim3;
+TIM_HandleTypeDef htim4;
+TIM_HandleTypeDef htim8;
+TIM_HandleTypeDef htim12;
+
+UART_HandleTypeDef huart2;
+
+/* USER CODE BEGIN PV */
+/* 2026-11-25 4륜 메카넘 차체 (알루미늄 섀시). 역할별로 헤더 핀이 붙도록 배치 (README 핀 표).
+ *   바퀴   PWM (20 kHz)          DIR          엔코더 A / B
+ *   뒤왼   TIM8 CH3 PC8 CN10-2   PC0 CN7-38   TIM2 PA0/PA1 CN7-28/30 (32비트)
+ *   뒤오   TIM8 CH4 PC9 CN10-1   PC1 CN7-36   TIM3 PA6/PA7 CN10-13/15
+ *   앞왼   TIM12 CH1 PB14 CN10-28 PC2 CN7-35  TIM1 PA8/PA9 CN10-23/21
+ *   앞오   TIM12 CH2 PB15 CN10-26 PC3 CN7-37  TIM4 PB6/PB7 CN10-17 / CN7-21
+ * 바퀴 둘레·CPR·피드포워드는 구 차체 값을 임시로 둔다. 메카넘 휠·새 차체에서 다시 측정해야 한다.
+ * encoder_sign·DIR 극성은 바퀴를 띄우고 전진 명령 시 네 바퀴가 앞으로 돌고 속도가 +인지 확인. */
+
+/* 구 차체 피드포워드 기울기 (고정 듀티 시험 9~14%, duty = offset + 0.097 v) */
+#define WHEEL_FF_SLOPE 0.130f /* 구 바퀴 0.097 × 338.1/251.3 환산, 실측 전 */
+
+Motor motor_rl = {
+	.config = {
+		.encoder_timer = &amp;htim2,
+		.pwm_timer = &amp;htim8,
+		.pwm_channel = TIM_CHANNEL_3,
+
+		.dir_port = RL_DIR_GPIO_Port,
+		.dir_pin = RL_DIR_Pin,
+
+		.encoder_bits = 32U,
+		.encoder_sign = 1,
+
+		/* 구 차체 값 (2026-11-23 LiDAR 스캔 매칭 보정, 고무 바퀴). 메카넘 휠에서 재측정 필요 */
+		.counts_per_turn = 2473.5f, /* 2026-11-25 손 10바퀴 실측 */
+		.wheel_circumference_mm = 251.3f, /* 메카넘 Ø80 도면 공칭값, 바닥 보정 전 */
+
+		/* 구 차체 값 (2026-11-23 10 ms 고속 기록). 새 차체 무게·메카넘 롤러 저항으로 달라진다 */
+		.ff_offset_percent = 9.2f,
+		.ff_slope_percent_per_mm_s = WHEEL_FF_SLOPE,
+
+		/* 5 x 20 ms = 최근 100 ms 엔코더 변화로 속도 계산 */
+		.speed_window = 5U
+	}
+};
+
+Motor motor_rr = {
+	.config = {
+		.encoder_timer = &amp;htim3,
+		.pwm_timer = &amp;htim8,
+		.pwm_channel = TIM_CHANNEL_4,
+
+		.dir_port = RR_DIR_GPIO_Port,
+		.dir_pin = RR_DIR_Pin,
+
+		.encoder_bits = 16U,
+		.encoder_sign = 1,
+
+		.counts_per_turn = 2474.4f, /* 2026-11-25 손 10바퀴 실측 */
+		.wheel_circumference_mm = 251.3f, /* 메카넘 Ø80 도면 공칭값, 바닥 보정 전 */
+
+		.ff_offset_percent = 11.1f,
+		.ff_slope_percent_per_mm_s = WHEEL_FF_SLOPE,
+
+		.speed_window = 5U
+	}
+};
+
+/* 앞 바퀴: 같은 JGB37-520 모터로 가정. 공칭 CPR 11 PPR x 4 x 56 = 2464,
+ * 둘레·피드포워드는 뒤 바퀴 평균을 임시로 쓴다. */
+Motor motor_fl = {
+	.config = {
+		.encoder_timer = &amp;htim1,
+		.pwm_timer = &amp;htim12,
+		.pwm_channel = TIM_CHANNEL_1,
+
+		.dir_port = FL_DIR_GPIO_Port,
+		.dir_pin = FL_DIR_Pin,
+
+		.encoder_bits = 16U,
+		.encoder_sign = 1,
+
+		.counts_per_turn = 2475.5f, /* 2026-11-25 손 10바퀴 실측 */
+		.wheel_circumference_mm = 251.3f, /* 메카넘 Ø80 도면 공칭값, 바닥 보정 전 */
+
+		.ff_offset_percent = 10.0f,
+		.ff_slope_percent_per_mm_s = WHEEL_FF_SLOPE,
+
+		.speed_window = 5U
+	}
+};
+
+Motor motor_fr = {
+	.config = {
+		.encoder_timer = &amp;htim4,
+		.pwm_timer = &amp;htim12,
+		.pwm_channel = TIM_CHANNEL_2,
+
+		.dir_port = FR_DIR_GPIO_Port,
+		.dir_pin = FR_DIR_Pin,
+
+		.encoder_bits = 16U,
+		.encoder_sign = 1,
+
+		.counts_per_turn = 2473.3f, /* 2026-11-25 손 10바퀴 실측 */
+		.wheel_circumference_mm = 251.3f, /* 메카넘 Ø80 도면 공칭값, 바닥 보정 전 */
+
+		.ff_offset_percent = 10.0f,
+		.ff_slope_percent_per_mm_s = WHEEL_FF_SLOPE,
+
+		.speed_window = 5U
+	}
+};
+
+Robot robot = {
+	.wheels = {
+		[WHEEL_FL] = &amp;motor_fl,
+		[WHEEL_FR] = &amp;motor_fr,
+		[WHEEL_RL] = &amp;motor_rl,
+		[WHEEL_RR] = &amp;motor_rr
+	},
+	.wheel_track_mm = WHEEL_TRACK_MM,
+	.wheel_base_mm = WHEEL_BASE_MM,
+	.vy_sign = 1.0f,
+	.heading = {
+		.kp_encoder = HEADING_KP,
+		.kp_imu = HEADING_KP_IMU,
+		.ki = HEADING_KI,
+		.max_corr_rad_s = HEADING_MAX_CORR_RAD_S
+	},
+	.control_period_ms = CONTROL_PERIOD_MS
+};
+float linear_speed_mm_s = 0.0f;
+float side_speed_mm_s = 0.0f;     /* 메카넘 옆 이동, 왼쪽 + */
+float angular_speed_rad_s = 0.0f;
+
+/* 기본 odom 필드 + IMU 필드 한 줄 (최대 약 170자) */
+static char uart_message[224];
+static uint32_t telemetry_seq = 0U;
+static volatile uint8_t uart_tx_busy = 0U;
+
+HAL_StatusTypeDef uart_tx_status = HAL_OK;
+
+#define UART_RX_BUFFER_SIZE 64U
+
+static uint8_t uart_rx_byte;
+static uint8_t uart_rx_buffer[UART_RX_BUFFER_SIZE];
+
+static volatile uint16_t uart_rx_head = 0U;
+static volatile uint16_t uart_rx_tail = 0U;
+
+static volatile uint8_t uart_rx_overflow = 0U;
+
+HAL_StatusTypeDef uart_rx_status = HAL_OK;
+
+static char uart_line[64];
+static uint16_t uart_line_length = 0U;
+static uint8_t uart_line_ready = 0U;
+static uint8_t uart_discard_line = 0U;
+
+static uint32_t last_command_tick = 0U;
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_TIM2_Init(void);
+static void MX_TIM1_Init(void);
+static void MX_TIM3_Init(void);
+static void MX_USART2_UART_Init(void);
+static void MX_I2C1_Init(void);
+static void MX_TIM4_Init(void);
+static void MX_TIM8_Init(void);
+static void MX_TIM12_Init(void);
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart){
+	if (huart-&gt;Instance == USART2) {
+		uart_tx_busy = 0U;
+	}
+}
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){
+	if (huart-&gt;Instance == USART2) {
+		const uint16_t next_head =
+			(uart_rx_head + 1U) % UART_RX_BUFFER_SIZE;
+
+		if (next_head != uart_rx_tail) {
+			/* 문자를 저장한 뒤 저장 위치를 공개합니다. */
+			uart_rx_buffer[uart_rx_head] = uart_rx_byte;
+			uart_rx_head = next_head;
+		}
+		else {
+			/* 해석이나 모터 제어는 하지 않고 상태만 표시합니다. */
+			uart_rx_overflow = 1U;
+		}
+
+		/* 다음 문자도 받도록 다시 요청합니다. */
+		uart_rx_status = HAL_UART_Receive_IT(
+			&amp;huart2,
+			&amp;uart_rx_byte,
+			1U
+		);
+	}
+}
+
+static void UART_ReceiveTask(void)
+{
+    /* 완성된 명령은 메인이 해석할 때까지 유지합니다. */
+    if (uart_line_ready != 0U) {
+        return;
+    }
+
+    if (uart_rx_overflow != 0U) {
+        /* 넘친 버퍼를 비우는 짧은 구간만 인터럽트를 막습니다. */
+        const uint32_t saved_primask = __get_PRIMASK();
+        __disable_irq();
+
+        uart_rx_tail = uart_rx_head;
+        uart_rx_overflow = 0U;
+
+        __set_PRIMASK(saved_primask);
+
+        uart_line_length = 0U;
+        uart_discard_line = 1U;
+    }
+
+    /* 한 번의 호출에서 처리량을 제한해 모터 제어로 돌아갑니다. */
+    for (uint16_t i = 0U; i &lt; UART_RX_BUFFER_SIZE; i++) {
+        if (uart_rx_tail == uart_rx_head) {
+            break;
+        }
+
+        const uint8_t received = uart_rx_buffer[uart_rx_tail];
+
+        uart_rx_tail =
+            (uart_rx_tail + 1U) % UART_RX_BUFFER_SIZE;
+
+        if (received == '\n') {
+            if (uart_discard_line == 0U &amp;&amp;
+                uart_line_length &gt; 0U) {
+
+                uart_line[uart_line_length] = '\0';
+                uart_line_length = 0U;
+                uart_line_ready = 1U;
+                return;
+            }
+
+            uart_line_length = 0U;
+            uart_discard_line = 0U;
+        }
+        else if (received == '\r') {
+            /* CRLF 줄바꿈의 CR은 제외합니다. */
+        }
+        else if (uart_discard_line == 0U) {
+            if (received &gt;= 32U &amp;&amp; received &lt;= 126U &amp;&amp;
+                uart_line_length &lt; sizeof(uart_line) - 1U) {
+
+                uart_line[uart_line_length++] = (char)received;
+            }
+            else {
+                /* 잘린 명령을 적용하지 않도록 줄 전체를 버립니다. */
+                uart_line_length = 0U;
+                uart_discard_line = 1U;
+            }
+        }
+    }
+}
+
+static void UART_ApplyCommand(void)
+{
+    if (strncmp(uart_line, "V=", 2U) != 0) {
+        return;
+    }
+
+    char *end;
+    const char *start = uart_line + 2;
+
+    errno = 0;
+    const long linear = strtol(start, &amp;end, 10);
+
+    if (end == start || errno == ERANGE) {
+        return;
+    }
+
+    /* 형식: "V=&lt;mm/s&gt; W=&lt;mrad/s&gt;" (기존) 또는 "V=&lt;mm/s&gt; VY=&lt;mm/s&gt; W=&lt;mrad/s&gt;" (메카넘) */
+    long side = 0L;
+    if (strncmp(end, " VY=", 4U) == 0) {
+        start = end + 4;
+        errno = 0;
+        side = strtol(start, &amp;end, 10);
+        if (end == start || errno == ERANGE) {
+            return;
+        }
+    }
+
+    if (strncmp(end, " W=", 3U) != 0) {
+        return;
+    }
+
+    start = end + 3;
+
+    errno = 0;
+    const long angular = strtol(start, &amp;end, 10);
+
+    if (end == start || errno == ERANGE || *end != '\0') {
+        return;
+    }
+
+    /* 이번 명령 인터페이스의 허용 범위입니다. */
+    if (linear &lt; -200L || linear &gt; 200L ||
+        side &lt; -200L || side &gt; 200L ||
+        angular &lt; -2000L || angular &gt; 2000L) {
+        return;
+    }
+
+    /* 모든 값이 정상일 때만 함께 적용합니다. */
+    linear_speed_mm_s = (float)linear;
+    side_speed_mm_s = (float)side;
+    angular_speed_rad_s = (float)angular / 1000.0f;
+
+    last_command_tick = HAL_GetTick();
+}
+
+/*
+ * ROS2로 보내는 telemetry 한 줄을 만든다.
+ *   L=&lt;mm/s&gt; R=&lt;mm/s&gt; X=&lt;mm&gt; Y=&lt;mm&gt; A=&lt;mrad&gt; T=&lt;ms&gt; N=&lt;seq&gt; H=&lt;mrad/s&gt; VY=&lt;mm/s&gt; IS=&lt;0|1&gt;
+ *   IS=1이면 뒤에 QX QY QZ QW(쿼터니언 x10000), GX GY GZ(mrad/s), QA GA(정확도 0~3)를 붙인다.
+ * IMU 값은 센서 자체 축 기준이다.
+ */
+static int Telemetry_Format(uint32_t now)
+{
+	int length = snprintf(
+		uart_message,
+		sizeof(uart_message),
+		"L=%ld R=%ld X=%ld Y=%ld A=%ld T=%lu N=%lu H=%ld VY=%ld",
+		/* 같은 쪽 앞뒤 바퀴 평균 (ROS 계약 L/R 유지). 메카넘에서 L = vx - k w, R = vx + k w 이므로
+		 * 옆 이동 성분은 상쇄된다. ROS wheel_track_m = WHEEL_TRACK_MM + WHEEL_BASE_MM 이어야 한다. */
+		(long)(0.5f * (motor_fl.state.speed_mm_s + motor_rl.state.speed_mm_s)),
+		(long)(0.5f * (motor_fr.state.speed_mm_s + motor_rr.state.speed_mm_s)),
+		(long)robot.state.x_mm,
+		(long)robot.state.y_mm,
+		(long)(robot.state.yaw_rad * 1000.0f),
+		(unsigned long)now,
+		(unsigned long)telemetry_seq,
+		/* 방향 유지 보정 각속도 mrad/s, 직진 보정 중이 아니면 0 */
+		(long)lroundf(robot.hold.correction_rad_s * 1000.0f),
+		/* 로봇 옆(왼쪽 +) 속도 mm/s, 바퀴 4개 평균 속도로 계산 */
+		(long)lroundf(robot.state.vy_mm_s)
+	);
+
+	if (length &lt;= 0 || (size_t)length &gt;= sizeof(uart_message)) {
+		return -1;
+	}
+
+	int added;
+
+	if (ImuApp_IsFresh(IMU_MAX_AGE_MS) != 0U) {
+		added = snprintf(
+			uart_message + length,
+			sizeof(uart_message) - (size_t)length,
+			" IS=1 QX=%ld QY=%ld QZ=%ld QW=%ld GX=%ld GY=%ld GZ=%ld QA=%u GA=%u\r\n",
+			(long)lroundf(g_imu.qx * 10000.0f),
+			(long)lroundf(g_imu.qy * 10000.0f),
+			(long)lroundf(g_imu.qz * 10000.0f),
+			(long)lroundf(g_imu.qw * 10000.0f),
+			(long)lroundf(g_imu.gx * 1000.0f),
+			(long)lroundf(g_imu.gy * 1000.0f),
+			(long)lroundf(g_imu.gz * 1000.0f),
+			(unsigned)g_imu.rotation_status,
+			(unsigned)g_imu.gyro_status
+		);
+	}
+	else {
+		added = snprintf(
+			uart_message + length,
+			sizeof(uart_message) - (size_t)length,
+			" IS=0\r\n"
+		);
+	}
+
+	if (added &lt;= 0 || (size_t)(length + added) &gt;= sizeof(uart_message)) {
+		return -1;
+	}
+
+	return length + added;
+}
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+
+  /* USER CODE BEGIN 1 */
+	uint32_t previous_tick = 0;
+
+	uint32_t previous_uart_tick = 0;
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
+
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  MX_TIM2_Init();
+  MX_TIM1_Init();
+  MX_TIM3_Init();
+  MX_USART2_UART_Init();
+  MX_I2C1_Init();
+  MX_TIM4_Init();
+  MX_TIM8_Init();
+  MX_TIM12_Init();
+  /* USER CODE BEGIN 2 */
+  /* BNO085 리셋·연결·보고서 설정. 모터가 돌기 전이므로 대기해도 안전하다.
+     센서가 없거나 실패해도 모터 제어는 계속 동작한다(g_imu.online = 0). */
+  ImuApp_Init(&amp;hi2c1);
+
+  for (uint32_t i = 0U; i &lt; WHEEL_COUNT; i++) {
+	  if (Motor_Init(robot.wheels[i]) != HAL_OK){
+		  Error_Handler();
+	  }
+  }
+
+  /* 떨림 분석용 고속 기록(RAM). UART telemetry와 무관하다. */
+  DriveLog_Init();
+
+  previous_tick = HAL_GetTick();
+
+  uart_rx_status = HAL_UART_Receive_IT(
+	  &amp;huart2, &amp;uart_rx_byte, 1U
+  );
+
+  if (uart_rx_status != HAL_OK){
+	  Error_Handler();
+  }
+  /* USER CODE END 2 */
+
+  /* Initialize USER push-button, will be used to trigger an interrupt each time it's pressed.*/
+  BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+	  UART_ReceiveTask();
+
+	    if (uart_line_ready != 0U) {
+	        UART_ApplyCommand();
+
+	        uart_line_ready = 0U;
+	    }
+
+	  const uint32_t now = HAL_GetTick();
+
+	    if ((uint32_t)(now - last_command_tick) &gt;= COMMAND_TIMEOUT_MS) {
+	        linear_speed_mm_s = 0.0f;
+	        side_speed_mm_s = 0.0f;
+	        angular_speed_rad_s = 0.0f;
+	    }
+
+
+	  /* IMU 수신. 재연결(수백 ms 대기)은 정지 명령 상태에서만 허용한다. */
+	  ImuApp_Process(
+		  (linear_speed_mm_s == 0.0f &amp;&amp; side_speed_mm_s == 0.0f &amp;&amp;
+		   angular_speed_rad_s == 0.0f) ? 1U : 0U
+	  );
+
+	  /* 제어 주기는 RAM 설정값. 범위를 벗어나면 기본값을 쓴다. */
+	  const uint32_t control_period_ms =
+		  (robot.control_period_ms &gt;= CONTROL_PERIOD_MIN_MS &amp;&amp;
+		   robot.control_period_ms &lt;= CONTROL_PERIOD_MAX_MS)
+		  ? robot.control_period_ms : CONTROL_PERIOD_MS;
+
+	  if ((uint32_t)(now - previous_tick) &gt;= control_period_ms){
+		  const uint32_t sample_dt_ms = now - previous_tick;
+
+		  Robot_SetFeedforward(
+			  &amp;robot,
+			  linear_speed_mm_s,
+			  side_speed_mm_s,
+			  angular_speed_rad_s
+		  );
+
+		  /* 이동 명령(V 또는 VY)이고 W=0일 때만 방향 유지 보정을 더한다. */
+		  const float angular_command = Robot_HeadingHold(
+			  &amp;robot,
+			  linear_speed_mm_s,
+			  side_speed_mm_s,
+			  angular_speed_rad_s,
+			  ImuApp_IsFresh(IMU_MAX_AGE_MS),
+			  g_imu.yaw_rad,
+			  sample_dt_ms
+		  );
+
+		  Robot_SetVelocity(
+			  &amp;robot,
+			  linear_speed_mm_s,
+			  side_speed_mm_s,
+			  angular_command
+		  );
+		  // 모터 측정과 제어 수행
+		  Robot_Update(&amp;robot, sample_dt_ms);
+		  DriveLog_NoteControl();
+
+		  previous_tick = now;
+	  }
+
+	  DriveLog_Process(now, &amp;robot);
+
+	  if ((uint32_t)(now - previous_uart_tick) &gt;= TELEMETRY_PERIOD_MS) {
+		  previous_uart_tick = now;
+
+
+		  if (uart_tx_busy == 0U){
+			  const int length = Telemetry_Format(now);
+			  telemetry_seq++;
+
+			  if (length &gt; 0){
+
+				  uart_tx_busy = 1U;
+
+				  uart_tx_status = HAL_UART_Transmit_IT(
+					  &amp;huart2,
+					  (uint8_t *)uart_message,
+					  (uint16_t)length
+				  );
+
+				  if (uart_tx_status != HAL_OK){
+					  uart_tx_busy = 0U;
+				  }
+			  }
+		  }
+	  }
+  }
+  /* USER CODE END 3 */
+}
+
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /* encorder_test 설정: ST-LINK MCO 8 MHz를 HSE Bypass로 시도하고,
+   * 준비 실패 시 HSI로 복귀한다. 두 경로 모두 SYSCLK 84 MHz.
+   * CubeMX 재생성 시 이 사용자 변경이 덮어써지므로 다시 적용해야 한다. */
+  uint8_t hse_active = 0U;
+  {
+    RCC_OscInitTypeDef hse_probe = {0};
+    hse_probe.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+    hse_probe.HSEState = RCC_HSE_BYPASS;
+    hse_probe.PLL.PLLState = RCC_PLL_NONE;
+    if (HAL_RCC_OscConfig(&amp;hse_probe) == HAL_OK){
+      hse_active = 1U;
+    }
+    else{
+      hse_probe.HSEState = RCC_HSE_OFF;
+      if (HAL_RCC_OscConfig(&amp;hse_probe) != HAL_OK){
+        Error_Handler();
+      }
+    }
+  }
+
+  /** Configure the main internal regulator output voltage
+  */
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE3);
+
+  /** Initializes the RCC Oscillators according to the specified parameters
+  * in the RCC_OscInitTypeDef structure.
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource =
+      hse_active != 0U ? RCC_PLLSOURCE_HSE : RCC_PLLSOURCE_HSI;
+  RCC_OscInitStruct.PLL.PLLM = hse_active != 0U ? 8U : 16U;
+  RCC_OscInitStruct.PLL.PLLN = 336;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV4;
+  RCC_OscInitStruct.PLL.PLLQ = 2;
+  RCC_OscInitStruct.PLL.PLLR = 2;
+  if (HAL_RCC_OscConfig(&amp;RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&amp;RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/**
+  * @brief I2C1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_I2C1_Init(void)
+{
+
+  /* USER CODE BEGIN I2C1_Init 0 */
+
+  /* USER CODE END I2C1_Init 0 */
+
+  /* USER CODE BEGIN I2C1_Init 1 */
+
+  /* USER CODE END I2C1_Init 1 */
+  hi2c1.Instance = I2C1;
+  hi2c1.Init.ClockSpeed = 100000;
+  hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
+  hi2c1.Init.OwnAddress1 = 0;
+  hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+  hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+  hi2c1.Init.OwnAddress2 = 0;
+  hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+  hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+  if (HAL_I2C_Init(&amp;hi2c1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN I2C1_Init 2 */
+
+  /* USER CODE END I2C1_Init 2 */
+
+}
+
+/**
+  * @brief TIM1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM1_Init(void)
+{
+
+  /* USER CODE BEGIN TIM1_Init 0 */
+
+  /* USER CODE END TIM1_Init 0 */
+
+  TIM_Encoder_InitTypeDef sConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM1_Init 1 */
+
+  /* USER CODE END TIM1_Init 1 */
+  htim1.Instance = TIM1;
+  htim1.Init.Prescaler = 0;
+  htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim1.Init.Period = 65535;
+  htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim1.Init.RepetitionCounter = 0;
+  htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC1Filter = 4;
+  sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC2Filter = 4;
+  if (HAL_TIM_Encoder_Init(&amp;htim1, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim1, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM1_Init 2 */
+
+  /* USER CODE END TIM1_Init 2 */
+
+}
+
+/**
+  * @brief TIM2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM2_Init(void)
+{
+
+  /* USER CODE BEGIN TIM2_Init 0 */
+
+  /* USER CODE END TIM2_Init 0 */
+
+  TIM_Encoder_InitTypeDef sConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM2_Init 1 */
+
+  /* USER CODE END TIM2_Init 1 */
+  htim2.Instance = TIM2;
+  htim2.Init.Prescaler = 0;
+  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim2.Init.Period = 4294967295;
+  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC1Filter = 4;
+  sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC2Filter = 4;
+  if (HAL_TIM_Encoder_Init(&amp;htim2, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim2, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM2_Init 2 */
+
+  /* USER CODE END TIM2_Init 2 */
+
+}
+
+/**
+  * @brief TIM3 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM3_Init(void)
+{
+
+  /* USER CODE BEGIN TIM3_Init 0 */
+
+  /* USER CODE END TIM3_Init 0 */
+
+  TIM_Encoder_InitTypeDef sConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM3_Init 1 */
+
+  /* USER CODE END TIM3_Init 1 */
+  htim3.Instance = TIM3;
+  htim3.Init.Prescaler = 0;
+  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim3.Init.Period = 65535;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC1Filter = 4;
+  sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC2Filter = 4;
+  if (HAL_TIM_Encoder_Init(&amp;htim3, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim3, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM3_Init 2 */
+
+  /* USER CODE END TIM3_Init 2 */
+
+}
+
+/**
+  * @brief TIM4 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM4_Init(void)
+{
+
+  /* USER CODE BEGIN TIM4_Init 0 */
+
+  /* USER CODE END TIM4_Init 0 */
+
+  TIM_Encoder_InitTypeDef sConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM4_Init 1 */
+
+  /* USER CODE END TIM4_Init 1 */
+  htim4.Instance = TIM4;
+  htim4.Init.Prescaler = 0;
+  htim4.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim4.Init.Period = 65535;
+  htim4.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim4.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC1Filter = 4;
+  sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC2Filter = 4;
+  if (HAL_TIM_Encoder_Init(&amp;htim4, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim4, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM4_Init 2 */
+
+  /* USER CODE END TIM4_Init 2 */
+
+}
+
+/**
+  * @brief TIM8 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM8_Init(void)
+{
+
+  /* USER CODE BEGIN TIM8_Init 0 */
+
+  /* USER CODE END TIM8_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+  TIM_BreakDeadTimeConfigTypeDef sBreakDeadTimeConfig = {0};
+
+  /* USER CODE BEGIN TIM8_Init 1 */
+
+  /* USER CODE END TIM8_Init 1 */
+  htim8.Instance = TIM8;
+  htim8.Init.Prescaler = 0;
+  htim8.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim8.Init.Period = 4199;
+  htim8.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim8.Init.RepetitionCounter = 0;
+  htim8.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  if (HAL_TIM_Base_Init(&amp;htim8) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&amp;htim8, &amp;sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_Init(&amp;htim8) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim8, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCNPolarity = TIM_OCNPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
+  sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim8, &amp;sConfigOC, TIM_CHANNEL_3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim8, &amp;sConfigOC, TIM_CHANNEL_4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
+  sBreakDeadTimeConfig.OffStateIDLEMode = TIM_OSSI_DISABLE;
+  sBreakDeadTimeConfig.LockLevel = TIM_LOCKLEVEL_OFF;
+  sBreakDeadTimeConfig.DeadTime = 0;
+  sBreakDeadTimeConfig.BreakState = TIM_BREAK_DISABLE;
+  sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
+  sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
+  if (HAL_TIMEx_ConfigBreakDeadTime(&amp;htim8, &amp;sBreakDeadTimeConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM8_Init 2 */
+
+  /* USER CODE END TIM8_Init 2 */
+  HAL_TIM_MspPostInit(&amp;htim8);
+
+}
+
+/**
+  * @brief TIM12 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM12_Init(void)
+{
+
+  /* USER CODE BEGIN TIM12_Init 0 */
+
+  /* USER CODE END TIM12_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+
+  /* USER CODE BEGIN TIM12_Init 1 */
+
+  /* USER CODE END TIM12_Init 1 */
+  htim12.Instance = TIM12;
+  htim12.Init.Prescaler = 0;
+  htim12.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim12.Init.Period = 4199;
+  htim12.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim12.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  if (HAL_TIM_Base_Init(&amp;htim12) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&amp;htim12, &amp;sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_Init(&amp;htim12) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim12, &amp;sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim12, &amp;sConfigOC, TIM_CHANNEL_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM12_Init 2 */
+
+  /* USER CODE END TIM12_Init 2 */
+  HAL_TIM_MspPostInit(&amp;htim12);
+
+}
+
+/**
+  * @brief USART2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_USART2_UART_Init(void)
+{
+
+  /* USER CODE BEGIN USART2_Init 0 */
+
+  /* USER CODE END USART2_Init 0 */
+
+  /* USER CODE BEGIN USART2_Init 1 */
+
+  /* USER CODE END USART2_Init 1 */
+  huart2.Instance = USART2;
+  huart2.Init.BaudRate = 115200;
+  huart2.Init.WordLength = UART_WORDLENGTH_8B;
+  huart2.Init.StopBits = UART_STOPBITS_1;
+  huart2.Init.Parity = UART_PARITY_NONE;
+  huart2.Init.Mode = UART_MODE_TX_RX;
+  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+  if (HAL_UART_Init(&amp;huart2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN USART2_Init 2 */
+
+  /* USER CODE END USART2_Init 2 */
+
+}
+
+/**
+  * @brief GPIO Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_GPIO_Init(void)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  /* USER CODE BEGIN MX_GPIO_Init_1 */
+
+  /* USER CODE END MX_GPIO_Init_1 */
+
+  /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOH_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOC, RL_DIR_Pin|RR_DIR_Pin|FL_DIR_Pin|FR_DIR_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(IMU_RST_GPIO_Port, IMU_RST_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pins : RL_DIR_Pin RR_DIR_Pin FL_DIR_Pin FR_DIR_Pin
+                           IMU_RST_Pin */
+  GPIO_InitStruct.Pin = RL_DIR_Pin|RR_DIR_Pin|FL_DIR_Pin|FR_DIR_Pin
+                          |IMU_RST_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOC, &amp;GPIO_InitStruct);
+
+  /*Configure GPIO pin : LD2_Pin */
+  GPIO_InitStruct.Pin = LD2_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(LD2_GPIO_Port, &amp;GPIO_InitStruct);
+
+  /*Configure GPIO pin : IMU_INT_Pin */
+  GPIO_InitStruct.Pin = IMU_INT_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(IMU_INT_GPIO_Port, &amp;GPIO_InitStruct);
+
+  /* USER CODE BEGIN MX_GPIO_Init_2 */
+
+  /* USER CODE END MX_GPIO_Init_2 */
+}
+
+/* USER CODE BEGIN 4 */
+
+/* USER CODE END 4 */
+
+/**
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
+void Error_Handler(void)
+{
+  /* USER CODE BEGIN Error_Handler_Debug */
+	/* 모터 PWM 4채널 정지 (초기화 전이면 Instance가 비어 있어 건너뜀) */
+	if (htim8.Instance == TIM8)
+	{
+		HAL_TIM_PWM_Stop(&amp;htim8, TIM_CHANNEL_3);
+		HAL_TIM_PWM_Stop(&amp;htim8, TIM_CHANNEL_4);
+	}
+	if (htim12.Instance == TIM12)
+	{
+		HAL_TIM_PWM_Stop(&amp;htim12, TIM_CHANNEL_1);
+		HAL_TIM_PWM_Stop(&amp;htim12, TIM_CHANNEL_2);
+	}
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+#ifdef USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-MCU-2-E1" data-id="MCU-2-E1" hidden>
+  <div class="crumb">MCU-2 › 세부·오류</div>
+  <h2>USB 케이블 불량으로 통신 끊김 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>주행 중·정지 중 여러 번 serial이 끊겼다.</dd>
+    <dt>원인</dt><dd>예전 USB 케이블.</dd>
+    <dt>조치</dt><dd>케이블 교체 후 1000 mrad/s 회전에서도 끊김 없음, MCU 리셋 없음(<code>RCC_CSR</code> 0).</dd>
+  </dl>
+  <p><a href="#MCU-2">← MCU-2 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-3" data-id="MCU-3" hidden>
+  <div class="crumb"><a href="#MCU">MCU</a> › MCU-3</div>
+  <h2>MCU-3 · 엔코더 풀업과 방향 점검 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-07</div>
+  <h3>진행 요약</h3>
+  
+<p>자작 HAT를 단 뒤, 엔코더 입력 8핀을 STM32 내부 풀업으로 바꾸고 바퀴마다 손으로 돌려 방향을 확인했다.</p>
+<ul>
+<li>풀업 전: 아무것도 안 꽂아도 바퀴당 약 24 mm/s가 잡혔다(60 Hz 전원 잡음).</li>
+<li>풀업 후: 0 mm/s. 플래시 후 확인 완료.</li>
+<li>손 돌리기 점검 도구 <code>enc_check.py</code>로 4바퀴 방향 확인.</li>
+</ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#MCU-3-E1">떠 있는 입력이 잡음을 받음</a></li><li><span class="badge ok">해결</span> <a href="#MCU-3-E2">왼쪽 엔코더 두 개 방향 반대</a></li><li><span class="badge ok">해결</span> <a href="#MCU-3-E3">FR 바퀴 폭주(−350 mm/s)</a></li><li><span class="badge ok">해결</span> <a href="#MCU-3-E4">바퀴를 옮겨 돌릴 때 "판단 불가" 표시</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>enc_check.py — 손 돌리기 점검</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>STM32 telemetry를 읽고 <code>L</code>, <code>R</code>, <code>VY</code> 세 값의 부호 조합으로 "지금 어느 바퀴가 어느 방향으로 도는지"를 추정해 보여 준다.</p>
+<h4>원리</h4>
+<p>바퀴 하나만 돌리면 기구학 식에서 그 바퀴 항만 남는다. 예를 들어 FL만 앞으로 돌면
+<code>L = (FL + RL)/2 &gt; 0</code>, <code>R = 0</code>, <code>VY ∝ −FL &lt; 0</code>. 그래서 부호 3개 조합이 바퀴마다 다르다.</p>
+<pre><code class="language-python">GUESS = {(1, 0, -1): 'FL 앞으로', (1, 0, 1): 'RL 앞으로',
+         (0, 1, 1): 'FR 앞으로', (0, 1, -1): 'RR 앞으로', ...}</code></pre>
+<h4>배울 점</h4>
+<ul>
+<li><code>TH = 3</code> mm/s 아래는 0으로 본다. 잡음 때문에 부호가 깜빡이는 것을 막는 문턱값이다.</li>
+<li>모르는 키나 숫자가 아닌 값은 <code>try/except</code>로 건너뛴다. telemetry 필드가 늘어나도 도구가 깨지지 않는다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>enc_check.py</code> (39줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-3-code1">복사</button></div>
+    <pre><code id="MCU-3-code1" class="language-python">#!/usr/bin/env python3
+"""엔코더 손 돌리기 점검: STM32 telemetry를 읽어 어느 바퀴가 어느 방향으로 도는지 표시한다.
+
+바퀴 하나만 손으로 돌릴 때 (vy_sign = +1 기준):
+  FL 앞으로: L+  R0  VY-     RL 앞으로: L+  R0  VY+
+  FR 앞으로: L0  R+  VY+     RR 앞으로: L0  R+  VY-
+사용: python3 tools/enc_check.py [/dev/ttyACM0]   (종료 Ctrl+C, ROS 브리지가 포트를 쓰고 있으면 먼저 끈다)
+"""
+import sys
+import serial
+
+port = sys.argv[1] if len(sys.argv) &gt; 1 else '/dev/ttyACM0'
+s = serial.Serial(port, 115200, timeout=0.5)
+TH = 3  # mm/s, 이보다 작으면 멈춤으로 본다
+
+
+def sgn(v):
+    return 0 if abs(v) &lt; TH else (1 if v &gt; 0 else -1)
+
+
+GUESS = {(1, 0, -1): 'FL 앞으로', (-1, 0, 1): 'FL 뒤로', (1, 0, 1): 'RL 앞으로', (-1, 0, -1): 'RL 뒤로',
+         (0, 1, 1): 'FR 앞으로', (0, -1, -1): 'FR 뒤로', (0, 1, -1): 'RR 앞으로', (0, -1, 1): 'RR 뒤로',
+         (0, 0, 0): '멈춤'}
+
+while True:
+    line = s.readline().decode(errors='replace').strip()
+    if not line.startswith('L='):
+        continue
+    d = {}
+    for tok in line.split():
+        if '=' in tok:
+            k, v = tok.split('=', 1)
+            try:
+                d[k] = int(v)
+            except ValueError:
+                pass
+    L, R, VY = d.get('L', 0), d.get('R', 0), d.get('VY', 0)
+    g = GUESS.get((sgn(L), sgn(R), sgn(VY)), '여러 바퀴 / 판단 불가')
+    print(f"L={L:5d}  R={R:5d}  VY={VY:5d}  X={d.get('X', 0):6d}  IS={d.get('IS', 0)}   → {g}", flush=True)
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>stm32f4xx_hal_msp.c — 엔코더 핀 풀업</b> <span class="by">CubeMX 생성 + Claude 수정</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>CubeMX가 만드는 주변장치 핀 설정 파일이다. 타이머 1~4의 엔코더 모드 핀 설정에서 한 줄씩만 바꿨다.</p>
+<pre><code class="language-c">GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+GPIO_InitStruct.Pull = GPIO_PULLUP;      // 바꾼 줄 (이전 GPIO_NOPULL)
+GPIO_InitStruct.Alternate = GPIO_AF1_TIM1;</code></pre>
+<h4>풀업이 무엇인가</h4>
+<ul>
+<li>핀과 3.3 V 사이에 약 40 kΩ 저항을 칩 안에서 연결한다. 아무것도 안 꽂히면 핀이 High로 고정되어 잡음에 흔들리지 않는다.</li>
+<li>JGB37-520 엔코더(홀 센서, 오픈 컬렉터 계열)는 신호를 Low로 당기는 방식이라 풀업이 있어야 High가 제대로 나온다.</li>
+<li>내부 풀업은 약하다(40 kΩ). 선이 길거나 잡음이 크면 외부 저항(4.7–10 kΩ)이 더 확실하다.</li>
+</ul>
+<p>참고: 타이머 입력 필터(<code>IC1Filter = 4</code>)도 짧은 잡음 펄스를 걸러 준다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>stm32f4xx_hal_msp.c</code> (530줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-3-code2">복사</button></div>
+    <pre><code id="MCU-3-code2" class="language-c">/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file         stm32f4xx_hal_msp.c
+  * @brief        This file provides code for the MSP Initialization
+  *               and de-Initialization codes.
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+/* USER CODE BEGIN Includes */
+
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN TD */
+
+/* USER CODE END TD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN Define */
+
+/* USER CODE END Define */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN Macro */
+
+/* USER CODE END Macro */
+
+/* Private variables ---------------------------------------------------------*/
+/* USER CODE BEGIN PV */
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/* External functions --------------------------------------------------------*/
+/* USER CODE BEGIN ExternalFunctions */
+
+/* USER CODE END ExternalFunctions */
+
+/* USER CODE BEGIN 0 */
+
+/* USER CODE END 0 */
+
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
+                    /**
+  * Initializes the Global MSP.
+  */
+void HAL_MspInit(void)
+{
+
+  /* USER CODE BEGIN MspInit 0 */
+
+  /* USER CODE END MspInit 0 */
+
+  __HAL_RCC_SYSCFG_CLK_ENABLE();
+  __HAL_RCC_PWR_CLK_ENABLE();
+
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_0);
+
+  /* System interrupt init*/
+
+  /* USER CODE BEGIN MspInit 1 */
+
+  /* USER CODE END MspInit 1 */
+}
+
+/**
+  * @brief I2C MSP Initialization
+  * This function configures the hardware resources used in this example
+  * @param hi2c: I2C handle pointer
+  * @retval None
+  */
+void HAL_I2C_MspInit(I2C_HandleTypeDef* hi2c)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  if(hi2c-&gt;Instance==I2C1)
+  {
+    /* USER CODE BEGIN I2C1_MspInit 0 */
+
+    /* USER CODE END I2C1_MspInit 0 */
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    /**I2C1 GPIO Configuration
+    PB8     ------&gt; I2C1_SCL
+    PB9     ------&gt; I2C1_SDA
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF4_I2C1;
+    HAL_GPIO_Init(GPIOB, &amp;GPIO_InitStruct);
+
+    /* Peripheral clock enable */
+    __HAL_RCC_I2C1_CLK_ENABLE();
+    /* USER CODE BEGIN I2C1_MspInit 1 */
+
+    /* USER CODE END I2C1_MspInit 1 */
+
+  }
+
+}
+
+/**
+  * @brief I2C MSP De-Initialization
+  * This function freeze the hardware resources used in this example
+  * @param hi2c: I2C handle pointer
+  * @retval None
+  */
+void HAL_I2C_MspDeInit(I2C_HandleTypeDef* hi2c)
+{
+  if(hi2c-&gt;Instance==I2C1)
+  {
+    /* USER CODE BEGIN I2C1_MspDeInit 0 */
+
+    /* USER CODE END I2C1_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_I2C1_CLK_DISABLE();
+
+    /**I2C1 GPIO Configuration
+    PB8     ------&gt; I2C1_SCL
+    PB9     ------&gt; I2C1_SDA
+    */
+    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_8);
+
+    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_9);
+
+    /* USER CODE BEGIN I2C1_MspDeInit 1 */
+
+    /* USER CODE END I2C1_MspDeInit 1 */
+  }
+
+}
+
+/**
+  * @brief TIM_Base MSP Initialization
+  * This function configures the hardware resources used in this example
+  * @param htim_base: TIM_base handle pointer
+  * @retval None
+  */
+void HAL_TIM_Base_MspInit(TIM_HandleTypeDef* htim_base)
+{
+  if(htim_base-&gt;Instance==TIM8)
+  {
+    /* USER CODE BEGIN TIM8_MspInit 0 */
+
+    /* USER CODE END TIM8_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM8_CLK_ENABLE();
+    /* USER CODE BEGIN TIM8_MspInit 1 */
+
+    /* USER CODE END TIM8_MspInit 1 */
+  }
+  else if(htim_base-&gt;Instance==TIM12)
+  {
+    /* USER CODE BEGIN TIM12_MspInit 0 */
+
+    /* USER CODE END TIM12_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM12_CLK_ENABLE();
+    /* USER CODE BEGIN TIM12_MspInit 1 */
+
+    /* USER CODE END TIM12_MspInit 1 */
+  }
+
+}
+
+/**
+  * @brief TIM_Encoder MSP Initialization
+  * This function configures the hardware resources used in this example
+  * @param htim_encoder: TIM_encoder handle pointer
+  * @retval None
+  */
+void HAL_TIM_Encoder_MspInit(TIM_HandleTypeDef* htim_encoder)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  if(htim_encoder-&gt;Instance==TIM1)
+  {
+    /* USER CODE BEGIN TIM1_MspInit 0 */
+
+    /* USER CODE END TIM1_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM1_CLK_ENABLE();
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /**TIM1 GPIO Configuration
+    PA8     ------&gt; TIM1_CH1
+    PA9     ------&gt; TIM1_CH2
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF1_TIM1;
+    HAL_GPIO_Init(GPIOA, &amp;GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM1_MspInit 1 */
+
+    /* USER CODE END TIM1_MspInit 1 */
+  }
+  else if(htim_encoder-&gt;Instance==TIM2)
+  {
+    /* USER CODE BEGIN TIM2_MspInit 0 */
+
+    /* USER CODE END TIM2_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM2_CLK_ENABLE();
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /**TIM2 GPIO Configuration
+    PA0-WKUP     ------&gt; TIM2_CH1
+    PA1     ------&gt; TIM2_CH2
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF1_TIM2;
+    HAL_GPIO_Init(GPIOA, &amp;GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM2_MspInit 1 */
+
+    /* USER CODE END TIM2_MspInit 1 */
+  }
+  else if(htim_encoder-&gt;Instance==TIM3)
+  {
+    /* USER CODE BEGIN TIM3_MspInit 0 */
+
+    /* USER CODE END TIM3_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM3_CLK_ENABLE();
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /**TIM3 GPIO Configuration
+    PA6     ------&gt; TIM3_CH1
+    PA7     ------&gt; TIM3_CH2
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF2_TIM3;
+    HAL_GPIO_Init(GPIOA, &amp;GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM3_MspInit 1 */
+
+    /* USER CODE END TIM3_MspInit 1 */
+  }
+  else if(htim_encoder-&gt;Instance==TIM4)
+  {
+    /* USER CODE BEGIN TIM4_MspInit 0 */
+
+    /* USER CODE END TIM4_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM4_CLK_ENABLE();
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    /**TIM4 GPIO Configuration
+    PB6     ------&gt; TIM4_CH1
+    PB7     ------&gt; TIM4_CH2
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF2_TIM4;
+    HAL_GPIO_Init(GPIOB, &amp;GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM4_MspInit 1 */
+
+    /* USER CODE END TIM4_MspInit 1 */
+  }
+
+}
+
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef* htim)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  if(htim-&gt;Instance==TIM8)
+  {
+    /* USER CODE BEGIN TIM8_MspPostInit 0 */
+
+    /* USER CODE END TIM8_MspPostInit 0 */
+
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    /**TIM8 GPIO Configuration
+    PC8     ------&gt; TIM8_CH3
+    PC9     ------&gt; TIM8_CH4
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF3_TIM8;
+    HAL_GPIO_Init(GPIOC, &amp;GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM8_MspPostInit 1 */
+
+    /* USER CODE END TIM8_MspPostInit 1 */
+  }
+  else if(htim-&gt;Instance==TIM12)
+  {
+    /* USER CODE BEGIN TIM12_MspPostInit 0 */
+
+    /* USER CODE END TIM12_MspPostInit 0 */
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    /**TIM12 GPIO Configuration
+    PB14     ------&gt; TIM12_CH1
+    PB15     ------&gt; TIM12_CH2
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_14|GPIO_PIN_15;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF9_TIM12;
+    HAL_GPIO_Init(GPIOB, &amp;GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM12_MspPostInit 1 */
+
+    /* USER CODE END TIM12_MspPostInit 1 */
+  }
+
+}
+/**
+  * @brief TIM_Base MSP De-Initialization
+  * This function configures the hardware resources used in this example
+  * @param htim_base: TIM_base handle pointer
+  * @retval None
+  */
+void HAL_TIM_Base_MspDeInit(TIM_HandleTypeDef* htim_base)
+{
+  if(htim_base-&gt;Instance==TIM8)
+  {
+    /* USER CODE BEGIN TIM8_MspDeInit 0 */
+
+    /* USER CODE END TIM8_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM8_CLK_DISABLE();
+    /* USER CODE BEGIN TIM8_MspDeInit 1 */
+
+    /* USER CODE END TIM8_MspDeInit 1 */
+  }
+  else if(htim_base-&gt;Instance==TIM12)
+  {
+    /* USER CODE BEGIN TIM12_MspDeInit 0 */
+
+    /* USER CODE END TIM12_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM12_CLK_DISABLE();
+    /* USER CODE BEGIN TIM12_MspDeInit 1 */
+
+    /* USER CODE END TIM12_MspDeInit 1 */
+  }
+
+}
+
+/**
+  * @brief TIM_Encoder MSP De-Initialization
+  * This function configures the hardware resources used in this example
+  * @param htim_encoder: TIM_encoder handle pointer
+  * @retval None
+  */
+void HAL_TIM_Encoder_MspDeInit(TIM_HandleTypeDef* htim_encoder)
+{
+  if(htim_encoder-&gt;Instance==TIM1)
+  {
+    /* USER CODE BEGIN TIM1_MspDeInit 0 */
+
+    /* USER CODE END TIM1_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM1_CLK_DISABLE();
+
+    /**TIM1 GPIO Configuration
+    PA8     ------&gt; TIM1_CH1
+    PA9     ------&gt; TIM1_CH2
+    */
+    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_8|GPIO_PIN_9);
+
+    /* USER CODE BEGIN TIM1_MspDeInit 1 */
+
+    /* USER CODE END TIM1_MspDeInit 1 */
+  }
+  else if(htim_encoder-&gt;Instance==TIM2)
+  {
+    /* USER CODE BEGIN TIM2_MspDeInit 0 */
+
+    /* USER CODE END TIM2_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM2_CLK_DISABLE();
+
+    /**TIM2 GPIO Configuration
+    PA0-WKUP     ------&gt; TIM2_CH1
+    PA1     ------&gt; TIM2_CH2
+    */
+    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_0|GPIO_PIN_1);
+
+    /* USER CODE BEGIN TIM2_MspDeInit 1 */
+
+    /* USER CODE END TIM2_MspDeInit 1 */
+  }
+  else if(htim_encoder-&gt;Instance==TIM3)
+  {
+    /* USER CODE BEGIN TIM3_MspDeInit 0 */
+
+    /* USER CODE END TIM3_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM3_CLK_DISABLE();
+
+    /**TIM3 GPIO Configuration
+    PA6     ------&gt; TIM3_CH1
+    PA7     ------&gt; TIM3_CH2
+    */
+    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_6|GPIO_PIN_7);
+
+    /* USER CODE BEGIN TIM3_MspDeInit 1 */
+
+    /* USER CODE END TIM3_MspDeInit 1 */
+  }
+  else if(htim_encoder-&gt;Instance==TIM4)
+  {
+    /* USER CODE BEGIN TIM4_MspDeInit 0 */
+
+    /* USER CODE END TIM4_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM4_CLK_DISABLE();
+
+    /**TIM4 GPIO Configuration
+    PB6     ------&gt; TIM4_CH1
+    PB7     ------&gt; TIM4_CH2
+    */
+    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_6|GPIO_PIN_7);
+
+    /* USER CODE BEGIN TIM4_MspDeInit 1 */
+
+    /* USER CODE END TIM4_MspDeInit 1 */
+  }
+
+}
+
+/**
+  * @brief UART MSP Initialization
+  * This function configures the hardware resources used in this example
+  * @param huart: UART handle pointer
+  * @retval None
+  */
+void HAL_UART_MspInit(UART_HandleTypeDef* huart)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  if(huart-&gt;Instance==USART2)
+  {
+    /* USER CODE BEGIN USART2_MspInit 0 */
+
+    /* USER CODE END USART2_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_USART2_CLK_ENABLE();
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /**USART2 GPIO Configuration
+    PA2     ------&gt; USART2_TX
+    PA3     ------&gt; USART2_RX
+    */
+    GPIO_InitStruct.Pin = USART_TX_Pin|USART_RX_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &amp;GPIO_InitStruct);
+
+    /* USART2 interrupt Init */
+    HAL_NVIC_SetPriority(USART2_IRQn, 0, 0);
+    HAL_NVIC_EnableIRQ(USART2_IRQn);
+    /* USER CODE BEGIN USART2_MspInit 1 */
+
+    /* USER CODE END USART2_MspInit 1 */
+
+  }
+
+}
+
+/**
+  * @brief UART MSP De-Initialization
+  * This function freeze the hardware resources used in this example
+  * @param huart: UART handle pointer
+  * @retval None
+  */
+void HAL_UART_MspDeInit(UART_HandleTypeDef* huart)
+{
+  if(huart-&gt;Instance==USART2)
+  {
+    /* USER CODE BEGIN USART2_MspDeInit 0 */
+
+    /* USER CODE END USART2_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_USART2_CLK_DISABLE();
+
+    /**USART2 GPIO Configuration
+    PA2     ------&gt; USART2_TX
+    PA3     ------&gt; USART2_RX
+    */
+    HAL_GPIO_DeInit(GPIOA, USART_TX_Pin|USART_RX_Pin);
+
+    /* USART2 interrupt DeInit */
+    HAL_NVIC_DisableIRQ(USART2_IRQn);
+    /* USER CODE BEGIN USART2_MspDeInit 1 */
+
+    /* USER CODE END USART2_MspDeInit 1 */
+  }
+
+}
+
+/* USER CODE BEGIN 1 */
+
+/* USER CODE END 1 */
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-MCU-3-E1" data-id="MCU-3-E1" hidden>
+  <div class="crumb">MCU-3 › 세부·오류</div>
+  <h2>떠 있는 입력이 잡음을 받음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>엔코더를 안 꽂았는데 속도가 약 24 mm/s로 나오고, 핀을 손으로 만지면 더 커졌다.</dd>
+    <dt>원인</dt><dd>입력 핀이 어디에도 연결되지 않은 "떠 있는" 상태라 주변 60 Hz 전원 잡음이 그대로 들어왔다. 엔코더 카운터는 A/B 4개 모서리를 다 세므로 60 Hz × 4 = 초당 240 카운트 ≈ 24 mm/s.</dd>
+    <dt>조치</dt><dd><code>stm32f4xx_hal_msp.c</code>의 엔코더 핀 설정을 <code>GPIO_NOPULL</code> → <code>GPIO_PULLUP</code>으로 바꾸고, <code>.ioc</code>에도 같게 적어 CubeMX 재생성 때 지워지지 않게 했다.</dd>
+  </dl>
+  <p><a href="#MCU-3">← MCU-3 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-3-E2" data-id="MCU-3-E2" hidden>
+  <div class="crumb">MCU-3 › 세부·오류</div>
+  <h2>왼쪽 엔코더 두 개 방향 반대 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>왼쪽 바퀴를 앞으로 돌렸는데 속도가 음수로 나왔다.</dd>
+    <dt>원인</dt><dd>HAT 배선에서 왼쪽 엔코더 A/B 선이 바뀜.</dd>
+    <dt>조치</dt><dd>사용자가 A/B 선을 바꿔 연결.</dd>
+  </dl>
+  <p><a href="#MCU-3">← MCU-3 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-3-E3" data-id="MCU-3-E3" hidden>
+  <div class="crumb">MCU-3 › 세부·오류</div>
+  <h2>FR 바퀴 폭주(−350 mm/s) <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>주행 시험 중 FR이 반대 방향으로 빠르게 돌았다.</dd>
+    <dt>원인</dt><dd>FR 커넥터를 반대로 꽂음. 엔코더 부호가 반대가 되면 PI 제어가 오차를 키우는 쪽으로 출력을 올린다(양의 되먹임).</dd>
+    <dt>조치</dt><dd>커넥터를 바로 꽂음. 이후 시험 스크립트의 정지 기준을 150 → 부호 검사 + 200 mm/s로 강화.</dd>
+  </dl>
+  <p><a href="#MCU-3">← MCU-3 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-3-E4" data-id="MCU-3-E4" hidden>
+  <div class="crumb">MCU-3 › 세부·오류</div>
+  <h2>바퀴를 옮겨 돌릴 때 "판단 불가" 표시 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>바퀴를 바꿔 돌리는 순간 <code>여러 바퀴 / 판단 불가</code>가 잠깐 뜬다.</dd>
+    <dt>원인</dt><dd>속도가 평균 창으로 계산돼서 앞 바퀴 속도가 남아 있는 동안 두 바퀴가 같이 보인다. 정상 동작.</dd>
+    <dt>조치</dt><dd>한 바퀴씩 돌리고 1초 정도 기다린 값을 본다.</dd>
+  </dl>
+  <p><a href="#MCU-3">← MCU-3 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-4" data-id="MCU-4" hidden>
+  <div class="crumb"><a href="#MCU">MCU</a> › MCU-4</div>
+  <h2>MCU-4 · 주행 시험 (십자·사각·원·대각선) <span class="badge warn">문제 있음</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>바닥에서 여러 경로를 달리며 엔코더 기록을 남겼다. 회전·십자·사각·원은 정상, 대각선에서 FL·RR 미끄러짐이 남아 있다.</p>
+<ul>
+<li><code>mecanum_log_test.py</code>: 원·사각·십자·회전 시험 + SWD로 엔코더 레지스터를 직접 읽어 CSV 기록.</li>
+<li><code>diag.py</code>: 대각선 4방향, 각 3초. 부호 이상이나 200 mm/s 초과 시 바로 정지.</li>
+</ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge warn">미해결</span> <a href="#MCU-4-E1">대각선에서 FL·RR 미끄러짐</a></li><li><span class="badge ok">해결</span> <a href="#MCU-4-E2">안전 정지 기준이 너무 느슨했음</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>diag.py — 대각선 시험</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>대각선 4방향(앞-왼, 뒤-오른, 앞-오른, 뒤-왼)을 각 3초 달리고, 각 구간의 이동 거리·진행각·끝 방향을 출력한다.</p>
+<h4>구조</h4>
+<ul>
+<li><code>poll()</code>: serial에서 받은 바이트를 줄 단위로 잘라 최신 telemetry를 <code>st</code> 딕셔너리에 갱신한다. 줄이 덜 왔으면 <code>buf</code>에 남겨 둔다.</li>
+<li><code>hold(v, vy, sec)</code>: 0.1초마다 같은 명령을 다시 보낸다. STM32는 0.5초 동안 명령이 없으면 멈추므로 계속 보내야 한다.</li>
+<li><code>loc()</code>: 시작 위치·방향 기준으로 좌표를 돌려서 "로봇 처음 방향 기준" 이동을 계산한다.</li>
+<li><code>finally</code>에서 정지 명령을 5번 보낸다. Ctrl+C나 오류로 끝나도 로봇이 멈춘다.</li>
+</ul>
+<h4>주의</h4>
+<p>출력은 엔코더 기준이라 바퀴가 미끄러진 만큼은 보이지 않는다. 미끄러짐은 눈이나 LiDAR·IMU로 따로 봐야 한다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>diag.py</code> (87줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-4-code1">복사</button></div>
+    <pre><code id="MCU-4-code1" class="language-python">#!/usr/bin/env python3
+"""메카넘 대각선 주행 시험 (2026-12-08).
+
+앞-왼쪽 -&gt; 뒤-오른쪽 -&gt; 앞-오른쪽 -&gt; 뒤-왼쪽, 각 3초 (V, VY 성분 각 70 mm/s, 도는 두 바퀴는 140 mm/s).
+출발 0.8초 뒤부터 L/R/VY 부호가 명령과 반대이거나 200 mm/s를 넘으면 즉시 정지.
+출력은 엔코더 odometry 기준이라 바퀴 미끄러짐은 보이지 않는다.
+사용: python3 tools/diag.py   (ROS 브리지가 /dev/ttyACM0를 쓰고 있으면 먼저 끈다)
+"""
+import math
+import time
+
+import serial
+
+s = serial.Serial('/dev/ttyACM0', 115200, timeout=0.05)
+buf = b''
+st = {}
+
+
+def poll():
+    global buf
+    buf += s.read(512)
+    while b'\n' in buf:
+        line, buf = buf.split(b'\n', 1)
+        line = line.decode(errors='replace').strip()
+        if not line.startswith('L='):
+            continue
+        d = {}
+        for t in line.split():
+            if '=' in t:
+                k, v = t.split('=', 1)
+                try:
+                    d[k] = int(v)
+                except ValueError:
+                    pass
+        st.update(d)
+        st['hmax'] = max(st.get('hmax', 0), abs(d.get('H', 0)))
+
+
+def hold(v, vy, sec, check=False):
+    t0 = time.time()
+    lt = 0
+    while time.time() - t0 &lt; sec:
+        if time.time() - lt &gt; 0.1:
+            s.write(b'V=%d VY=%d W=0\n' % (v, vy))
+            lt = time.time()
+        poll()
+        if check and time.time() - t0 &gt; 0.8:
+            L, R, VY = st['L'], st['R'], st['VY']
+            if L * v &lt; -20 or R * v &lt; -20 or VY * vy &lt; -20 or max(abs(L), abs(R), abs(VY)) &gt; 200:
+                return False
+    return True
+
+
+def stop():
+    hold(0, 0, 1.2)
+
+
+SP = 70
+LEGS = [('앞-왼쪽', SP, SP), ('뒤-오른쪽', -SP, -SP), ('앞-오른쪽', SP, -SP), ('뒤-왼쪽', -SP, SP)]
+
+try:
+    stop()
+    x0, y0, a0 = st['X'], st['Y'], st['A'] / 1000
+
+    def loc():
+        dx, dy = st['X'] - x0, st['Y'] - y0
+        c, sn = math.cos(-a0), math.sin(-a0)
+        return dx * c - dy * sn, dx * sn + dy * c, math.degrees(st['A'] / 1000 - a0)
+
+    prev = (0, 0)
+    for name, v, vy in LEGS:
+        st['hmax'] = 0
+        ok = hold(v, vy, 3.0, check=True)
+        stop()
+        x, y, a = loc()
+        ang = math.degrees(math.atan2(y - prev[1], x - prev[0]))
+        print(f'{name:6s} 이동 {math.dist((x, y), prev):4.0f} mm  진행각 {ang:6.1f}° '
+              f'(목표 {math.degrees(math.atan2(vy, v)):6.1f}°)  끝 ({x:4.0f},{y:4.0f})  '
+              f'방향 {a:5.1f}°  H최대 {st["hmax"]}')
+        prev = (x, y)
+        if not ok:
+            print('!! 이상, 정지')
+            break
+finally:
+    for _ in range(5):
+        s.write(b'V=0 VY=0 W=0\n')
+        time.sleep(0.05)
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>mecanum_log_test.py — 경로 주행 + SWD 기록</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>원·사각·십자·회전 경로를 명령하면서 50 ms마다 명령값, 바퀴 4개 엔코더 카운트, telemetry를 CSV(<code>tools/logs/</code>)로 남긴다.</p>
+<h4>특징</h4>
+<ul>
+<li><b>SWD로 엔코더 읽기</b>: openocd를 띄우고 TCL 포트(6666)로 타이머 <code>CNT</code> 레지스터 주소를 직접 읽는다. MCU를 멈추지 않고 읽으므로 펌웨어를 바꾸지 않고도 바퀴별 원시 카운트를 얻는다.</li>
+<li>회전 시험은 시간 기준(<code>rotate</code>)과 엔코더 각도 기준(<code>spin</code>) 두 가지. <code>spin</code>은 멈춘 뒤 관성으로 더 도는 양을 <code>SPIN_OVERSHOOT_RAD_PER_RAD_S</code>로 미리 빼고 멈춘다.</li>
+<li>ST-LINK를 쓰므로 노트북에서만, CubeIDE 디버그와 동시에 실행할 수 없다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>mecanum_log_test.py</code> (276줄)</summary>
+    <div class="codetools"><button class="copy" data-target="MCU-4-code2">복사</button></div>
+    <pre><code id="MCU-4-code2" class="language-python">#!/usr/bin/env python3
+"""메카넘 주행 시험 + 기록 (2026-11-26).
+
+STM32에 V/VY/W 명령을 보내면서 50 ms마다 다음을 CSV로 남긴다.
+  - 명령값 (V, VY mm/s, W mrad/s)
+  - 바퀴 4개 엔코더 누적 카운트 (SWD로 타이머 CNT 직접 읽기, MCU는 멈추지 않음)
+  - STM32 telemetry 최신값 (L R X Y A H VY T N)
+
+사용:
+  python3 tools/mecanum_log_test.py circle [--radius 250] [--speed 100] [--loops 1] [--dir ccw|cw]
+  python3 tools/mecanum_log_test.py square [--side 300] [--speed 100]
+  python3 tools/mecanum_log_test.py cross  [--side 300] [--speed 100]   (앞, 뒤, 왼쪽, 오른쪽)
+  python3 tools/mecanum_log_test.py rotate [--angle 180] [--wrate 1000]   (반시계 후 시계, 시간 기준)
+  python3 tools/mecanum_log_test.py spin   [--angle 360] [--wrate 1000]   (엔코더 각도 기준 왕복)
+
+기록 파일: tools/logs/mecanum_&lt;날짜시각&gt;_&lt;시험&gt;.csv
+ST-LINK를 쓰므로 CubeIDE 디버그 세션과 동시에 실행할 수 없다.
+엔코더 레지스터: FL TIM1, FR TIM4, RL TIM2(32비트), RR TIM3 (mecanum_robot_project 핀 배치).
+"""
+import argparse
+import csv
+import glob
+import math
+import os
+import socket
+import subprocess
+import sys
+import time
+
+import serial
+
+OPENOCD = glob.glob('/opt/st/stm32cubeide_*/plugins/com.st.stm32cube.ide.mcu.externaltools.openocd.linux64_*/tools/bin/openocd')
+SCRIPTS = glob.glob('/opt/st/stm32cubeide_*/plugins/com.st.stm32cube.ide.mcu.debug.openocd_*/resources/openocd/st_scripts')
+ENC = [('FL', 0x40010024, 16), ('FR', 0x40000824, 16), ('RL', 0x40000024, 32), ('RR', 0x40000424, 16)]
+TCL_PORT = 6666
+LOG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logs')
+
+
+class Swd:
+    def __init__(self):
+        if not OPENOCD or not SCRIPTS:
+            sys.exit('openocd를 찾지 못함 (STM32CubeIDE 플러그인)')
+        self.proc = subprocess.Popen(
+            [OPENOCD[0], '-s', SCRIPTS[0], '-f', 'interface/stlink-dap.cfg', '-f', 'target/stm32f4x.cfg',
+             '-c', 'gdb_port disabled', '-c', 'telnet_port disabled', '-c', f'tcl_port {TCL_PORT}', '-c', 'init'],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(50):
+            try:
+                self.sock = socket.create_connection(('127.0.0.1', TCL_PORT), timeout=1.0)
+                break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            self.proc.kill()
+            sys.exit('openocd 연결 실패 (CubeIDE 디버그 중이면 끄고 다시)')
+        self.cmd = 'concat ' + ' '.join(f'[read_memory 0x{a:08x} 32 1]' for _, a, _ in ENC)
+        self.last = None
+        self.read()
+
+    def _rpc(self, cmd):
+        self.sock.sendall(cmd.encode() + b'\x1a')
+        data = b''
+        while not data.endswith(b'\x1a'):
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise IOError('openocd 연결 끊김')
+            data += chunk
+        return data[:-1].decode()
+
+    def read(self):
+        """누적 카운트(16비트 타이머는 넘침을 이어 붙임)."""
+        raw = [int(x, 16) for x in self._rpc(self.cmd).split()]
+        if self.last is None:
+            self.base = raw
+            self.acc = [0] * 4
+        else:
+            for i, (_, _, bits) in enumerate(ENC):
+                mod = 1 &lt;&lt; bits
+                d = (raw[i] - self.last[i]) % mod
+                if d &gt;= mod // 2:
+                    d -= mod
+                self.acc[i] += d
+        self.last = raw
+        return list(self.acc)
+
+    def close(self):
+        try:
+            self.sock.close()
+        finally:
+            self.proc.terminate()
+            try:
+                self.proc.wait(2)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+
+
+def parse(line):
+    d = {}
+    for t in line.split():
+        if '=' in t:
+            k, x = t.split('=', 1)
+            try:
+                d[k] = int(x)
+            except ValueError:
+                pass
+    return d
+
+
+def plan_circle(a):
+    """차체 방향 고정(W=0), 진행 방향만 돌려 원을 그린다. 처음엔 앞으로 출발."""
+    period = 2 * math.pi * a.radius / a.speed
+    total = period * a.loops
+    sign = 1.0 if a.dir == 'ccw' else -1.0
+
+    def cmd(t, enc=None):
+        if t &gt;= total:
+            return None
+        th = sign * 2 * math.pi * t / period
+        return a.speed * math.cos(th), a.speed * math.sin(th), 0.0
+    return cmd, total
+
+
+def plan_square(a):
+    seg = a.side / a.speed
+    dirs = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+
+    def cmd(t, enc=None):
+        i = int(t // seg)
+        if i &gt;= 4:
+            return None
+        return a.speed * dirs[i][0], a.speed * dirs[i][1], 0.0
+    return cmd, 4 * seg
+
+
+def plan_cross(a):
+    """앞 -&gt; 뒤 -&gt; 왼쪽 -&gt; 오른쪽 (각 구간 사이 0.8 s 정지), 출발점으로 돌아온다."""
+    seg = a.side / a.speed
+    gap = 0.8
+    dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def cmd(t, enc=None):
+        i = int(t // (seg + gap))
+        if i &gt;= 4:
+            return None
+        if t - i * (seg + gap) &gt;= seg:
+            return 0.0, 0.0, 0.0
+        return a.speed * dirs[i][0], a.speed * dirs[i][1], 0.0
+    return cmd, 4 * (seg + gap)
+
+
+def plan_rotate(a):
+    """제자리 회전: 반시계 a.angle도 -&gt; 1 s 정지 -&gt; 시계 a.angle도 (선 꼬임 방지로 왕복)."""
+    w = a.wrate / 1000.0
+    dur = math.radians(a.angle) / w
+    gap = 1.0
+
+    def cmd(t, enc=None):
+        if t &lt; dur:
+            return 0.0, 0.0, a.wrate
+        if t &lt; dur + gap:
+            return 0.0, 0.0, 0.0
+        if t &lt; 2 * dur + gap:
+            return 0.0, 0.0, -a.wrate
+        return None
+    return cmd, 2 * dur + gap
+
+
+# 엔코더 카운트 -&gt; 로봇 yaw (rad). 펌웨어 기본값과 같은 상수 (둘레 251.3, CPR 약 2474, k 175.95)
+YAW_PER_COUNT = 251.3 / 2474.0 / 175.95
+SPIN_OVERSHOOT_RAD_PER_RAD_S = 0.10   # 2026-12-09: 0.5 rad/s에서 정지 명령 뒤 약 0.05 rad(2.9°) 더 돎 (12-08 기록). 이전 0.26은 구 차체
+
+
+def enc_yaw(enc):
+    fl, fr, rl, rr = enc
+    return (-fl + fr - rl + rr) / 4.0 * YAW_PER_COUNT
+
+
+def plan_spin(a):
+    """엔코더 yaw를 보며 반시계 a.angle도 -&gt; 정지 -&gt; 시계 a.angle도 (원위치). 시간이 아니라 각도로 멈춘다."""
+    w = a.wrate / 1000.0
+    target = math.radians(a.angle)
+    lead = SPIN_OVERSHOOT_RAD_PER_RAD_S * w
+    st = {'phase': 0, 'y0': None, 't_mark': 0.0}
+
+    def cmd(t, enc=None):
+        y = enc_yaw(enc)
+        if st['y0'] is None:
+            st['y0'] = y
+        d = y - st['y0']
+        if st['phase'] == 0:
+            if d &lt; target - lead:
+                return 0.0, 0.0, a.wrate
+            st['phase'], st['t_mark'] = 1, t
+        if st['phase'] == 1:
+            if t - st['t_mark'] &lt; 1.5:
+                return 0.0, 0.0, 0.0
+            st['phase'] = 2
+        if st['phase'] == 2:
+            if d &gt; lead:
+                return 0.0, 0.0, -a.wrate
+            st['phase'] = 3
+        return None
+    return cmd, 2 * (target / w + 2.5) + 1.5
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('test', choices=['circle', 'square', 'cross', 'rotate', 'spin'])
+    p.add_argument('--radius', type=float, default=250.0, help='mm')
+    p.add_argument('--speed', type=float, default=100.0, help='mm/s')
+    p.add_argument('--loops', type=float, default=1.0)
+    p.add_argument('--dir', choices=['ccw', 'cw'], default='ccw')
+    p.add_argument('--side', type=float, default=300.0, help='mm')
+    p.add_argument('--angle', type=float, default=180.0, help='rotate 각도 (도)')
+    p.add_argument('--wrate', type=float, default=1000.0, help='rotate 각속도 mrad/s')
+    p.add_argument('--port', default='/dev/ttyACM0')
+    a = p.parse_args()
+
+    cmd, total = {'circle': plan_circle, 'square': plan_square, 'cross': plan_cross, 'rotate': plan_rotate, 'spin': plan_spin}[a.test](a)
+    os.makedirs(LOG_DIR, exist_ok=True)
+    path = os.path.join(LOG_DIR, f'mecanum_{time.strftime("%Y%m%d_%H%M%S")}_{a.test}.csv')
+
+    swd = Swd()
+    ser = serial.Serial(a.port, 115200, timeout=0)
+    buf, tel = '', {}
+    fields = ['t_s', 'cmd_v', 'cmd_vy', 'cmd_w', 'enc_FL', 'enc_FR', 'enc_RL', 'enc_RR',
+              'L', 'R', 'VY', 'X', 'Y', 'A', 'H', 'T', 'N']
+    print(f'{a.test}: {total:.1f} s 주행, 기록 {path}')
+    try:
+        with open(path, 'w', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['# ' + ' '.join(sys.argv[1:])])
+            w.writerow(fields)
+            t0 = time.monotonic()
+            stop_until = None
+            while True:
+                t = time.monotonic() - t0
+                enc = swd.read()
+                c = cmd(t, enc) if (t &lt; total + 5.0) else None
+                if c is None:
+                    c = (0.0, 0.0, 0.0)
+                    if stop_until is None:
+                        stop_until = t + 1.5   # 정지 후 1.5 s 더 기록
+                    elif t &gt;= stop_until:
+                        break
+                v, vy, wz = (int(round(x)) for x in c)
+                ser.write(f'V={v} VY={vy} W={wz}\n'.encode())
+                buf += ser.read(4096).decode(errors='ignore')
+                while '\n' in buf:
+                    line, buf = buf.split('\n', 1)
+                    if line.startswith('L=') and ' VY=' in line:
+                        tel = parse(line)
+                w.writerow([f'{t:.3f}', v, vy, wz, *enc] + [tel.get(k, '') for k in fields[8:]])
+                time.sleep(max(0.0, 0.05 - (time.monotonic() - t0 - t)))
+    finally:
+        # USB가 끊겨도 openocd는 반드시 닫는다 (남으면 ST-LINK를 계속 잡고 있음)
+        try:
+            for _ in range(3):
+                ser.write(b'V=0 W=0\n')
+                time.sleep(0.05)
+            ser.close()
+        except (serial.SerialException, OSError) as e:
+            print(f'시리얼 정지 명령 실패 (USB 끊김?): {e}')
+        finally:
+            swd.close()
+
+    rows = [r for r in csv.reader(open(path)) if r and r[0][:1].isdigit()]
+    first, last = rows[0], rows[-1]
+    print('엔코더 누적:', '  '.join(f'{n}={int(last[4 + i]) - int(first[4 + i]):+d}' for i, n in enumerate(['FL', 'FR', 'RL', 'RR'])))
+    if first[11] != '' and last[11] != '':
+        print(f'odom 출발 대비: dX={int(last[11]) - int(first[11])} mm  dY={int(last[12]) - int(first[12])} mm  dA={int(last[13]) - int(first[13])} mrad')
+    print(f'{len(rows)}행 기록: {path}')
+
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-MCU-4-E1" data-id="MCU-4-E1" hidden>
+  <div class="crumb">MCU-4 › 세부·오류</div>
+  <h2>대각선에서 FL·RR 미끄러짐 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>앞-오른쪽/뒤-왼쪽 대각선에서 도는 두 바퀴(FL, RR)가 눈에 띄게 미끄러진다.</dd>
+    <dt>원인</dt><dd>추정: 대각선 주행은 바퀴 2개만 구동한다. 4륜 강체 차체는 바닥이 조금만 고르지 않아도 한 대각선 쌍에 하중이 덜 실려서 그 쌍이 미끄러진다. 배터리 위치도 영향.</dd>
+    <dt>조치</dt><dd>실측 게이트에서 모서리 누르기·종이 당기기로 바퀴별 접촉 확인, 필요하면 심(shim)으로 높이 보정.</dd>
+  </dl>
+  <p><a href="#MCU-4">← MCU-4 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU-4-E2" data-id="MCU-4-E2" hidden>
+  <div class="crumb">MCU-4 › 세부·오류</div>
+  <h2>안전 정지 기준이 너무 느슨했음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>FR 폭주 때 스크립트가 바로 멈추지 않았다.</dd>
+    <dt>원인</dt><dd>정지 기준이 "속도 150 mm/s 초과"뿐이었다. 방향이 반대인 것은 검사하지 않았다.</dd>
+    <dt>조치</dt><dd>명령과 부호가 반대(−20 이하)이거나 200 mm/s를 넘으면 정지하도록 바꿨다. 출발 직후 0.8초는 가속 구간이라 검사하지 않는다.</dd>
+  </dl>
+  <p><a href="#MCU-4">← MCU-4 단계로</a></p>
+</section>
+<section class="panel" id="p-MCU" data-id="MCU" hidden>
+  <div class="crumb">단계 › MCU</div>
+  <h2>MCU <span class="sub">— STM32 펌웨어 · 모터 구동</span></h2>
+  <p>NUCLEO-F446RE가 바퀴 4개의 속도 제어, 엔코더 적분, 메카넘 기구학, ROS와의 serial 통신을 맡는다.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#MCU-1">MCU-1</a></td><td>메카넘 기구학과 바퀴 속도 제어</td><td><span class="badge ok">완료</span></td><td>2026-11-25</td></tr><tr><td><a href="#MCU-2">MCU-2</a></td><td>명령 수신과 telemetry (serial 통신)</td><td><span class="badge ok">완료</span></td><td>2026-11-25</td></tr><tr><td><a href="#MCU-3">MCU-3</a></td><td>엔코더 풀업과 방향 점검</td><td><span class="badge ok">완료</span></td><td>2026-12-07</td></tr><tr><td><a href="#MCU-4">MCU-4</a></td><td>주행 시험 (십자·사각·원·대각선)</td><td><span class="badge warn">문제 있음</span></td><td>2026-12-08</td></tr></table>
+</section>
+<section class="panel" id="p-IMU-1" data-id="IMU-1" hidden>
+  <div class="crumb"><a href="#IMU">IMU</a> › IMU-1</div>
+  <h2>IMU-1 · BNO085 연결과 yaw 보정 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>BNO085를 I2C(100 kHz)로 연결하고 Game Rotation Vector와 보정 자이로를 50 Hz로 받는다. telemetry에 <code>IS=1</code>과 쿼터니언·자이로를 붙여 보낸다.</p>
+<ul>
+<li>yaw 변화량에 <code>IMU_YAW_SCALE</code> 1.0053을 곱한다(이전 차체에서 바닥 테이프로 실측, IMU가 회전을 0.5% 작게 잼).</li>
+<li>센서가 스스로 리셋되면 yaw가 0°부터 다시 시작하는데, 직전 yaw에서 이어 붙이도록 처리했다.</li>
+</ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#IMU-1-E1">젯슨에서 IS=0 (IMU 안 잡힘)</a></li><li><span class="badge ok">해결</span> <a href="#IMU-1-E2">회전 중 yaw가 108° → 0°로 튐</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>imu_app.c — BNO085 연결 계층</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>CEVA SH-2 라이브러리(BNO085 제조사 드라이버)에 I2C 읽기·쓰기 함수(<code>hal_read</code>, <code>hal_write</code>)를 연결하고, 받은 센서 값을 <code>g_imu</code>에 정리한다.</p>
+<h4>핵심 — <code>sensor_callback</code></h4>
+<ul>
+<li>쿼터니언에서 yaw를 구한다: <code>atan2(2(wz + xy), 1 − 2(y² + z²))</code>.</li>
+<li>yaw를 그대로 쓰지 않고 <b>변화량</b>에 배율을 곱해 누적한다. 배율 보정은 절대값이 아니라 회전량에 걸어야 하기 때문이다.</li>
+<li>보정한 yaw를 쿼터니언에 다시 반영할 때는 Z축 회전 쿼터니언을 앞에서 곱한다. roll·pitch는 건드리지 않는다.</li>
+</ul>
+<h4>연결 관리</h4>
+<ul>
+<li><code>ImuApp_Process</code>는 INT 핀이 Low일 때만 실제 I2C를 읽는다(센서가 "데이터 있음"을 알려 줄 때).</li>
+<li>1초 동안 데이터가 없으면 끊김으로 보고, 3초마다 재연결을 시도한다. 재연결은 정지 중에만 한다.</li>
+<li><code>ImuApp_IsFresh</code>: 회전·자이로 둘 다 최근 값이 있을 때만 유효로 본다. heading hold와 telemetry <code>IS</code>가 이 값을 쓴다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>imu_app.c</code> (383줄)</summary>
+    <div class="codetools"><button class="copy" data-target="IMU-1-code1">복사</button></div>
+    <pre><code id="IMU-1-code1" class="language-c">/*
+ * imu_app.c
+ *
+ * GY-BNO085 I2C 연결 계층 (mecanum_robot_project 로봇용).
+ * uart_project/Core/Src/imu_app.c(실물 수신 확인됨)를 바탕으로 다음을 바꿨다.
+ *  - USART2는 ROS2 통신 전용이므로 콘솔 출력을 모두 제거했다.
+ *  - 지상 로봇·모터 자기장 영향을 피하려고 Game Rotation Vector(자기계 미사용)와
+ *    보정 자이로만 50 Hz로 요청한다.
+ *  - 주행 중에는 수백 ms 대기하는 재연결을 하지 않는다(allow_reconnect).
+ */
+
+#include "imu_app.h"
+#include "main.h"
+#include "sh2.h"
+#include "sh2_SensorValue.h"
+#include "sh2_err.h"
+#include &lt;string.h&gt;
+#include &lt;math.h&gt;
+
+#define IMU_I2C_TIMEOUT_MS     50U    /* 100 kHz에서 최대 패킷도 충분히 읽는 시간 */
+#define IMU_REPORT_INTERVAL_US 20000U /* 50 Hz */
+#define IMU_RETRY_PERIOD_MS    3000U
+#define IMU_STALE_MS           1000U  /* 이 시간 동안 보고서가 없으면 끊김으로 판단 */
+/* yaw 회전량 배율 보정. 2026-11-22 반시계 360° x 5회를 바닥 테이프로 실측:
+ * 실제 / IMU = 1.0053 ± 0.0020 (IMU가 회전을 약 0.5% 작게 잼).
+ * BNO085는 자이로 게인 자체 보정 명령이 공식 매뉴얼(SH-2 v1.2)에 없어 여기서 보정한다.
+ * yaw 변화량과 gz에만 적용하고 roll/pitch는 센서 값 그대로 둔다. */
+#define IMU_YAW_SCALE          1.0053f
+
+volatile ImuState g_imu;
+
+static I2C_HandleTypeDef *bus;
+static uint8_t opened;
+static uint8_t reset_pending;
+static uint32_t last_attempt;
+static uint32_t last_data;
+static uint8_t rx_packet[SH2_HAL_MAX_TRANSFER_IN];
+static uint8_t yaw_scale_ready;  /* 0이면 다음 보고서에서 보정 yaw를 센서 yaw로 초기화 (부팅 후 처음 한 번) */
+/* 1이면 다음 보고서에서 yaw를 이어 붙인다. BNO085는 스스로 리셋되거나 재연결되면 Game Rotation Vector가
+ * 0°부터 다시 시작한다. 2026-11-24 제자리 회전 중 RST 선 접촉 불량으로 리셋되어 yaw가 108° -&gt; 0°로 튀었다
+ * (EKF가 IMU yaw를 쓰므로 지도 방향이 한 번에 틀어질 수 있음). */
+static uint8_t yaw_rebase;
+static float raw_yaw_last;
+static float scaled_yaw;
+
+static float wrap_pi_f(float a)
+{
+	while (a &gt; 3.14159265f) {
+		a -= 6.28318531f;
+	}
+	while (a &lt; -3.14159265f) {
+		a += 6.28318531f;
+	}
+	return a;
+}
+
+/* ---------- SH-2 HAL (I2C 전송) ---------- */
+
+static void reset_sensor(void)
+{
+	HAL_GPIO_WritePin(IMU_RST_GPIO_Port, IMU_RST_Pin, GPIO_PIN_RESET);
+	HAL_Delay(10);
+	HAL_GPIO_WritePin(IMU_RST_GPIO_Port, IMU_RST_Pin, GPIO_PIN_SET);
+}
+
+static uint32_t hal_time_us(sh2_Hal_t *self)
+{
+	(void)self;
+	/* 1 ms 분해능. SH-2 내부 timeout용이며 ROS와 동기화된 측정 시각이 아니다. */
+	return HAL_GetTick() * 1000U;
+}
+
+static int hal_open(sh2_Hal_t *self)
+{
+	(void)self;
+	reset_sensor();
+	HAL_Delay(100);
+	return SH2_OK;
+}
+
+static void hal_close(sh2_Hal_t *self)
+{
+	(void)self;
+	HAL_GPIO_WritePin(IMU_RST_GPIO_Port, IMU_RST_Pin, GPIO_PIN_RESET);
+}
+
+static int hal_read(sh2_Hal_t *self, uint8_t *buffer, unsigned capacity, uint32_t *stamp)
+{
+	(void)self;
+	uint8_t header[4];
+
+	/* INT가 High이면 읽을 데이터가 없다. 대기하지 않고 바로 돌아간다. */
+	if (HAL_GPIO_ReadPin(IMU_INT_GPIO_Port, IMU_INT_Pin) != GPIO_PIN_RESET) {
+		return 0;
+	}
+
+	*stamp = hal_time_us(NULL);
+	const uint16_t address = (uint16_t)(g_imu.address &lt;&lt; 1);
+
+	/* 1) 4바이트 SHTP 헤더로 전체 길이를 알아낸다. */
+	if (HAL_I2C_Master_Receive(bus, address, header, 4U, IMU_I2C_TIMEOUT_MS) != HAL_OK) {
+		g_imu.i2c_errors++;
+		return 0;
+	}
+
+	/* 길이 = 하위 15비트 (bit15는 continuation 비트) */
+	const unsigned length = ((unsigned)header[0] | ((unsigned)header[1] &lt;&lt; 8)) &amp; 0x7FFFU;
+
+	if (length == 0U || length == 0x7FFFU) {
+		return 0;
+	}
+	if (length &lt; 4U || length &gt; sizeof(rx_packet) || length &gt; capacity) {
+		g_imu.i2c_errors++;
+		return 0;
+	}
+
+	/* 2) 새 I2C 읽기는 헤더부터 다시 보내므로 헤더+payload 전체를 읽는다.
+	 *    참고: CEVA sh2-demo-nucleo app/i2c_hal.c */
+	if (HAL_I2C_Master_Receive(bus, address, rx_packet, (uint16_t)length,
+	                           IMU_I2C_TIMEOUT_MS) != HAL_OK) {
+		g_imu.i2c_errors++;
+		return 0;
+	}
+
+	memcpy(buffer, rx_packet, length);
+	return (int)length;
+}
+
+static int hal_write(sh2_Hal_t *self, uint8_t *buffer, unsigned length)
+{
+	(void)self;
+
+	if (length &gt; SH2_HAL_MAX_TRANSFER_OUT) {
+		return SH2_ERR_BAD_PARAM;
+	}
+	if (HAL_I2C_Master_Transmit(bus, (uint16_t)(g_imu.address &lt;&lt; 1), buffer,
+	                            (uint16_t)length, IMU_I2C_TIMEOUT_MS) != HAL_OK) {
+		g_imu.i2c_errors++;
+		return SH2_ERR_IO;
+	}
+	return (int)length;
+}
+
+static sh2_Hal_t transport = {
+	.open = hal_open,
+	.close = hal_close,
+	.read = hal_read,
+	.write = hal_write,
+	.getTimeUs = hal_time_us,
+};
+
+/* ---------- SH-2 콜백 ---------- */
+
+static void event_callback(void *cookie, sh2_AsyncEvent_t *event)
+{
+	(void)cookie;
+	if (event-&gt;eventId == SH2_RESET) {
+		reset_pending = 1U;  /* 센서가 스스로 리셋되면 보고서 설정이 사라진다. */
+		if (yaw_scale_ready != 0U) {
+			yaw_rebase = 1U;
+		}
+	}
+}
+
+static void sensor_callback(void *cookie, sh2_SensorEvent_t *event)
+{
+	(void)cookie;
+	sh2_SensorValue_t value;
+
+	if (sh2_decodeSensorEvent(&amp;value, event) != SH2_OK) {
+		g_imu.decode_errors++;
+		return;
+	}
+
+	const uint32_t now = HAL_GetTick();
+
+	switch (value.sensorId) {
+	case SH2_GAME_ROTATION_VECTOR: {
+		const float x = value.un.gameRotationVector.i;
+		const float y = value.un.gameRotationVector.j;
+		const float z = value.un.gameRotationVector.k;
+		const float w = value.un.gameRotationVector.real;
+
+		const float raw_yaw = atan2f(2.0f * (w * z + x * y), 1.0f - 2.0f * (y * y + z * z));
+
+		/* yaw 변화량에 배율을 곱해 누적한다. */
+		if (yaw_scale_ready == 0U) {
+			scaled_yaw = raw_yaw;
+			yaw_scale_ready = 1U;
+			yaw_rebase = 0U;
+		}
+		else if (yaw_rebase != 0U) {
+			/* 센서 기준이 바뀌었다: 직전 yaw에서 이어 가고, 끊긴 동안의 회전은
+			 * 마지막 각속도 x 끊긴 시간으로 메운다(최대 0.5 s만 반영). */
+			uint32_t gap_ms = now - g_imu.rotation_ms;
+			if (gap_ms &gt; 500U) {
+				gap_ms = 500U;
+			}
+			scaled_yaw = wrap_pi_f(scaled_yaw + g_imu.gz * (float)gap_ms * 0.001f);
+			yaw_rebase = 0U;
+			g_imu.sensor_resets++;
+		}
+		else {
+			scaled_yaw = wrap_pi_f(scaled_yaw + IMU_YAW_SCALE * wrap_pi_f(raw_yaw - raw_yaw_last));
+		}
+		raw_yaw_last = raw_yaw;
+
+		/* 쿼터니언에 world Z축 회전(보정 yaw - 센서 yaw)을 앞에서 곱해 yaw만 바꾼다. */
+		const float half = 0.5f * wrap_pi_f(scaled_yaw - raw_yaw);
+		const float c = cosf(half);
+		const float s = sinf(half);
+		g_imu.qw = c * w - s * z;
+		g_imu.qx = c * x - s * y;
+		g_imu.qy = c * y + s * x;
+		g_imu.qz = c * z + s * w;
+		g_imu.yaw_rad = scaled_yaw;
+		g_imu.rotation_status = value.status &amp; 3U;
+		g_imu.rotation_ms = now;
+		g_imu.rotation_count++;
+		break;
+	}
+	case SH2_GYROSCOPE_CALIBRATED:
+		g_imu.gx = value.un.gyroscope.x;
+		g_imu.gy = value.un.gyroscope.y;
+		g_imu.gz = IMU_YAW_SCALE * value.un.gyroscope.z;
+		g_imu.gyro_status = value.status &amp; 3U;
+		g_imu.gyro_ms = now;
+		g_imu.gyro_count++;
+		break;
+	default:
+		return;
+	}
+
+	last_data = now;
+}
+
+/* ---------- 연결 관리 ---------- */
+
+static int configure_reports(void)
+{
+	const sh2_SensorId_t reports[] = {
+		SH2_GAME_ROTATION_VECTOR,
+		SH2_GYROSCOPE_CALIBRATED,
+	};
+	sh2_SensorConfig_t config;
+
+	memset(&amp;config, 0, sizeof(config));
+	config.reportInterval_us = IMU_REPORT_INTERVAL_US;
+
+	for (unsigned i = 0; i &lt; sizeof(reports) / sizeof(reports[0]); ++i) {
+		const int result = sh2_setSensorConfig(reports[i], &amp;config);
+		if (result != SH2_OK) {
+			return result;
+		}
+	}
+
+	last_data = HAL_GetTick();
+	return SH2_OK;
+}
+
+static void disconnect_sensor(int reason)
+{
+	g_imu.online = 0U;
+	g_imu.last_result = reason;
+
+	if (opened) {
+		sh2_close();
+		opened = 0U;
+	}
+
+	reset_pending = 0U;
+	last_attempt = HAL_GetTick();
+}
+
+static void connect_sensor(void)
+{
+	last_attempt = HAL_GetTick();
+	g_imu.reconnects++;
+	/* 재연결해도 yaw는 이어 붙인다 (처음 연결이면 yaw_scale_ready가 0이라 센서 값으로 시작). */
+	if (yaw_scale_ready != 0U) {
+		yaw_rebase = 1U;
+	}
+
+	reset_sensor();
+	HAL_Delay(150);
+
+	/* AD0 Low = 0x4A, High = 0x4B. 두 주소를 모두 확인한다. */
+	g_imu.address = 0U;
+	for (uint8_t address = 0x4AU; address &lt;= 0x4BU; ++address) {
+		if (HAL_I2C_IsDeviceReady(bus, (uint16_t)(address &lt;&lt; 1), 2U, 30U) == HAL_OK) {
+			g_imu.address = address;
+			break;
+		}
+	}
+	if (g_imu.address == 0U) {
+		g_imu.last_result = SH2_ERR_IO;
+		return;
+	}
+
+	int result = sh2_open(&amp;transport, event_callback, NULL);
+	opened = 1U;
+	if (result != SH2_OK) {
+		disconnect_sensor(result);
+		return;
+	}
+
+	sh2_ProductIds_t ids;
+	memset(&amp;ids, 0, sizeof(ids));
+	result = sh2_getProdIds(&amp;ids);
+	if (result != SH2_OK || ids.numEntries == 0U) {
+		disconnect_sensor(result != SH2_OK ? result : SH2_ERR);
+		return;
+	}
+	g_imu.product_part = ids.entry[0].swPartNumber;
+	g_imu.fw_major = ids.entry[0].swVersionMajor;
+	g_imu.fw_minor = ids.entry[0].swVersionMinor;
+	g_imu.fw_patch = ids.entry[0].swVersionPatch;
+
+	result = sh2_setSensorCallback(sensor_callback, NULL);
+	if (result == SH2_OK) {
+		result = configure_reports();
+	}
+	if (result != SH2_OK) {
+		disconnect_sensor(result);
+		return;
+	}
+
+	reset_pending = 0U;
+	g_imu.online = 1U;
+	g_imu.last_result = SH2_OK;
+}
+
+/* ---------- 공개 함수 ---------- */
+
+void ImuApp_Init(I2C_HandleTypeDef *i2c)
+{
+	bus = i2c;
+	connect_sensor();
+}
+
+void ImuApp_Process(uint8_t allow_reconnect)
+{
+	uint32_t now = HAL_GetTick();
+
+	g_imu.int_level = (uint8_t)HAL_GPIO_ReadPin(IMU_INT_GPIO_Port, IMU_INT_Pin);
+
+	if (g_imu.online == 0U) {
+		if (allow_reconnect != 0U &amp;&amp;
+		    (uint32_t)(now - last_attempt) &gt;= IMU_RETRY_PERIOD_MS) {
+			connect_sensor();
+		}
+		return;
+	}
+
+	/* INT가 Low일 때만 실제 I2C 읽기가 일어난다. */
+	sh2_service();
+
+	if (reset_pending != 0U) {
+		reset_pending = 0U;
+		const int result = configure_reports();
+		if (result != SH2_OK) {
+			disconnect_sensor(result);
+			return;
+		}
+	}
+
+	now = HAL_GetTick();
+	if ((uint32_t)(now - last_data) &gt; IMU_STALE_MS) {
+		disconnect_sensor(SH2_ERR_TIMEOUT);
+	}
+}
+
+uint8_t ImuApp_IsFresh(uint32_t max_age_ms)
+{
+	if (g_imu.online == 0U || g_imu.rotation_count == 0U || g_imu.gyro_count == 0U) {
+		return 0U;
+	}
+
+	const uint32_t now = HAL_GetTick();
+
+	return ((uint32_t)(now - g_imu.rotation_ms) &lt;= max_age_ms &amp;&amp;
+	        (uint32_t)(now - g_imu.gyro_ms) &lt;= max_age_ms) ? 1U : 0U;
+}
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-IMU-1-E1" data-id="IMU-1-E1" hidden>
+  <div class="crumb">IMU-1 › 세부·오류</div>
+  <h2>젯슨에서 IS=0 (IMU 안 잡힘) <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>젯슨에 연결하자 telemetry가 계속 <code>IS=0</code>.</dd>
+    <dt>원인</dt><dd>IMU SCL 선이 잘려 있었다.</dd>
+    <dt>조치</dt><dd>사용자가 선을 수리한 뒤 <code>IS=1</code> 확인.</dd>
+  </dl>
+  <p><a href="#IMU-1">← IMU-1 단계로</a></p>
+</section>
+<section class="panel" id="p-IMU-1-E2" data-id="IMU-1-E2" hidden>
+  <div class="crumb">IMU-1 › 세부·오류</div>
+  <h2>회전 중 yaw가 108° → 0°로 튐 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>제자리 회전 중 yaw가 갑자기 0°가 됐다(2026-11-24).</dd>
+    <dt>원인</dt><dd>RST 선 접촉 불량으로 센서가 리셋되어 Game Rotation Vector가 0°부터 다시 시작.</dd>
+    <dt>조치</dt><dd>리셋 이벤트를 받으면 직전 yaw에서 이어 가고, 끊긴 시간 동안의 회전은 마지막 각속도로 메우도록 펌웨어 수정.</dd>
+  </dl>
+  <p><a href="#IMU-1">← IMU-1 단계로</a></p>
+</section>
+<section class="panel" id="p-IMU-2" data-id="IMU-2" hidden>
+  <div class="crumb"><a href="#IMU">IMU</a> › IMU-2</div>
+  <h2>IMU-2 · IMU 기준 정밀 회전 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>엔코더 각도로 멈추는 회전은 관성 때문에 2.9~8.7° 더 돌았다. IMU yaw를 보면서 목표 20° 앞에서 감속(500 → 150 mrad/s)하니 최종 오차 약 −0.2°.</p>
+<ul>
+<li>같은 시험에서 IMU와 엔코더 회전량 비율 1.0027 → 회전 반경 k 175.95가 맞다는 근거.</li>
+</ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#IMU-2-E1">회전 후 관성으로 더 돎</a></li><li><span class="badge ok">해결</span> <a href="#IMU-2-E2">잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다"</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>spin_imu.py — IMU 기준 회전</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>반시계 360° 후 시계 360°를 돌고, IMU와 엔코더가 각각 몇 도로 쟀는지 출력한다.</p>
+<h4>핵심</h4>
+<ul>
+<li><b>yaw 펼치기(unwrap)</b>: 쿼터니언 yaw는 −180~180°라 한 바퀴를 넘으면 튄다. 이전 값과의 차이를 −π~π로 접어서 누적하면 360°도 연속으로 셀 수 있다.
+<pre><code class="language-python">st['un'] += (y - st['prev'] + math.pi) % (2 * math.pi) - math.pi</code></pre></li>
+<li><b>2단 속도</b>: 남은 각도가 20°보다 크면 500 mrad/s, 작으면 150 mrad/s. 0.5° 남으면 정지.</li>
+<li><b>안전 검사</b>: 왼쪽·오른쪽 바퀴 부호가 회전 방향과 반대거나 150 mm/s를 넘으면 정지, IMU가 끊기면 정지, 30초 넘으면 정지.</li>
+</ul>
+<p>쿼터니언 yaw를 <code>2·atan2(qz, qw)</code>로 간단히 구한 것은 로봇이 거의 수평이라 roll·pitch가 0에 가깝기 때문이다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>spin_imu.py</code> (58줄)</summary>
+    <div class="codetools"><button class="copy" data-target="IMU-2-code1">복사</button></div>
+    <pre><code id="IMU-2-code1" class="language-python">#!/usr/bin/env python3
+"""제자리 360° 반시계 -&gt; 360° 시계, IMU yaw 기준으로 멈춤. 남은 각도 20° 이하에서 감속(500 -&gt; 150 mrad/s)."""
+import serial, time, math, sys
+PORT = sys.argv[1] if len(sys.argv) &gt; 1 else '/dev/ttyACM0'
+s = serial.Serial(PORT, 115200, timeout=0.05)
+buf = b''; st = {'un': 0.0, 'prev': None}
+def poll():
+    global buf
+    buf += s.read(512)
+    while b'\n' in buf:
+        l, buf = buf.split(b'\n', 1)
+        l = l.decode(errors='replace').strip()
+        if not l.startswith('L='): continue
+        d = {}
+        for t in l.split():
+            if '=' in t:
+                k, v = t.split('=', 1)
+                try: d[k] = int(v)
+                except ValueError: pass
+        st.update(d)
+        if d.get('IS') == 1:
+            y = 2 * math.atan2(d['QZ'], d['QW'])
+            if st['prev'] is not None:
+                st['un'] += (y - st['prev'] + math.pi) % (2 * math.pi) - math.pi
+            st['prev'] = y
+def send(w): s.write(b'V=0 VY=0 W=%d\n' % w)
+def settle(sec):
+    t0 = time.time(); lt = 0
+    while time.time() - t0 &lt; sec:
+        if time.time() - lt &gt; 0.1: send(0); lt = time.time()
+        poll()
+def leg(sign, deg=360.0):
+    i0, a0 = st['un'], st['A'] / 1000
+    target = math.radians(deg); t0 = time.time(); lt = 0
+    while True:
+        poll()
+        done = (st['un'] - i0) * sign
+        rem = target - done
+        if rem &lt;= math.radians(0.5): break
+        w = 500 if rem &gt; math.radians(20) else 150
+        if time.time() - lt &gt; 0.1: send(sign * w); lt = time.time()
+        if st.get('IS') != 1: print('!! IMU 끊김'); return False
+        el = time.time() - t0
+        if el &gt; 0.8 and (st['L'] * sign &gt; 20 or st['R'] * sign &lt; -20 or max(abs(st['L']), abs(st['R'])) &gt; 150):
+            print('!! 이상 정지', st['L'], st['R']); return False
+        if el &gt; 30: print('!! 시간 초과'); return False
+    settle(1.5)
+    di = math.degrees(st['un'] - i0); da = math.degrees(st['A'] / 1000 - a0)
+    print(f"{'반시계' if sign &gt; 0 else '시계  '}: IMU {di:7.1f}°  엔코더 {da:7.1f}°")
+    return True
+try:
+    settle(1.0)
+    if st.get('IS') != 1: print('IMU 없음'); sys.exit(1)
+    start = st['un']
+    if leg(1) and leg(-1):
+        print(f'최종 방향 차이 (IMU): {math.degrees(st["un"] - start):.1f}°')
+finally:
+    for _ in range(5): send(0); time.sleep(0.05)
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-IMU-2-E1" data-id="IMU-2-E1" hidden>
+  <div class="crumb">IMU-2 › 세부·오류</div>
+  <h2>회전 후 관성으로 더 돎 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>360° 회전이 매번 다르게 넘어갔다(−4.6°, −1.7° 등).</dd>
+    <dt>원인</dt><dd>멈춘 뒤 미끄러지는 양이 매번 달라서, 고정 상수(<code>SPIN_OVERSHOOT</code> 0.26 → 0.05 → 0.10)로는 맞출 수 없었다.</dd>
+    <dt>조치</dt><dd>상수 대신 목표 근처에서 감속하는 방식(<code>spin_imu.py</code>)으로 해결.</dd>
+  </dl>
+  <p><a href="#IMU-2">← IMU-2 단계로</a></p>
+</section>
+<section class="panel" id="p-IMU-2-E2" data-id="IMU-2-E2" hidden>
+  <div class="crumb">IMU-2 › 세부·오류</div>
+  <h2>잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다" <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>눈으로 본 회전량만으로 k를 173으로 바꿔야 한다고 판단했다.</dd>
+    <dt>원인</dt><dd>측정 근거 없이 눈대중으로 결론을 냄.</dd>
+    <dt>조치</dt><dd>IMU 비교 시험 결과 차이는 0.27%뿐이어서 판단을 철회하고 k를 유지. 교훈: 보정값은 계측으로만 바꾼다.</dd>
+  </dl>
+  <p><a href="#IMU-2">← IMU-2 단계로</a></p>
+</section>
+<section class="panel" id="p-IMU" data-id="IMU" hidden>
+  <div class="crumb">단계 › IMU</div>
+  <h2>IMU <span class="sub">— BNO085 자세 센서</span></h2>
+  <p>BNO085를 I2C로 읽어 yaw와 각속도를 얻는다. 자기장 센서를 쓰지 않는 Game Rotation Vector를 써서 모터 자기장 영향을 피한다.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#IMU-1">IMU-1</a></td><td>BNO085 연결과 yaw 보정</td><td><span class="badge ok">완료</span></td><td>2026-12-08</td></tr><tr><td><a href="#IMU-2">IMU-2</a></td><td>IMU 기준 정밀 회전</td><td><span class="badge ok">완료</span></td><td>2026-12-08</td></tr></table>
+</section>
+<section class="panel" id="p-SCAN-1" data-id="SCAN-1" hidden>
+  <div class="crumb"><a href="#SCAN">SCAN</a> › SCAN-1</div>
+  <h2>SCAN-1 · LiDAR 연결과 RViz 확인 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>젯슨에서 <code>sllidar_ros2</code>로 <code>/scan</code>을 내고, 노트북 RViz로 본다. USB 장치 이름은 udev 규칙으로 <code>/dev/lidar</code>, <code>/dev/stm32</code>에 고정했다.</p>
+  
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>99-robot-usb.rules — USB 장치 이름 고정</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>USB 장치는 꽂는 순서에 따라 <code>/dev/ttyACM0</code>, <code>/dev/ttyUSB0</code> 등 이름이 바뀐다. udev 규칙으로 제조사·제품 ID를 보고 항상 같은 별명을 붙인다.</p>
+<ul>
+<li>STM32 ST-LINK 가상 COM: <code>0483:374b</code> → <code>/dev/stm32</code></li>
+<li>C1 LiDAR(CP210x USB-UART): <code>10c4:ea60</code> → <code>/dev/lidar</code></li>
+</ul>
+<p>ID는 <code>lsusb</code>로 확인한다. 설치 명령은 파일 첫 줄 주석에 있다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>99-robot-usb.rules</code> (6줄)</summary>
+    <div class="codetools"><button class="copy" data-target="SCAN-1-code1">복사</button></div>
+    <pre><code id="SCAN-1-code1" class="language-ini"># 로봇 USB 장치 고정 이름 (Jetson). 설치: sudo cp 99-robot-usb.rules /etc/udev/rules.d/ &amp;&amp; sudo udevadm control --reload &amp;&amp; sudo udevadm trigger
+# 확인: ls -l /dev/stm32 /dev/lidar
+# NUCLEO-F446RE ST-LINK/V2.1 가상 COM (lsusb: 0483:374b, 노트북에서 확인)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374b", SYMLINK+="stm32", MODE="0660", GROUP="dialout"
+# RPLIDAR C1 (CP210x USB-UART: 10c4:ea60 로 알려짐 — Jetson에서 lsusb로 확인 후 다르면 수정)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="lidar", MODE="0660", GROUP="dialout"
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>slam.rviz — RViz 화면 설정 (시험용)</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<p>고정 프레임 <code>map</code>, 표시 항목 Grid · Map(<code>/map</code>, transient local) · TF · LaserScan(best effort).
+<code>/scan</code>은 센서 데이터라 best effort QoS로 받아야 화면에 나온다. <code>/map</code>은 늦게 켠 RViz도 마지막 지도를 받도록 transient local로 받는다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>slam.rviz</code> (51줄)</summary>
+    <div class="codetools"><button class="copy" data-target="SCAN-1-code2">복사</button></div>
+    <pre><code id="SCAN-1-code2" class="language-yaml">Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 40
+      Reference Frame: &lt;Fixed Frame&gt;
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+        History Policy: Keep Last
+      Alpha: 0.8
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 0.3
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Depth: 5
+        History Policy: Keep Last
+        Durability Policy: Volatile
+      Size (m): 0.03
+      Style: Flat Squares
+      Color Transformer: Intensity
+      Decay Time: 0
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 60
+      Name: Current View
+Window Geometry:
+  Width: 1200
+  Height: 800
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-SCAN-2" data-id="SCAN-2" hidden>
+  <div class="crumb"><a href="#SCAN">SCAN</a> › SCAN-2</div>
+  <h2>SCAN-2 · 장착 방향 측정 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>로봇을 0.24 m 앞으로 움직이기 전후 스캔을 겹쳐 맞춰 보니, 로봇 앞 방향이 LiDAR 기준 178°였다(일치율 95%). 그래서 <code>base_link → laser</code> yaw는 180°(π)로 둔다.</p>
+<p>이 측정은 그때그때 계산으로 했고 별도 스크립트로 남기지 않았다. 위치(xyz)는 아직 임시값이라 실측 게이트에서 잰다.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#SCAN-2-E1">scipy가 numpy 2.2와 호환되지 않음</a></li></ul>
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-SCAN-2-E1" data-id="SCAN-2-E1" hidden>
+  <div class="crumb">SCAN-2 › 세부·오류</div>
+  <h2>scipy가 numpy 2.2와 호환되지 않음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>스캔 매칭에 <code>scipy.spatial.cKDTree</code>를 쓰려니 import 오류.</dd>
+    <dt>원인</dt><dd>설치된 scipy가 numpy 2.2.6과 맞지 않음.</dd>
+    <dt>조치</dt><dd>numpy만으로 격자 지도를 만들어 겹침을 세는 방식으로 대신했다.</dd>
+  </dl>
+  <p><a href="#SCAN-2">← SCAN-2 단계로</a></p>
+</section>
+<section class="panel" id="p-SCAN" data-id="SCAN" hidden>
+  <div class="crumb">단계 › SCAN</div>
+  <h2>SCAN <span class="sub">— C1 LiDAR</span></h2>
+  <p>Slamtec C1 LiDAR로 주변 거리를 360° 읽는다. 차체 뒤를 향해 장착되어 있다.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#SCAN-1">SCAN-1</a></td><td>LiDAR 연결과 RViz 확인</td><td><span class="badge ok">완료</span></td><td>2026-12-08</td></tr><tr><td><a href="#SCAN-2">SCAN-2</a></td><td>장착 방향 측정</td><td><span class="badge ok">완료</span></td><td>2026-12-08</td></tr></table>
+</section>
+<section class="panel" id="p-ROS-1" data-id="ROS-1" hidden>
+  <div class="crumb"><a href="#ROS">ROS</a> › ROS-1</div>
+  <h2>ROS-1 · 젯슨 ↔ 노트북 통신 (DDS) <span class="badge warn">문제 있음</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>같은 <code>ROS_DOMAIN_ID=20</code>을 써도 아이폰 핫스팟에서는 서로를 찾지 못했다. Fast DDS에 상대 IP를 직접 적어 주는 설정으로 해결했다. 아직 시험용 설정이다.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#ROS-1-E1">핫스팟에서 노드끼리 못 찾음</a></li><li><span class="badge ok">해결</span> <a href="#ROS-1-E2">ssh를 끊으면 노드가 같이 죽음</a></li><li><span class="badge ok">해결</span> <a href="#ROS-1-E3">pgrep/pkill이 자기 자신을 잡음</a></li><li><span class="badge warn">미해결</span> <a href="#ROS-1-E4">와이파이가 바뀌면 연결 끊김</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>fastdds_peers.xml — 상대 IP 직접 지정 (시험용)</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<p><code>initialPeersList</code>에 젯슨(172.20.10.2)과 노트북(172.20.10.5)을 적는다. 멀티캐스트 없이도 이 주소로 직접 상대를 찾는다.
+양쪽 모두 <code>export FASTRTPS_DEFAULT_PROFILES_FILE=/경로/fastdds_peers.xml</code>을 한 뒤 노드를 띄워야 한다. 네트워크가 바뀌면 IP를 고쳐야 한다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>fastdds_peers.xml</code> (9줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-1-code1">복사</button></div>
+    <pre><code id="ROS-1-code1" class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles"&gt;
+  &lt;participant profile_name="peers" is_default_profile="true"&gt;
+    &lt;rtps&gt;&lt;builtin&gt;&lt;initialPeersList&gt;
+      &lt;locator&gt;&lt;udpv4&gt;&lt;address&gt;172.20.10.2&lt;/address&gt;&lt;/udpv4&gt;&lt;/locator&gt;
+      &lt;locator&gt;&lt;udpv4&gt;&lt;address&gt;172.20.10.5&lt;/address&gt;&lt;/udpv4&gt;&lt;/locator&gt;
+    &lt;/initialPeersList&gt;&lt;/builtin&gt;&lt;/rtps&gt;
+  &lt;/participant&gt;
+&lt;/profiles&gt;
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>start_jetson.sh — 젯슨 시험 노드 실행 (시험용)</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<p>젯슨에서 세 노드를 백그라운드로 띄운다.</p>
+<ol>
+<li><code>sllidar_c1_launch.py</code> — <code>/scan</code></li>
+<li><code>motor_bridge cmd_vel_receiver</code> — <code>/cmd_vel</code>을 받아 STM32로, telemetry를 <code>/odom</code>·TF로</li>
+<li><code>static_transform_publisher</code> — <code>base_link → laser</code> (x 0.05, z 0.15, yaw π). 위치는 임시값.</li>
+</ol>
+<p>정식 bringup(<code>robot_description</code>)과 분리한 시험 스크립트다. 지금 브리지는 예전 코드라 <code>VY</code>를 보내지 못한다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>start_jetson.sh</code> (8줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-1-code2">복사</button></div>
+    <pre><code id="ROS-1-code2" class="language-bash">#!/bin/bash
+# 테스트용 임시 실행 (정식 bringup 아님): LiDAR + 모터 브리지 + base_link-&gt;laser TF(임시값)
+source /opt/ros/humble/setup.bash
+source ~/robot_test/learning/ros2_ws/install/setup.bash
+export ROS_DOMAIN_ID=20 FASTRTPS_DEFAULT_PROFILES_FILE=/tmp/fastdds_peers.xml
+setsid nohup ros2 launch sllidar_ros2 sllidar_c1_launch.py serial_port:=/dev/lidar &gt; /tmp/lidar.log 2&gt;&amp;1 &lt; /dev/null &amp;
+setsid nohup ros2 run motor_bridge cmd_vel_receiver --ros-args -p serial_port:=/dev/stm32 -p publish_tf:=true &gt; /tmp/bridge.log 2&gt;&amp;1 &lt; /dev/null &amp;
+setsid nohup ros2 run tf2_ros static_transform_publisher --x 0.05 --y 0 --z 0.15 --yaw 3.1416 --frame-id base_link --child-frame-id laser &gt; /tmp/tf.log 2&gt;&amp;1 &lt; /dev/null &amp;
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-ROS-1-E1" data-id="ROS-1-E1" hidden>
+  <div class="crumb">ROS-1 › 세부·오류</div>
+  <h2>핫스팟에서 노드끼리 못 찾음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd><code>ros2 topic list</code>에 상대 쪽 토픽이 안 보임.</dd>
+    <dt>원인</dt><dd>DDS는 기본적으로 멀티캐스트로 상대를 찾는데, 핫스팟이 멀티캐스트를 막거나 버린다.</dd>
+    <dt>조치</dt><dd><code>fastdds_peers.xml</code>에 두 기기 IP를 적고 <code>FASTRTPS_DEFAULT_PROFILES_FILE</code>로 지정(양쪽 모두).</dd>
+  </dl>
+  <p><a href="#ROS-1">← ROS-1 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-1-E2" data-id="ROS-1-E2" hidden>
+  <div class="crumb">ROS-1 › 세부·오류</div>
+  <h2>ssh를 끊으면 노드가 같이 죽음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>원격으로 띄운 LiDAR 노드가 ssh 세션이 끝나자 꺼졌다.</dd>
+    <dt>원인</dt><dd>세션이 끝날 때 그 세션의 프로세스에 종료 신호(SIGHUP)가 간다.</dd>
+    <dt>조치</dt><dd><code>setsid nohup ... &lt; /dev/null &amp;</code>로 새 세션에서 띄우고 입력도 끊는다.</dd>
+  </dl>
+  <p><a href="#ROS-1">← ROS-1 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-1-E3" data-id="ROS-1-E3" hidden>
+  <div class="crumb">ROS-1 › 세부·오류</div>
+  <h2>pgrep/pkill이 자기 자신을 잡음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>"이미 실행 중"으로 잘못 판단해 노드를 안 띄우거나, pkill이 명령을 보낸 셸을 죽였다(종료 코드 144).</dd>
+    <dt>원인</dt><dd><code>pgrep -f 패턴</code>은 명령줄 전체를 검색하므로, 그 패턴이 들어 있는 ssh 명령 자체도 걸린다.</dd>
+    <dt>조치</dt><dd><code>pgrep -x sllidar_node</code>처럼 정확한 이름을 쓰거나, <code>[s]llidar</code>처럼 대괄호 패턴을 써서 자기 명령줄과 겹치지 않게 했다.</dd>
+  </dl>
+  <p><a href="#ROS-1">← ROS-1 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-1-E4" data-id="ROS-1-E4" hidden>
+  <div class="crumb">ROS-1 › 세부·오류</div>
+  <h2>와이파이가 바뀌면 연결 끊김 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>노트북이 집 와이파이로 넘어가자 젯슨(핫스팟)에 접속 불가.</dd>
+    <dt>원인</dt><dd>두 기기가 다른 네트워크에 있음. peers XML의 IP도 핫스팟 기준.</dd>
+    <dt>조치</dt><dd>젯슨 네트워크를 어떻게 고정할지 결정 필요(정식 단계 R2).</dd>
+  </dl>
+  <p><a href="#ROS-1">← ROS-1 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-2" data-id="ROS-2" hidden>
+  <div class="crumb"><a href="#ROS">ROS</a> › ROS-2</div>
+  <h2>ROS-2 · SLAM 지도 만들기 (시험) <span class="badge test">시험만 됨</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>젯슨의 <code>/scan</code>·<code>/odom</code>을 노트북의 <code>slam_toolbox</code>(online async)가 받아 지도를 만든다. 지도 생성과 저장까지 확인했다.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#ROS-2-E1">노트북 SLAM이 스캔을 못 받음</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>slam_test.yaml — slam_toolbox 설정 (시험용 사본)</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<p>정식 설정 <code>robot_description/config/slam_toolbox.yaml</code>의 사본이다. 이 로봇에 맞춰 바꾼 값:</p>
+<ul>
+<li><code>base_frame: base_link</code> — URDF에 <code>base_footprint</code>가 없음.</li>
+<li><code>max_laser_range</code> 12 m — C1 사양.</li>
+<li><code>minimum_travel_distance</code> 0.2 m / <code>minimum_travel_heading</code> 0.3 rad — 느린 로봇이라 이만큼 움직일 때마다 스캔을 지도에 넣는다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>slam_test.yaml</code> (81줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-2-code1">복사</button></div>
+    <pre><code id="ROS-2-code1" class="language-yaml"># slam_toolbox online async (2026-11-22, 이 로봇용으로 수정한 값)
+# - base_frame: base_link (URDF에 base_footprint 없음)
+# - max_laser_range 12 m (C1), 저속 로봇이라 minimum_travel 0.2 m / 0.3 rad
+# - odom은 use_ekf:=true 일 때 EKF가 낸 odom-&gt;base_link TF를 쓴다.
+slam_toolbox:
+  ros__parameters:
+
+    # Plugin params
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # ROS Parameters
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    use_map_saver: true
+    mode: mapping #localization
+
+    # if you'd like to immediately start continuing a map at a given pose
+    # or at the dock, but they are mutually exclusive, if pose is given
+    # will use pose
+    #map_file_name: test_steve
+    # map_start_pose: [0.0, 0.0, 0.0]
+    #map_start_at_dock: true
+
+    debug_logging: false
+    throttle_scans: 1
+    transform_publish_period: 0.02 #if 0 never publishes odometry
+    map_update_interval: 5.0
+    resolution: 0.05
+    min_laser_range: 0.0 #for rastering images
+    max_laser_range: 5.0 #미로(약 4.2 x 2.75 m)용. 낮은 벽 너머로 샌 먼 점을 지도에서 뺀다 (C1 최대 약 12 m)
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.
+    stack_size_to_use: 40000000 #// program needs a larger stack size to serialize large maps
+    enable_interactive_mode: true
+
+    # General Parameters
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.2
+    minimum_travel_heading: 0.3
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+    link_match_minimum_response_fine: 0.1  
+    link_scan_maximum_distance: 1.5
+    loop_search_maximum_distance: 3.0
+    do_loop_closing: true 
+    loop_match_minimum_chain_size: 10           
+    loop_match_maximum_variance_coarse: 3.0  
+    loop_match_minimum_response_coarse: 0.35    
+    loop_match_minimum_response_fine: 0.45
+
+    # Correlation Parameters - Correlation Parameters
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1 
+
+    # Correlation Parameters - Loop Closure Parameters
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    # Scan Matcher Parameters
+    distance_variance_penalty: 0.5      
+    angle_variance_penalty: 1.0    
+
+    fine_search_angle_offset: 0.00349     
+    coarse_search_angle_offset: 0.349   
+    coarse_angle_resolution: 0.0349        
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.5
+    use_response_expansion: true
+    min_pass_through: 2
+    occupancy_threshold: 0.1
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-ROS-2-E1" data-id="ROS-2-E1" hidden>
+  <div class="crumb">ROS-2 › 세부·오류</div>
+  <h2>노트북 SLAM이 스캔을 못 받음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>SLAM 노드가 떠 있는데 지도가 안 생김.</dd>
+    <dt>원인</dt><dd>와이파이 연결이 불안정해 스캔이 끊김.</dd>
+    <dt>조치</dt><dd>연결이 좋아진 뒤(ping 약 16 ms) 정상 동작. 근본 해결은 R2.</dd>
+  </dl>
+  <p><a href="#ROS-2">← ROS-2 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-3" data-id="ROS-3" hidden>
+  <div class="crumb"><a href="#ROS">ROS</a> › ROS-3</div>
+  <h2>ROS-3 · 반응형 장애물 회피 주행 (시험) <span class="badge test">시험만 됨</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>지도 없이 LiDAR만 보고 앞이 막히면 더 열린 쪽으로 돌아 피하는 단순 주행. SLAM 지도를 채우는 용도로 썼다.</p>
+<ul><li>정지 0.50 m, 다시 출발 0.70 m. 막히면 6초 뒤 반대로, 14초 뒤 후진.</li></ul>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#ROS-3-E1">좁은 곳에서 갇힘</a></li><li><span class="badge ok">해결</span> <a href="#ROS-3-E2">목표 없이 돌아다님</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>explore.py — 반응형 회피</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>구조</h4>
+<ul>
+<li><code>cb</code>: 스캔을 받을 때마다 각도를 로봇 기준으로 바꾼다. LiDAR가 뒤를 보고 있으므로 +180°를 더해 −180~180°로 접는다. 0.12 m 이하(차체에 맞은 점)와 무한대는 버린다.</li>
+<li><code>sec(lo, hi)</code>: 각도 구간 안의 최소(또는 평균) 거리. 앞(±35°), 넓은 앞(±60°), 좌·우, 뒤 구간을 본다.</li>
+<li><code>decide</code>: 상태 기계. <code>FWD</code>(전진, 좌우 거리 차로 살짝 조향) ↔ <code>TURN</code>(제자리 회전).</li>
+<li><code>tick</code>: 0.1초마다 명령을 내보낸다. 스캔이 0.5초 넘게 안 오면 0을 보낸다.</li>
+</ul>
+<h4>배울 점</h4>
+<ul>
+<li>정지 거리(0.50)와 출발 거리(0.70)를 다르게 둔 것은 히스테리시스다. 같으면 경계에서 멈춤·출발을 반복한다.</li>
+<li>센서가 끊기면 멈추는 감시(<code>s.last</code>)는 실제 로봇 코드에 꼭 필요하다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>explore.py</code> (64줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-3-code1">복사</button></div>
+    <pre><code id="ROS-3-code1" class="language-python"># 테스트용 간단 회피 주행 (Nav2 아님). LiDAR 장착 yaw 180° 가정. 사용: python3 explore.py [초]
+import rclpy, time, math, numpy as np, sys
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
+from geometry_msgs.msg import Twist
+DUR = float(sys.argv[1]) if len(sys.argv) &gt; 1 else 120
+STOP, GO = 0.50, 0.70           # 앞 정지 거리, 다시 출발 거리 (m)
+class E(Node):
+    def __init__(s):
+        super().__init__('explore_test')
+        s.pub = s.create_publisher(Twist, '/cmd_vel', 10)
+        s.create_subscription(LaserScan, '/scan', s.cb, qos_profile_sensor_data)
+        s.last = 0.0; s.state = 'FWD'; s.turn_dir = 1; s.back_until = 0.0; s.t0 = time.time()
+        s.turn_start = 0.0; s.flipped = False; s.backed = False; s.clear_n = 0; s.cmd = (0.0, 0.0)
+        s.create_timer(0.1, s.tick)
+    def sec(s, lo, hi, agg=np.min):
+        m = (s.th &gt;= lo) &amp; (s.th &lt; hi)
+        return agg(s.r[m]) if m.any() else 9.0
+    def cb(s, m):
+        r = np.array(m.ranges); a = m.angle_min + np.arange(len(r)) * m.angle_increment
+        th = np.degrees((a + 2 * math.pi) % (2 * math.pi) - math.pi)   # laser +180° -&gt; robot
+        ok = np.isfinite(r) &amp; (r &gt; 0.12) &amp; (r &lt; 8)
+        s.r, s.th = r[ok], th[ok]; s.last = time.time(); s.decide()
+    def log(s, msg): print(f'{time.time()-s.t0:5.1f}s {msg}', flush=True)
+    def decide(s):
+        front = s.sec(-35, 35); wide = s.sec(-60, 60); allmin = s.r.min()
+        left = min(s.sec(35, 80), 1.0); right = min(s.sec(-80, -35), 1.0)
+        rear = min(s.sec(145, 181), s.sec(-181, -145))
+        now = time.time()
+        if now &lt; s.back_until:
+            s.cmd = (-0.06, 0.0) if rear &gt; 0.30 else (0.0, 0.0); return
+        if s.state == 'FWD':
+            if front &lt;= STOP or wide &lt;= 0.25:
+                s.state = 'TURN'; s.turn_start = now; s.flipped = False; s.backed = False; s.clear_n = 0
+                s.turn_dir = 1 if s.sec(30, 150, np.mean) &gt;= s.sec(-150, -30, np.mean) else -1
+                s.cmd = (0.0, 0.0); s.log(f'멈춤·회전 front {front:.2f} wide {wide:.2f} min {allmin:.2f}')
+            else:
+                s.cmd = (0.10, float(np.clip(0.6 * (left - right), -0.3, 0.3)))
+            return
+        el = now - s.turn_start
+        if allmin &lt; 0.18 or (front &lt; 0.25 and not s.backed):
+            s.backed = True; s.back_until = now + 1.5; s.cmd = (0.0, 0.0); s.log(f'가까움 {allmin:.2f} -&gt; 후진')
+        elif front &gt; GO and wide &gt; 0.28:
+            s.clear_n += 1; s.cmd = (0.0, 0.0)
+            if s.clear_n &gt;= 2: s.state = 'FWD'; s.log(f'출발 front {front:.2f}')
+        else:
+            s.clear_n = 0
+            if el &gt; 6 and not s.flipped:
+                s.turn_dir *= -1; s.flipped = True; s.log('6 s 막힘 -&gt; 반대로 회전')
+            elif el &gt; 14:
+                s.turn_start = now; s.flipped = False; s.backed = False; s.back_until = now + 1.5
+                s.log('14 s 막힘 -&gt; 후진 후 다시')
+            s.cmd = (0.0, 0.4 * s.turn_dir)
+    def tick(s):
+        v, w = s.cmd
+        if time.time() - s.last &gt; 0.5: v, w = 0.0, 0.0
+        m = Twist(); m.linear.x = v; m.angular.z = w; s.pub.publish(m)
+rclpy.init(); e = E()
+try:
+    while time.time() - e.t0 &lt; DUR: rclpy.spin_once(e, timeout_sec=0.05)
+finally:
+    for _ in range(10): e.pub.publish(Twist()); time.sleep(0.05)
+    print('stop', flush=True)
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-ROS-3-E1" data-id="ROS-3-E1" hidden>
+  <div class="crumb">ROS-3 › 세부·오류</div>
+  <h2>좁은 곳에서 갇힘 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>구석에서 좌우로 계속 돌기만 했다.</dd>
+    <dt>원인</dt><dd>회전 방향을 매번 "더 열린 쪽"으로 다시 골라서 두 방향 사이를 왕복.</dd>
+    <dt>조치</dt><dd>회전 방향을 한 번 정하면 유지하고, 6초 막히면 반대로, 14초면 후진 후 다시 시도하도록 상태를 추가.</dd>
+  </dl>
+  <p><a href="#ROS-3">← ROS-3 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-3-E2" data-id="ROS-3-E2" hidden>
+  <div class="crumb">ROS-3 › 세부·오류</div>
+  <h2>목표 없이 돌아다님 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>이미 본 곳을 계속 다시 감.</dd>
+    <dt>원인</dt><dd>지도를 보지 않는 반응형 방식의 한계.</dd>
+    <dt>조치</dt><dd>지도에서 안 가 본 곳을 고르는 frontier 탐사(ROS-4)로 넘어감.</dd>
+  </dl>
+  <p><a href="#ROS-3">← ROS-3 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-4" data-id="ROS-4" hidden>
+  <div class="crumb"><a href="#ROS">ROS</a> › ROS-4</div>
+  <h2>ROS-4 · Frontier 탐사 (시험) <span class="badge test">시험만 됨</span></h2>
+  <div class="date">기록 2026-12-08</div>
+  <h3>진행 요약</h3>
+  
+<p>SLAM 지도에서 "가 본 곳과 안 가 본 곳의 경계(frontier)" 중 가장 가까운 곳을 골라 경로를 만들고 따라간다. 남은 경계가 없으면 탐사 완료.</p>
+<p>Nav2를 쓰지 않은 시험 구현이다. 정식으로는 Nav2(S2) 위에 다시 만든다.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge warn">미해결</span> <a href="#ROS-4-E1">지도에 벽이 두 줄로 생김</a></li><li><span class="badge warn">미해결</span> <a href="#ROS-4-E2">아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m)</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>frontier.py — frontier 탐사</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>계획 <code>plan</code></h4>
+<ol>
+<li><b>지도 분류</b>: <code>OccupancyGrid</code> 값 −1 = 미지, 65 이상 = 벽, 25 미만 = 빈 곳.</li>
+<li><b>벽 부풀리기</b>: 로봇 반경 0.20 m만큼 벽을 두껍게 만든다. 그러면 로봇을 점으로 보고 경로를 찾아도 벽에 부딪히지 않는다.</li>
+<li><b>frontier 찾기</b>: 지나갈 수 있는 칸 중 상하좌우에 미지 칸이 붙은 곳.</li>
+<li><b>BFS</b>: 로봇 위치에서 넓이 우선 탐색으로 퍼져 나가다가 처음 만나는 frontier가 가장 가까운 목표. 0.3 m 이상 떨어져 있고, 주변 5×5에 frontier가 3칸 이상(잡음 한 칸이 아님)이어야 한다.</li>
+<li><b>경로</b>: BFS 부모를 거슬러 올라가 경로를 만들고 0.2 m 간격 경유점으로 줄인다.</li>
+</ol>
+<h4>제어 <code>tick</code></h4>
+<ul>
+<li>위치는 TF <code>map → base_link</code>에서 얻는다(SLAM이 보정한 위치).</li>
+<li>0.3 m 앞 경유점을 향해, 방향 오차가 0.5 rad보다 크면 제자리 회전, 아니면 전진하며 조향(<code>w = 1.2·e</code>).</li>
+<li>앞 ±35°에 0.30 m 이내 장애물이 있거나 8초 동안 진척이 없으면 그 목표를 금지 목록에 넣고 다시 계획한다.</li>
+<li>4초마다 다시 계획해서 지도가 바뀐 것을 반영한다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>frontier.py</code> (168줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-4-code1">복사</button></div>
+    <pre><code id="ROS-4-code1" class="language-python"># 테스트용 프런티어 탐색 (Nav2 아님). /map에서 미탐색 경계를 골라 경로를 만들고 V/W로 따라간다.
+# LiDAR 장착 yaw 180° 가정. 사용: python3 frontier.py [초]
+import math
+import sys
+import time
+from collections import deque
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import OccupancyGrid
+from rclpy.node import Node
+from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy, qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
+import tf2_ros
+
+DUR = float(sys.argv[1]) if len(sys.argv) &gt; 1 else 300
+ROBOT_R = 0.20        # 벽 부풀림 반경 (m)
+SAFE = 0.30           # 진행 방향 비상 정지 거리 (m)
+V, W = 0.10, 0.4
+NB8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+
+class F(Node):
+    def __init__(s):
+        super().__init__('frontier_test')
+        s.pub = s.create_publisher(Twist, '/cmd_vel', 10)
+        s.create_subscription(LaserScan, '/scan', s.on_scan, qos_profile_sensor_data)
+        q = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE)
+        s.create_subscription(OccupancyGrid, '/map', s.on_map, q)
+        s.tfb = tf2_ros.Buffer(); s.tfl = tf2_ros.TransformListener(s.tfb, s)
+        s.map = None; s.scan_t = 0.0; s.r = s.th = None
+        s.path = []; s.goal = None; s.black = []; s.plan_t = 0.0
+        s.prog = (time.time(), None); s.t0 = time.time(); s.done = False
+        s.create_timer(0.1, s.tick)
+
+    def log(s, m):
+        print(f'{time.time() - s.t0:5.1f}s {m}', flush=True)
+
+    def on_scan(s, m):
+        r = np.array(m.ranges); a = m.angle_min + np.arange(len(r)) * m.angle_increment
+        th = (a + 2 * math.pi) % (2 * math.pi) - math.pi          # laser +180° -&gt; robot
+        ok = np.isfinite(r) &amp; (r &gt; 0.12) &amp; (r &lt; 8)
+        s.r, s.th = r[ok], th[ok]; s.scan_t = time.time()
+
+    def on_map(s, m):
+        s.map = m
+
+    def pose(s):
+        try:
+            t = s.tfb.lookup_transform('map', 'base_link', rclpy.time.Time())
+        except Exception:
+            return None
+        q = t.transform.rotation
+        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        return t.transform.translation.x, t.transform.translation.y, yaw
+
+    def clear_dir(s, ang, half=math.radians(35)):
+        d = (s.th - ang + math.pi) % (2 * math.pi) - math.pi
+        sel = np.abs(d) &lt; half
+        return s.r[sel].min() if sel.any() else 9.0
+
+    # ---------- 계획 ----------
+    def plan(s, p):
+        m = s.map; res = m.info.resolution; w, h = m.info.width, m.info.height
+        ox, oy = m.info.origin.position.x, m.info.origin.position.y
+        g = np.array(m.data, dtype=np.int16).reshape(h, w)
+        unknown = g &lt; 0; occ = g &gt;= 65; free = (g &gt;= 0) &amp; (g &lt; 25)
+        k = int(math.ceil(ROBOT_R / res)); infl = occ.copy()
+        for dy in range(-k, k + 1):
+            for dx in range(-k, k + 1):
+                if dx * dx + dy * dy &lt;= k * k:
+                    infl |= np.roll(np.roll(occ, dy, 0), dx, 1)
+        trav = free &amp; ~infl
+        cx, cy = int((p[0] - ox) / res), int((p[1] - oy) / res)
+        if not (0 &lt;= cx &lt; w and 0 &lt;= cy &lt; h):
+            return None
+        rr = max(1, k - 1)
+        trav[max(0, cy - rr):cy + rr + 1, max(0, cx - rr):cx + rr + 1] |= free[max(0, cy - rr):cy + rr + 1, max(0, cx - rr):cx + rr + 1] | (g[max(0, cy - rr):cy + rr + 1, max(0, cx - rr):cx + rr + 1] &lt; 0)
+        # 프런티어: 이동 가능한 칸 중 4이웃에 미지 칸이 있는 곳
+        un = np.zeros_like(unknown)
+        un[1:, :] |= unknown[:-1, :]; un[:-1, :] |= unknown[1:, :]; un[:, 1:] |= unknown[:, :-1]; un[:, :-1] |= unknown[:, 1:]
+        front = trav &amp; un
+        # BFS (이동 가능 칸)
+        dist = np.full((h, w), -1, np.int32); par = {}
+        dist[cy, cx] = 0; dq = deque([(cy, cx)]); best = None
+        while dq:
+            y, x = dq.popleft()
+            if front[y, x] and dist[y, x] &gt; int(0.3 / res):
+                wx, wy = ox + (x + 0.5) * res, oy + (y + 0.5) * res
+                if all(math.hypot(wx - bx, wy - by) &gt; 0.4 for bx, by in s.black):
+                    # 프런티어 덩어리 크기 확인 (주변 5x5에 프런티어 3칸 이상)
+                    if front[max(0, y - 2):y + 3, max(0, x - 2):x + 3].sum() &gt;= 3:
+                        best = (y, x); break
+            for dy, dx in NB8:
+                ny, nx = y + dy, x + dx
+                if 0 &lt;= ny &lt; h and 0 &lt;= nx &lt; w and trav[ny, nx] and dist[ny, nx] &lt; 0:
+                    dist[ny, nx] = dist[y, x] + 1; par[(ny, nx)] = (y, x); dq.append((ny, nx))
+        if best is None:
+            return []
+        cells = [best]
+        while cells[-1] != (cy, cx):
+            cells.append(par[cells[-1]])
+        cells.reverse()
+        step = max(1, int(0.2 / res))
+        pts = [(ox + (x + 0.5) * res, oy + (y + 0.5) * res) for y, x in cells[::step]]
+        pts.append((ox + (best[1] + 0.5) * res, oy + (best[0] + 0.5) * res))
+        return pts
+
+    # ---------- 제어 ----------
+    def send(s, v, w):
+        m = Twist(); m.linear.x = float(v); m.angular.z = float(w); s.pub.publish(m)
+
+    def give_up(s, why):
+        if s.goal:
+            s.black.append(s.goal)
+        s.log(f'{why} -&gt; 목표 제외, 다시 계획'); s.path = []; s.goal = None; s.send(0, 0)
+
+    def tick(s):
+        now = time.time()
+        if s.done or s.r is None or now - s.scan_t &gt; 0.5 or s.map is None:
+            s.send(0, 0); return
+        p = s.pose()
+        if p is None:
+            s.send(0, 0); return
+        if not s.path or now - s.plan_t &gt; 4.0:
+            pts = s.plan(p); s.plan_t = now
+            if pts is None:
+                s.send(0, 0); return
+            if pts == []:
+                s.log('남은 프런티어 없음 -&gt; 탐색 완료'); s.done = True; s.send(0, 0); return
+            new_goal = pts[-1]
+            if s.goal is None or math.hypot(new_goal[0] - s.goal[0], new_goal[1] - s.goal[1]) &gt; 0.3:
+                s.log(f'목표 ({new_goal[0]:.2f}, {new_goal[1]:.2f}), 거리 {math.hypot(new_goal[0]-p[0], new_goal[1]-p[1]):.2f} m, 경유점 {len(pts)}')
+                s.prog = (now, p)
+            s.goal, s.path = new_goal, pts
+        # 도착
+        if math.hypot(s.goal[0] - p[0], s.goal[1] - p[1]) &lt; 0.25:
+            s.log('목표 도착'); s.path = []; s.goal = None; s.send(0, 0); return
+        # 진행 확인
+        t_p, p0 = s.prog
+        if p0 is None or math.hypot(p[0] - p0[0], p[1] - p0[1]) &gt; 0.05 or abs(p[2] - p0[2]) &gt; 0.3:
+            s.prog = (now, p)
+        elif now - t_p &gt; 8.0:
+            s.give_up('8 s 동안 진행 없음'); s.prog = (now, p); return
+        # 다음 경유점 (0.3 m 앞)
+        tgt = s.path[-1]
+        for q in s.path:
+            if math.hypot(q[0] - p[0], q[1] - p[1]) &gt;= 0.3:
+                tgt = q; break
+        e = (math.atan2(tgt[1] - p[1], tgt[0] - p[0]) - p[2] + math.pi) % (2 * math.pi) - math.pi
+        if abs(e) &gt; 0.5:
+            if s.r.min() &lt; 0.15:
+                s.give_up('회전 공간 부족'); return
+            s.send(0, W * (1 if e &gt; 0 else -1)); return
+        if s.clear_dir(0.0) &lt; SAFE:
+            s.give_up(f'앞 {s.clear_dir(0.0):.2f} m 막힘'); return
+        s.send(V, max(-W, min(W, 1.2 * e)))
+
+
+rclpy.init(); f = F()
+try:
+    while time.time() - f.t0 &lt; DUR and not f.done:
+        rclpy.spin_once(f, timeout_sec=0.05)
+finally:
+    for _ in range(10):
+        f.send(0, 0); time.sleep(0.05)
+    print('stop', flush=True)
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-ROS-4-E1" data-id="ROS-4-E1" hidden>
+  <div class="crumb">ROS-4 › 세부·오류</div>
+  <h2>지도에 벽이 두 줄로 생김 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>오른쪽 가운데 세로 벽이 이중선으로 그려졌다.</dd>
+    <dt>원인</dt><dd>미확인. 회전 중 위치 추정 오차 또는 LiDAR 위치 임시값 영향 추정.</dd>
+    <dt>조치</dt><dd>실측 게이트(LiDAR 위치) 후 다시 확인.</dd>
+  </dl>
+  <p><a href="#ROS-4">← ROS-4 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-4-E2" data-id="ROS-4-E2" hidden>
+  <div class="crumb">ROS-4 › 세부·오류</div>
+  <h2>아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m) <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>지도상 열려 있는 아래쪽으로 가다가 앞 0.27–0.29 m에서 계속 멈춤.</dd>
+    <dt>원인</dt><dd>미확인. 실제로 무엇이 있는지 확인 필요(LiDAR 평면보다 낮거나 높은 물체일 가능성).</dd>
+    <dt>조치</dt><dd>현장 확인 대기.</dd>
+  </dl>
+  <p><a href="#ROS-4">← ROS-4 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS" data-id="ROS" hidden>
+  <div class="crumb">단계 › ROS</div>
+  <h2>ROS <span class="sub">— ROS 2 Humble · 통신 · SLAM · 탐사</span></h2>
+  <p>젯슨이 LiDAR·모터 브리지를 돌리고, 노트북이 SLAM과 RViz를 돌린다(UPS 감시 연결 전까지). 아래 SLAM·탐사는 시험 단계이며 정식 bringup에는 아직 넣지 않았다.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#ROS-1">ROS-1</a></td><td>젯슨 ↔ 노트북 통신 (DDS)</td><td><span class="badge warn">문제 있음</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-2">ROS-2</a></td><td>SLAM 지도 만들기 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-3">ROS-3</a></td><td>반응형 장애물 회피 주행 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-4">ROS-4</a></td><td>Frontier 탐사 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr></table>
+</section>
+<section class="panel" id="p-POWER-1" data-id="POWER-1" hidden>
+  <div class="crumb"><a href="#POWER">POWER</a> › POWER-1</div>
+  <h2>POWER-1 · 젯슨 UPS 배터리 감시 <span class="badge warn">진행 중</span></h2>
+  <div class="date">기록 2026-11-27</div>
+  <h3>진행 요약</h3>
+  
+<p>UPS 모듈의 INA219(I2C 버스 7, 주소 0x41)로 배터리 전압·전류를 읽어, 너무 낮으면 젯슨을 안전하게 끈다. 코드와 서비스 파일은 준비됐고, I2C 배선 연결을 기다리는 중이다.</p>
+<ul>
+<li>경고: 10 s 평균 ≤ 10.8 V(셀당 3.6 V)</li>
+<li>종료: ≤ 10.5 V(셀당 3.5 V)가 30 s 이어지고 충전 중이 아니면 <code>systemctl poweroff</code></li>
+</ul>
+<p>다음: I2C(SDA, SCL, GND) 연결 → <code>--dry-run</code>으로 확인 → 서비스 등록.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge warn">미해결</span> <a href="#POWER-1-E1">I2C 미연결</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>ups_monitor.py — 저전압 감시·종료</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>1초마다 INA219 레지스터를 읽어 전압·전류를 구하고, 상태를 JSON 파일로 남기며, 저전압이면 경고 후 종료한다.</p>
+<h4>핵심</h4>
+<ul>
+<li><b>INA219 읽기</b>: 레지스터가 big-endian이라 SMBus로 읽은 16비트의 바이트 순서를 바꾼다. 버스 전압 = (값 ≫ 3) × 4 mV, 전류 = 션트 전압 ÷ 0.01 Ω.</li>
+<li><b>10초 이동 평균</b>: 모터가 출발하는 순간처럼 잠깐 전압이 처지는 것에 반응하지 않게 한다.</li>
+<li><b>30초 유지 조건</b>: 위험 전압이 잠깐 찍혔다고 끄지 않는다.</li>
+<li><b>충전 중이면 끄지 않음</b>: 전류가 +0.05 A 이상이면 충전 중으로 본다.</li>
+<li><b>읽기 실패 시 끄지 않음</b>: 선이 빠졌다고 멀쩡한 젯슨을 끄면 안 된다. 경고만 한다.</li>
+<li><code>--dry-run</code>: 판단만 출력하고 실제로 끄지 않는다. 처음 확인할 때 쓴다.</li>
+</ul>
+<h4>배울 점</h4>
+<p>안전 장치는 "언제 동작하나"만큼 "언제 동작하면 안 되나"가 중요하다. 이 코드의 조건 대부분은 잘못 꺼지는 것을 막는 쪽이다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>ups_monitor.py</code> (162줄)</summary>
+    <div class="codetools"><button class="copy" data-target="POWER-1-code1">복사</button></div>
+    <pre><code id="POWER-1-code1" class="language-python">#!/usr/bin/env python3
+"""Jetson UPS 배터리 감시 + 저전압 안전 종료 (Waveshare UPS Power Module (C), 2026-11-27).
+
+INA219 (I2C 버스 7, 주소 0x41, 션트 0.01 옴)를 읽기만 한다 (레지스터 쓰기 없음).
+  - 10 s 이동평균 전압으로 판단한다 (순간 부하로 전압이 처지는 것에 반응하지 않게).
+  - 경고: 평균 &lt;= WARN_V (기본 10.8 V = 셀당 3.6 V) -&gt; 로그 + wall 메시지 (1분마다)
+  - 위험: 평균 &lt;= CRIT_V (기본 10.5 V = 셀당 3.5 V)가 CRIT_HOLD_S(기본 30 s) 동안 이어지고
+          충전 중이 아니면 -&gt; 시스템 종료 (systemctl poweroff).
+          종료 때 ROS 노드가 끝나면서 motor_bridge가 V=0 W=0을 보내고, 못 보내도 STM32가 0.5 s 뒤 멈춘다.
+  - 충전 중(전류 &gt; +0.05 A)이면 종료하지 않는다.
+  - I2C 읽기 실패는 경고만 하고 종료하지 않는다 (배선 불량으로 멀쩡한 Jetson을 끄지 않게).
+  - 기준값 근거 (2026-11-27 조사): Geekworm x120x_upsd 기본 종료 셀당 3.5 V, Waveshare UPS HAT(E)는
+    저전압 + 외부 전원 없음이면 60 s 뒤 종료. 리튬이온은 3.4 V 아래에서 남은 용량이 적고 빨리 떨어진다.
+  - 이 모듈(C)은 I2C로 출력을 끌 수 없다. Jetson이 꺼진 뒤에도 UPS가 전원을 계속 내보내 배터리가 줄어드므로
+    종료 경고에서 UPS 스위치를 OFF로 내리라고 안내한다. 다시 켤 때는 OFF 뒤 약 1분 기다린다 (NVIDIA 포럼:
+    Orin Nano는 전압 레일이 완전히 방전된 뒤에야 다시 켜진다).
+  - 상태를 /run/ups_status.json(root) 또는 /tmp/ups_status.json에 1 s마다 쓴다 (ROS 노드 등에서 읽기용).
+
+실행:
+  python3 ups_monitor.py --dry-run          # 시험: 판단만 출력, 종료하지 않음 (일반 사용자 가능)
+  sudo systemctl enable --now ups-monitor   # 서비스 (ups-monitor.service, root로 실행)
+"""
+import argparse
+import collections
+import json
+import os
+import subprocess
+import sys
+import time
+
+from smbus2 import SMBus
+
+BUS, ADDR, SHUNT_OHM = 7, 0x41, 0.01
+REG_SHUNT, REG_BUS = 0x01, 0x02
+CELLS = 3
+
+
+def read_word(bus, reg):
+    v = bus.read_word_data(ADDR, reg)
+    return ((v &amp; 0xFF) &lt;&lt; 8) | (v &gt;&gt; 8)   # INA219는 big-endian
+
+
+def read_ina219(bus):
+    raw_shunt = read_word(bus, REG_SHUNT)
+    if raw_shunt &gt;= 0x8000:
+        raw_shunt -= 0x10000
+    volt = (read_word(bus, REG_BUS) &gt;&gt; 3) * 0.004
+    amp = raw_shunt * 10e-6 / SHUNT_OHM     # +: 충전, -: 방전 (공식 위키 기준)
+    return volt, amp
+
+
+def percent(volt):
+    return max(0.0, min(100.0, (volt - 9.0) / 3.6 * 100.0))   # 공식 예제 식 (전압 기준 추정)
+
+
+def log(msg):
+    print(time.strftime('%Y-%m-%d %H:%M:%S'), msg, flush=True)
+
+
+def wall(msg):
+    try:
+        subprocess.run(['wall', msg], timeout=5, check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--warn-v', type=float, default=10.8)
+    p.add_argument('--crit-v', type=float, default=10.5)
+    p.add_argument('--crit-hold-s', type=float, default=30.0)
+    p.add_argument('--avg-s', type=float, default=10.0)
+    p.add_argument('--period-s', type=float, default=1.0)
+    p.add_argument('--dry-run', action='store_true', help='종료하지 않고 판단만 출력')
+    p.add_argument('--once', action='store_true', help='한 번 읽고 끝 (확인용)')
+    a = p.parse_args()
+
+    status_path = '/run/ups_status.json' if os.geteuid() == 0 else '/tmp/ups_status.json'
+    window = collections.deque(maxlen=max(1, int(a.avg_s / a.period_s)))
+    crit_since = None
+    last_warn = 0.0
+    fail_since = None
+    log(f'시작: warn {a.warn_v} V, crit {a.crit_v} V ({a.crit_hold_s:.0f} s 유지), '
+        f'평균 {a.avg_s:.0f} s, {"DRY-RUN" if a.dry_run else "종료 동작 켜짐"}')
+
+    with SMBus(BUS) as bus:
+        while True:
+            now = time.time()
+            try:
+                volt, amp = read_ina219(bus)
+                fail_since = None
+            except OSError as e:
+                if fail_since is None:
+                    fail_since = now
+                if now - fail_since &gt;= 60 and now - last_warn &gt;= 60:
+                    log(f'경고: UPS I2C 읽기 실패 {now - fail_since:.0f} s ({e}) - 배선 확인')
+                    last_warn = now
+                time.sleep(a.period_s)
+                continue
+
+            window.append(volt)
+            avg = sum(window) / len(window)
+            charging = amp &gt; 0.05
+            state = 'OK'
+            if avg &lt;= a.crit_v and not charging:
+                state = 'CRITICAL'
+                crit_since = crit_since or now
+            else:
+                crit_since = None
+                if avg &lt;= a.warn_v and not charging:
+                    state = 'LOW'
+
+            st = {'time': now, 'voltage': round(volt, 3), 'voltage_avg': round(avg, 3),
+                  'current': round(amp, 3), 'power': round(volt * abs(amp), 2),
+                  'percent': round(percent(avg), 1), 'charging': charging, 'state': state,
+                  'cell_avg': round(avg / CELLS, 3)}
+            try:
+                tmp = status_path + '.tmp'
+                with open(tmp, 'w') as f:
+                    json.dump(st, f)
+                os.replace(tmp, status_path)
+            except OSError:
+                pass
+
+            if a.once:
+                print(json.dumps(st, ensure_ascii=False))
+                return
+
+            if state == 'LOW' and now - last_warn &gt;= 60:
+                msg = (f'[UPS] 배터리 낮음: {avg:.2f} V (셀 {avg / CELLS:.2f} V, 약 {percent(avg):.0f} %). '
+                       f'{a.crit_v:.1f} V 아래로 {a.crit_hold_s:.0f} s 이어지면 Jetson을 종료합니다. 충전하세요.')
+                log(msg)
+                wall(msg)
+                last_warn = now
+            elif state == 'CRITICAL':
+                held = now - crit_since
+                if now - last_warn &gt;= 10:
+                    msg = (f'[UPS] 배터리 위험: {avg:.2f} V. {max(0, a.crit_hold_s - held):.0f} s 뒤 Jetson 종료. '
+                           '어댑터를 연결하면 취소됩니다. 종료 후 UPS 스위치를 OFF로 내리세요.'
+                           + (' (DRY-RUN: 실제 종료 안 함)' if a.dry_run else ''))
+                    log(msg)
+                    wall(msg)
+                    last_warn = now
+                if held &gt;= a.crit_hold_s:
+                    if a.dry_run:
+                        log('DRY-RUN: 여기서 systemctl poweroff를 실행했을 것')
+                        crit_since = now
+                    else:
+                        log('저전압으로 시스템 종료: systemctl poweroff')
+                        wall('[UPS] 저전압으로 지금 Jetson을 종료합니다. 꺼진 뒤 UPS 스위치를 OFF로 내리세요 '
+                             '(켜 두면 배터리가 계속 줄어듭니다). 다시 켤 때는 OFF 후 약 1분 기다린 뒤 ON.')
+                        subprocess.run(['systemctl', 'poweroff'], check=False)
+                        return
+            elif a.dry_run and int(now) % 10 == 0:
+                log(f'{state}: {volt:.3f} V (평균 {avg:.3f}), {amp:+.3f} A, 약 {percent(avg):.0f} %')
+
+            time.sleep(max(0.0, a.period_s - (time.time() - now)))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>ups-monitor.service — systemd 서비스</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<p>부팅 때 자동으로 <code>ups_monitor.py</code>를 root로 실행한다(종료 명령에 root 권한 필요). 죽으면 5초 뒤 다시 띄운다(<code>Restart=always</code>).
+로그는 <code>journalctl -u ups-monitor -f</code>, 상태는 <code>cat /run/ups_status.json</code>.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>ups-monitor.service</code> (16줄)</summary>
+    <div class="codetools"><button class="copy" data-target="POWER-1-code2">복사</button></div>
+    <pre><code id="POWER-1-code2" class="language-ini"># Jetson UPS 배터리 감시 + 저전압 안전 종료 (tools/jetson/ups_monitor.py)
+# 설치: sudo cp ups-monitor.service /etc/systemd/system/ &amp;&amp; sudo systemctl daemon-reload
+#       sudo systemctl enable --now ups-monitor
+# 로그: journalctl -u ups-monitor -f      상태: cat /run/ups_status.json
+[Unit]
+Description=UPS Power Module (C) battery monitor and low-voltage shutdown
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/heosi/ups_monitor/ups_monitor.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-POWER-1-E1" data-id="POWER-1-E1" hidden>
+  <div class="crumb">POWER-1 › 세부·오류</div>
+  <h2>I2C 미연결 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>서비스 비활성, 젯슨 <code>VDD_IN</code>(약 5.26 V)은 내부 5 V 레일이라 배터리 전압이 아님.</dd>
+    <dt>원인</dt><dd>UPS 모듈의 I2C 선을 아직 젯슨에 연결하지 않음.</dd>
+    <dt>조치</dt><dd>배선 후 확인 예정. 그동안은 멀티미터로 직접 측정(11.38 V 확인).</dd>
+  </dl>
+  <p><a href="#POWER-1">← POWER-1 단계로</a></p>
+</section>
+<section class="panel" id="p-POWER-2" data-id="POWER-2" hidden>
+  <div class="crumb"><a href="#POWER">POWER</a> › POWER-2</div>
+  <h2>POWER-2 · 주행 배터리 배선 <span class="badge warn">진행 중</span></h2>
+  <div class="date">기록 2026-12-09</div>
+  <h3>진행 요약</h3>
+  
+<p>배터리를 1층 트레이에 두고, 충전 포트와 스위치는 위층 판에 둔다. 부품 구매 중.</p>
+<pre><code>배터리 + ─ 퓨즈 15 A ─┬─ 충전 XT60 + (판에 고정)
+                      └─ LED 스위치 [+] ─ [출력] ─ MDD10A ×2 +
+                         LED 스위치 [GND] ─┐ (얇은 선)
+배터리 − ─────────────┬────────────────────┴─ MDD10A ×2 −
+                      └─ 충전 XT60 −
+밸런스: JST-XH 4핀 연장선(30 cm) → 판 위로</code></pre>
+<ul>
+<li>스위치: 12 V 20 A 표기 LED 로커 3핀(정격 표기는 그대로 믿지 않고 발열 확인).</li>
+<li>압착기 없이 탭 단자에 직접 납땜 + 수축튜브. MDD10A 나사 단자에는 납을 먹이지 않는다.</li>
+<li>연장선 연결 후 셀 전압 순서(1셀분 → 2셀분 → 3셀분) 확인 후 충전.</li>
+</ul>
+  
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-POWER" data-id="POWER" hidden>
+  <div class="crumb">단계 › POWER</div>
+  <h2>POWER <span class="sub">— 전원 · 배터리</span></h2>
+  <p>젯슨은 UPS (C) 모듈(21700 3개)로, 모터는 1층 트레이의 3S 배터리로 따로 전원을 받는다.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#POWER-1">POWER-1</a></td><td>젯슨 UPS 배터리 감시</td><td><span class="badge warn">진행 중</span></td><td>2026-11-27</td></tr><tr><td><a href="#POWER-2">POWER-2</a></td><td>주행 배터리 배선</td><td><span class="badge warn">진행 중</span></td><td>2026-12-09</td></tr></table>
+</section>
+<section class="panel" id="p-CAMERA-1" data-id="CAMERA-1" hidden>
+  <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-1</div>
+  <h2>CAMERA-1 · 카메라 선택 <span class="badge todo">예정</span></h2>
+  <div class="date">기록 2026-12-09</div>
+  <h3>진행 요약</h3>
+  
+<p>보류. 후보 비교 결과 Orbbec Astra Pro가 유력.</p>
+<ul>
+<li>Astra Pro: 깊이 0.6–8 m, RGB가 일반 웹캠(UVC)으로도 잡힘, 젯슨 + Humble 커뮤니티 사례 있음.</li>
+<li>Carmine 1.09: 깊이 0.35–1.4 m(근거리 정밀), 단종, 젯슨 ROS 2 사례 못 찾음, USB 3 문제 보고, RGB가 OpenNI 경유.</li>
+<li>근거리(0.6 m 안쪽)는 LiDAR가 보고 있어서 Astra Pro의 사각지대 영향이 작다.</li>
+</ul>
+  
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-CAMERA" data-id="CAMERA" hidden>
+  <div class="crumb">단계 › CAMERA</div>
+  <h2>CAMERA <span class="sub">— 사람 인식 · 3D 장애물</span></h2>
+  <p>사람 인식과 LiDAR 평면 밖 장애물 감지를 위한 카메라. 아직 시작 전.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#CAMERA-1">CAMERA-1</a></td><td>카메라 선택</td><td><span class="badge todo">예정</span></td><td>2026-12-09</td></tr></table>
+</section>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  const nodes = [...document.querySelectorAll('aside .node')];
+  const panels = [...document.querySelectorAll('main .panel')];
+  let current = null;
+
+  function openAncestors(el) {
+    let p = el.parentElement;
+    while (p && p.tagName !== 'ASIDE') {
+      if (p.tagName === 'UL' && p.hasAttribute('hidden')) p.removeAttribute('hidden');
+      if (p.tagName === 'LI' && p.querySelector(':scope > .cat-node')) p.classList.add('open');
+      p = p.parentElement;
+    }
+  }
+  function setChildren(node, show) {
+    const ul = node.parentElement.querySelector(':scope > ul');
+    if (!ul) return;
+    if (show) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', '');
+    if (node.classList.contains('cat-node')) node.parentElement.classList.toggle('open', show);
+  }
+  function show(id) {
+    if (!document.getElementById('p-' + id)) id = 'home';
+    panels.forEach(p => p.hidden = p.dataset.id !== id);
+    nodes.forEach(n => n.classList.toggle('active', n.dataset.id === id));
+    const node = nodes.find(n => n.dataset.id === id);
+    if (node) { openAncestors(node); setChildren(node, true); }
+    const panel = document.getElementById('p-' + id);
+    panel.querySelectorAll('pre code:not(.hljs)').forEach(el => { if (window.hljs) hljs.highlightElement(el); });
+    current = id;
+    window.scrollTo(0, 0);
+  }
+  // 이미 열려 있는 카테고리·단계를 다시 누르면 접는다.
+  nodes.forEach(n => n.addEventListener('click', e => {
+    const id = n.dataset.id;
+    if (id === current && (n.classList.contains('cat-node') || n.classList.contains('stage-node'))) {
+      const ul = n.parentElement.querySelector(':scope > ul');
+      if (ul) { e.preventDefault(); setChildren(n, ul.hasAttribute('hidden')); }
+    }
+  }));
+  // 펼친 전체 코드는 열릴 때 강조한다.
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open && window.hljs) d.querySelectorAll('pre code:not(.hljs)').forEach(el => hljs.highlightElement(el));
+  }));
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.target).innerText;
+    navigator.clipboard.writeText(t).then(() => { b.textContent = '복사됨'; setTimeout(() => b.textContent = '복사', 1500); });
+  }));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'home'));
+  show(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>
