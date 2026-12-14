@@ -99,13 +99,14 @@
 <div class="topbar">
   <span class="brand">메카넘 로봇</span>
   <a href="index.html">로드맵</a>
+  <a href="curriculum.html">커리큘럼</a>
   <a href="stages.html" class="on">단계</a>
 </div>
 <div class="layout">
 <aside>
   <ul class="lvl1">
     <li><a class="node" href="#home" data-id="home">전체 보기</a></li>
-    <li><a class="node cat-node" href="#MCU" data-id="MCU"><span class="caret">▸</span>MCU <span class="csub2">STM32 펌웨어 · 모터 구동</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#MCU-1" data-id="MCU-1"><span class="dot ok"></span>MCU-1 메카넘 기구학과 바퀴 속도 제어 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-1-E1" data-id="MCU-1-E1"><span class="dot warn"></span>오른쪽 횡이동에서 heading 보정량이 큼</a></li></ul></li><li><a class="node stage-node" href="#MCU-2" data-id="MCU-2"><span class="dot ok"></span>MCU-2 명령 수신과 telemetry (serial 통신) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-2-E1" data-id="MCU-2-E1"><span class="dot ok"></span>USB 케이블 불량으로 통신 끊김</a></li></ul></li><li><a class="node stage-node" href="#MCU-3" data-id="MCU-3"><span class="dot ok"></span>MCU-3 엔코더 풀업과 방향 점검 <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-3-E1" data-id="MCU-3-E1"><span class="dot ok"></span>떠 있는 입력이 잡음을 받음</a></li><li><a class="node issue-node" href="#MCU-3-E2" data-id="MCU-3-E2"><span class="dot ok"></span>왼쪽 엔코더 두 개 방향 반대</a></li><li><a class="node issue-node" href="#MCU-3-E3" data-id="MCU-3-E3"><span class="dot ok"></span>FR 바퀴 폭주(−350 mm/s)</a></li><li><a class="node issue-node" href="#MCU-3-E4" data-id="MCU-3-E4"><span class="dot ok"></span>바퀴를 옮겨 돌릴 때 "판단 불가" 표시</a></li></ul></li><li><a class="node stage-node" href="#MCU-4" data-id="MCU-4"><span class="dot warn"></span>MCU-4 주행 시험 (십자·사각·원·대각선) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-4-E1" data-id="MCU-4-E1"><span class="dot warn"></span>대각선에서 FL·RR 미끄러짐</a></li><li><a class="node issue-node" href="#MCU-4-E2" data-id="MCU-4-E2"><span class="dot ok"></span>안전 정지 기준이 너무 느슨했음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#IMU" data-id="IMU"><span class="caret">▸</span>IMU <span class="csub2">BNO085 자세 센서</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#IMU-1" data-id="IMU-1"><span class="dot ok"></span>IMU-1 BNO085 연결과 yaw 보정 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-1-E1" data-id="IMU-1-E1"><span class="dot ok"></span>젯슨에서 IS=0 (IMU 안 잡힘)</a></li><li><a class="node issue-node" href="#IMU-1-E2" data-id="IMU-1-E2"><span class="dot ok"></span>회전 중 yaw가 108° → 0°로 튐</a></li></ul></li><li><a class="node stage-node" href="#IMU-2" data-id="IMU-2"><span class="dot ok"></span>IMU-2 IMU 기준 정밀 회전 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-2-E1" data-id="IMU-2-E1"><span class="dot ok"></span>회전 후 관성으로 더 돎</a></li><li><a class="node issue-node" href="#IMU-2-E2" data-id="IMU-2-E2"><span class="dot ok"></span>잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다"</a></li></ul></li></ul></li><li><a class="node cat-node" href="#SCAN" data-id="SCAN"><span class="caret">▸</span>SCAN <span class="csub2">C1 LiDAR</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#SCAN-1" data-id="SCAN-1"><span class="dot ok"></span>SCAN-1 LiDAR 연결과 RViz 확인</a></li><li><a class="node stage-node" href="#SCAN-2" data-id="SCAN-2"><span class="dot ok"></span>SCAN-2 장착 방향 측정 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#SCAN-2-E1" data-id="SCAN-2-E1"><span class="dot ok"></span>scipy가 numpy 2.2와 호환되지 않음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#ROS" data-id="ROS"><span class="caret">▸</span>ROS <span class="csub2">ROS 2 Humble · 통신 · SLAM · 탐사</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#ROS-1" data-id="ROS-1"><span class="dot warn"></span>ROS-1 젯슨 ↔ 노트북 통신 (DDS) <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-1-E1" data-id="ROS-1-E1"><span class="dot ok"></span>핫스팟에서 노드끼리 못 찾음</a></li><li><a class="node issue-node" href="#ROS-1-E2" data-id="ROS-1-E2"><span class="dot ok"></span>ssh를 끊으면 노드가 같이 죽음</a></li><li><a class="node issue-node" href="#ROS-1-E3" data-id="ROS-1-E3"><span class="dot ok"></span>pgrep/pkill이 자기 자신을 잡음</a></li><li><a class="node issue-node" href="#ROS-1-E4" data-id="ROS-1-E4"><span class="dot warn"></span>와이파이가 바뀌면 연결 끊김</a></li></ul></li><li><a class="node stage-node" href="#ROS-2" data-id="ROS-2"><span class="dot test"></span>ROS-2 SLAM 지도 만들기 (시험) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-2-E1" data-id="ROS-2-E1"><span class="dot ok"></span>노트북 SLAM이 스캔을 못 받음</a></li></ul></li><li><a class="node stage-node" href="#ROS-3" data-id="ROS-3"><span class="dot test"></span>ROS-3 반응형 장애물 회피 주행 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-3-E1" data-id="ROS-3-E1"><span class="dot ok"></span>좁은 곳에서 갇힘</a></li><li><a class="node issue-node" href="#ROS-3-E2" data-id="ROS-3-E2"><span class="dot ok"></span>목표 없이 돌아다님</a></li></ul></li><li><a class="node stage-node" href="#ROS-4" data-id="ROS-4"><span class="dot test"></span>ROS-4 Frontier 탐사 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-4-E1" data-id="ROS-4-E1"><span class="dot warn"></span>지도에 벽이 두 줄로 생김</a></li><li><a class="node issue-node" href="#ROS-4-E2" data-id="ROS-4-E2"><span class="dot warn"></span>아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m)</a></li></ul></li></ul></li><li><a class="node cat-node" href="#POWER" data-id="POWER"><span class="caret">▸</span>POWER <span class="csub2">전원 · 배터리</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#POWER-1" data-id="POWER-1"><span class="dot warn"></span>POWER-1 젯슨 UPS 배터리 감시 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#POWER-1-E1" data-id="POWER-1-E1"><span class="dot warn"></span>I2C 미연결</a></li></ul></li><li><a class="node stage-node" href="#POWER-2" data-id="POWER-2"><span class="dot warn"></span>POWER-2 주행 배터리 배선</a></li></ul></li><li><a class="node cat-node" href="#CAMERA" data-id="CAMERA"><span class="caret">▸</span>CAMERA <span class="csub2">사람 인식 · 3D 장애물</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#CAMERA-1" data-id="CAMERA-1"><span class="dot todo"></span>CAMERA-1 카메라 선택</a></li></ul></li>
+    <li><a class="node cat-node" href="#MCU" data-id="MCU"><span class="caret">▸</span>MCU <span class="csub2">STM32 펌웨어 · 모터 구동</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#MCU-1" data-id="MCU-1"><span class="dot ok"></span>MCU-1 메카넘 기구학과 바퀴 속도 제어 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-1-E1" data-id="MCU-1-E1"><span class="dot warn"></span>오른쪽 횡이동에서 heading 보정량이 큼</a></li></ul></li><li><a class="node stage-node" href="#MCU-2" data-id="MCU-2"><span class="dot ok"></span>MCU-2 명령 수신과 telemetry (serial 통신) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-2-E1" data-id="MCU-2-E1"><span class="dot ok"></span>USB 케이블 불량으로 통신 끊김</a></li></ul></li><li><a class="node stage-node" href="#MCU-3" data-id="MCU-3"><span class="dot ok"></span>MCU-3 엔코더 풀업과 방향 점검 <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-3-E1" data-id="MCU-3-E1"><span class="dot ok"></span>떠 있는 입력이 잡음을 받음</a></li><li><a class="node issue-node" href="#MCU-3-E2" data-id="MCU-3-E2"><span class="dot ok"></span>왼쪽 엔코더 두 개 방향 반대</a></li><li><a class="node issue-node" href="#MCU-3-E3" data-id="MCU-3-E3"><span class="dot ok"></span>FR 바퀴 폭주(−350 mm/s)</a></li><li><a class="node issue-node" href="#MCU-3-E4" data-id="MCU-3-E4"><span class="dot ok"></span>바퀴를 옮겨 돌릴 때 "판단 불가" 표시</a></li></ul></li><li><a class="node stage-node" href="#MCU-4" data-id="MCU-4"><span class="dot warn"></span>MCU-4 주행 시험 (십자·사각·원·대각선) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-4-E1" data-id="MCU-4-E1"><span class="dot warn"></span>대각선에서 FL·RR 미끄러짐</a></li><li><a class="node issue-node" href="#MCU-4-E2" data-id="MCU-4-E2"><span class="dot ok"></span>안전 정지 기준이 너무 느슨했음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#IMU" data-id="IMU"><span class="caret">▸</span>IMU <span class="csub2">BNO085 자세 센서</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#IMU-1" data-id="IMU-1"><span class="dot ok"></span>IMU-1 BNO085 연결과 yaw 보정 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-1-E1" data-id="IMU-1-E1"><span class="dot ok"></span>젯슨에서 IS=0 (IMU 안 잡힘)</a></li><li><a class="node issue-node" href="#IMU-1-E2" data-id="IMU-1-E2"><span class="dot ok"></span>회전 중 yaw가 108° → 0°로 튐</a></li></ul></li><li><a class="node stage-node" href="#IMU-2" data-id="IMU-2"><span class="dot ok"></span>IMU-2 IMU 기준 정밀 회전 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-2-E1" data-id="IMU-2-E1"><span class="dot ok"></span>회전 후 관성으로 더 돎</a></li><li><a class="node issue-node" href="#IMU-2-E2" data-id="IMU-2-E2"><span class="dot ok"></span>잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다"</a></li></ul></li></ul></li><li><a class="node cat-node" href="#SCAN" data-id="SCAN"><span class="caret">▸</span>SCAN <span class="csub2">C1 LiDAR</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#SCAN-1" data-id="SCAN-1"><span class="dot ok"></span>SCAN-1 LiDAR 연결과 RViz 확인</a></li><li><a class="node stage-node" href="#SCAN-2" data-id="SCAN-2"><span class="dot ok"></span>SCAN-2 장착 방향 측정 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#SCAN-2-E1" data-id="SCAN-2-E1"><span class="dot ok"></span>scipy가 numpy 2.2와 호환되지 않음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#ROS" data-id="ROS"><span class="caret">▸</span>ROS <span class="csub2">ROS 2 Humble · 통신 · SLAM · 탐사</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#ROS-1" data-id="ROS-1"><span class="dot warn"></span>ROS-1 젯슨 ↔ 노트북 통신 (DDS) <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-1-E1" data-id="ROS-1-E1"><span class="dot ok"></span>핫스팟에서 노드끼리 못 찾음</a></li><li><a class="node issue-node" href="#ROS-1-E2" data-id="ROS-1-E2"><span class="dot ok"></span>ssh를 끊으면 노드가 같이 죽음</a></li><li><a class="node issue-node" href="#ROS-1-E3" data-id="ROS-1-E3"><span class="dot ok"></span>pgrep/pkill이 자기 자신을 잡음</a></li><li><a class="node issue-node" href="#ROS-1-E4" data-id="ROS-1-E4"><span class="dot warn"></span>와이파이가 바뀌면 연결 끊김</a></li></ul></li><li><a class="node stage-node" href="#ROS-2" data-id="ROS-2"><span class="dot test"></span>ROS-2 SLAM 지도 만들기 (시험) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-2-E1" data-id="ROS-2-E1"><span class="dot ok"></span>노트북 SLAM이 스캔을 못 받음</a></li></ul></li><li><a class="node stage-node" href="#ROS-3" data-id="ROS-3"><span class="dot test"></span>ROS-3 반응형 장애물 회피 주행 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-3-E1" data-id="ROS-3-E1"><span class="dot ok"></span>좁은 곳에서 갇힘</a></li><li><a class="node issue-node" href="#ROS-3-E2" data-id="ROS-3-E2"><span class="dot ok"></span>목표 없이 돌아다님</a></li></ul></li><li><a class="node stage-node" href="#ROS-4" data-id="ROS-4"><span class="dot test"></span>ROS-4 Frontier 탐사 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-4-E1" data-id="ROS-4-E1"><span class="dot warn"></span>지도에 벽이 두 줄로 생김</a></li><li><a class="node issue-node" href="#ROS-4-E2" data-id="ROS-4-E2"><span class="dot warn"></span>아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m)</a></li></ul></li><li><a class="node stage-node" href="#ROS-5" data-id="ROS-5"><span class="dot ok"></span>ROS-5 URDF · 브리지 · EKF 정식 반영 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-5-E1" data-id="ROS-5-E1"><span class="dot ok"></span>wheel_track_m이 구 2륜 값</a></li></ul></li><li><a class="node stage-node" href="#ROS-6" data-id="ROS-6"><span class="dot warn"></span>ROS-6 Nav2 자율주행 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-6-E1" data-id="ROS-6-E1"><span class="dot warn"></span>비스듬한 방향 그대로 대각선 이동</a></li><li><a class="node issue-node" href="#ROS-6-E2" data-id="ROS-6-E2"><span class="dot warn"></span>펌웨어 방향 유지와 Nav2를 같이 쓸지</a></li></ul></li></ul></li><li><a class="node cat-node" href="#POWER" data-id="POWER"><span class="caret">▸</span>POWER <span class="csub2">전원 · 배터리</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#POWER-1" data-id="POWER-1"><span class="dot ok"></span>POWER-1 젯슨 UPS 배터리 감시 <span class=cnt>3</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#POWER-1-E1" data-id="POWER-1-E1"><span class="dot ok"></span>I2C 미연결</a></li><li><a class="node issue-node" href="#POWER-1-E2" data-id="POWER-1-E2"><span class="dot ok"></span>"1시간이면 배터리가 다 된다"</a></li><li><a class="node issue-node" href="#POWER-1-E3" data-id="POWER-1-E3"><span class="dot ok"></span>서비스가 설치돼 있지 않았음</a></li></ul></li><li><a class="node stage-node" href="#POWER-2" data-id="POWER-2"><span class="dot warn"></span>POWER-2 주행 배터리 배선</a></li></ul></li><li><a class="node cat-node" href="#CAMERA" data-id="CAMERA"><span class="caret">▸</span>CAMERA <span class="csub2">Orbbec Astra Pro · 사람 인식 · 3D 장애물</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#CAMERA-1" data-id="CAMERA-1"><span class="dot ok"></span>CAMERA-1 카메라 선택</a></li><li><a class="node stage-node" href="#CAMERA-2" data-id="CAMERA-2"><span class="dot todo"></span>CAMERA-2 젯슨 연결과 드라이버</a></li><li><a class="node stage-node" href="#CAMERA-3" data-id="CAMERA-3"><span class="dot todo"></span>CAMERA-3 장착 위치와 URDF · TF</a></li><li><a class="node stage-node" href="#CAMERA-4" data-id="CAMERA-4"><span class="dot todo"></span>CAMERA-4 사람 인식</a></li><li><a class="node stage-node" href="#CAMERA-5" data-id="CAMERA-5"><span class="dot todo"></span>CAMERA-5 깊이 장애물을 Nav2에 추가</a></li></ul></li>
   </ul>
 </aside>
 <main>
@@ -114,7 +115,7 @@
   <h1>단계</h1>
   <p class="sub">큰 카테고리부터 잡고, 진행하면서 세부 단계와 오류를 아래에 추가한다. 왼쪽에서 카테고리 → 단계 → 세부·오류 순으로 펼쳐진다.
   각 단계에는 진행 요약과, 그 단계에서 쓴 코드의 설명과 전체 코드가 있다.</p>
-  <p>완료 7 / 전체 15 단계</p>
+  <p>완료 10 / 전체 21 단계</p>
   <div class="cards"><a class="card" href="#MCU"><div class="ctitle">MCU</div>
 <div class="csub">STM32 펌웨어 · 모터 구동</div>
 <div class="cmeta">3 / 4 완료</div></a><a class="card" href="#IMU"><div class="ctitle">IMU</div>
@@ -123,11 +124,11 @@
 <div class="csub">C1 LiDAR</div>
 <div class="cmeta">2 / 2 완료</div></a><a class="card" href="#ROS"><div class="ctitle">ROS</div>
 <div class="csub">ROS 2 Humble · 통신 · SLAM · 탐사</div>
-<div class="cmeta">0 / 4 완료</div></a><a class="card" href="#POWER"><div class="ctitle">POWER</div>
+<div class="cmeta">1 / 6 완료</div></a><a class="card" href="#POWER"><div class="ctitle">POWER</div>
 <div class="csub">전원 · 배터리</div>
-<div class="cmeta">0 / 2 완료</div></a><a class="card" href="#CAMERA"><div class="ctitle">CAMERA</div>
-<div class="csub">사람 인식 · 3D 장애물</div>
-<div class="cmeta">0 / 1 완료</div></a></div>
+<div class="cmeta">1 / 2 완료</div></a><a class="card" href="#CAMERA"><div class="ctitle">CAMERA</div>
+<div class="csub">Orbbec Astra Pro · 사람 인식 · 3D 장애물</div>
+<div class="cmeta">1 / 5 완료</div></a></div>
   <p class="sub">코드 작성 구분: <b>Claude 작성</b> = Claude가 작성 · <b>사용자 원본 + Claude 수정</b> · <b>CubeMX 생성 + Claude 수정</b> = CubeMX 생성 파일의 USER CODE 구역에 추가.</p>
 </section>
 <section class="panel" id="p-MCU-1" data-id="MCU-1" hidden>
@@ -2802,7 +2803,7 @@ finally:
 <li>ST-LINK를 쓰므로 노트북에서만, CubeIDE 디버그와 동시에 실행할 수 없다.</li>
 </ul></div>
   <details>
-    <summary>전체 코드 보기 — <code>mecanum_log_test.py</code> (276줄)</summary>
+    <summary>전체 코드 보기 — <code>mecanum_log_test.py</code> (289줄)</summary>
     <div class="codetools"><button class="copy" data-target="MCU-4-code2">복사</button></div>
     <pre><code id="MCU-4-code2" class="language-python">#!/usr/bin/env python3
 """메카넘 주행 시험 + 기록 (2026-11-26).
@@ -2973,7 +2974,10 @@ def plan_rotate(a):
 
 # 엔코더 카운트 -&gt; 로봇 yaw (rad). 펌웨어 기본값과 같은 상수 (둘레 251.3, CPR 약 2474, k 175.95)
 YAW_PER_COUNT = 251.3 / 2474.0 / 175.95
-SPIN_OVERSHOOT_RAD_PER_RAD_S = 0.10   # 2026-12-09: 0.5 rad/s에서 정지 명령 뒤 약 0.05 rad(2.9°) 더 돎 (12-08 기록). 이전 0.26은 구 차체
+# 2026-12-10: 관성 상수(SPIN_OVERSHOOT) 대신 목표 근처 감속으로 멈춘다 (spin_imu.py와 같은 방식).
+SPIN_SLOW_ZONE_RAD = math.radians(20.0)   # 남은 각도가 이보다 작으면 감속
+SPIN_SLOW_WRATE = 150.0                   # 감속 구간 각속도 mrad/s
+SPIN_STOP_RAD = math.radians(0.5)         # 남은 각도가 이보다 작으면 정지
 
 
 def enc_yaw(enc):
@@ -2982,11 +2986,15 @@ def enc_yaw(enc):
 
 
 def plan_spin(a):
-    """엔코더 yaw를 보며 반시계 a.angle도 -&gt; 정지 -&gt; 시계 a.angle도 (원위치). 시간이 아니라 각도로 멈춘다."""
+    """엔코더 yaw를 보며 반시계 a.angle도 -&gt; 정지 -&gt; 시계 a.angle도 (원위치). 시간이 아니라 각도로 멈춘다.
+    남은 각도가 SPIN_SLOW_ZONE_RAD 아래면 SPIN_SLOW_WRATE로 줄여 관성으로 더 도는 양을 줄인다."""
     w = a.wrate / 1000.0
     target = math.radians(a.angle)
-    lead = SPIN_OVERSHOOT_RAD_PER_RAD_S * w
+    slow = min(a.wrate, SPIN_SLOW_WRATE)
     st = {'phase': 0, 'y0': None, 't_mark': 0.0}
+
+    def rate(remaining):
+        return a.wrate if remaining &gt; SPIN_SLOW_ZONE_RAD else slow
 
     def cmd(t, enc=None):
         y = enc_yaw(enc)
@@ -2994,19 +3002,22 @@ def plan_spin(a):
             st['y0'] = y
         d = y - st['y0']
         if st['phase'] == 0:
-            if d &lt; target - lead:
-                return 0.0, 0.0, a.wrate
+            rem = target - d
+            if rem &gt; SPIN_STOP_RAD:
+                return 0.0, 0.0, rate(rem)
             st['phase'], st['t_mark'] = 1, t
         if st['phase'] == 1:
             if t - st['t_mark'] &lt; 1.5:
                 return 0.0, 0.0, 0.0
             st['phase'] = 2
         if st['phase'] == 2:
-            if d &gt; lead:
-                return 0.0, 0.0, -a.wrate
+            rem = d
+            if rem &gt; SPIN_STOP_RAD:
+                return 0.0, 0.0, -rate(rem)
             st['phase'] = 3
         return None
-    return cmd, 2 * (target / w + 2.5) + 1.5
+    slow_time = SPIN_SLOW_ZONE_RAD / (slow / 1000.0)
+    return cmd, 2 * (target / w + slow_time + 2.5) + 1.5
 
 
 def main():
@@ -3018,9 +3029,12 @@ def main():
     p.add_argument('--dir', choices=['ccw', 'cw'], default='ccw')
     p.add_argument('--side', type=float, default=300.0, help='mm')
     p.add_argument('--angle', type=float, default=180.0, help='rotate 각도 (도)')
-    p.add_argument('--wrate', type=float, default=1000.0, help='rotate 각속도 mrad/s')
+    p.add_argument('--wrate', type=float, default=None,
+                   help='회전 각속도 mrad/s (기본: rotate 1000, spin 500 = spin_imu.py와 같음)')
     p.add_argument('--port', default='/dev/ttyACM0')
     a = p.parse_args()
+    if a.wrate is None:
+        a.wrate = 500.0 if a.test == 'spin' else 1000.0
 
     cmd, total = {'circle': plan_circle, 'square': plan_square, 'cross': plan_cross, 'rotate': plan_rotate, 'spin': plan_spin}[a.test](a)
     os.makedirs(LOG_DIR, exist_ok=True)
@@ -4344,25 +4358,938 @@ finally:
   </dl>
   <p><a href="#ROS-4">← ROS-4 단계로</a></p>
 </section>
+<section class="panel" id="p-ROS-5" data-id="ROS-5" hidden>
+  <div class="crumb"><a href="#ROS">ROS</a> › ROS-5</div>
+  <h2>ROS-5 · URDF · 브리지 · EKF 정식 반영 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-14</div>
+  <h3>진행 요약</h3>
+  
+<p>시험용으로 쓰던 값을 정식 작업 공간(<code>robot_description</code>, <code>motor_bridge</code>)에 반영하고 젯슨에 배포했다.</p>
+<ul>
+<li><b>URDF</b>: 차체 상자 228 × 148 × 95 mm(바닥 + 17 mm부터), LiDAR 받침 94 × 78 × 42 mm, LiDAR 스캔면 z +143.8 mm·yaw 180°,
+IMU 칩 중심 (48.75, −0.5, −4) mm. 모두 사용자 실측(2026-12-11).</li>
+<li><b>브리지</b>: <code>/cmd_vel</code>의 옆 속도(<code>linear.y</code>)를 STM32로 보냄(<code>V= VY= W=</code>), <code>/odom</code>에 옆 속도 발행,
+<code>wheel_track_m</code> 0.2431(구 2륜) → 0.3519(= 좌우 217.4 + 앞뒤 134.5 mm, 펌웨어 k 175.95 × 2).</li>
+<li><b>EKF</b>: <code>use_ekf:=true</code>면 EKF가 odom TF를 내고 브리지는 TF를 끈다. 방향은 IMU, 거리는 엔코더.</li>
+<li>확인: 젯슨에서 <code>wheel_track_m</code> 0.3519, TF <code>base_link→laser</code> (0.067, 0, 0.144) yaw 180°.</li>
+</ul>
+<h4>주행 실측 (2026-12-10, 500 mm × 5회씩)</h4>
+<table><tr><th>방향</th><th>실측 / 엔코더</th></tr>
+<tr><td>앞</td><td>0.9998</td></tr><tr><td>뒤</td><td>0.9941</td></tr>
+<tr><td>왼쪽</td><td>0.983</td></tr><tr><td>오른쪽</td><td>0.962</td></tr>
+<tr><td>회전 360° (IMU 대비)</td><td>엔코더가 약 0.85 % 작게 잼</td></tr></table>
+<p>앞뒤는 보정 불필요. 옆 이동 오차는 롤러 미끄러짐이라 SLAM이 보정하므로 지금은 보정하지 않음.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#ROS-5-E1"><code>wheel_track_m</code>이 구 2륜 값</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>robot.urdf — 메카넘 차체</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<p><code>base_link</code> = 바퀴 4개 중심, 높이는 바퀴 축(바닥 + 40 mm). 모든 위치는 판 앞 끝(x +121.75 mm)과 왼쪽 끝(y +74 mm)에서 실측값을 빼서 계산했다.
+LiDAR를 뒤로 달았기 때문에 <code>laser_joint</code>의 yaw가 π다. SLAM·Nav2는 이 TF로 스캔을 로봇 기준으로 돌려 쓴다.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>robot.urdf</code> (184줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-5-code1">복사</button></div>
+    <pre><code id="ROS-5-code1" class="language-xml">&lt;?xml version="1.0"?&gt;
+&lt;robot name="mecanum_robot"&gt;
+
+  &lt;!--
+    메카넘 4륜 차체 (2026-11-25 재작성, 사용자 실측). 이전 2륜 URDF: backup/robot.urdf.20261125_182048_before_mecanum
+    - 알루미늄 판: 228(앞뒤) x 148(좌우) x 2 mm
+    - 메카넘 바퀴: Ø80 (반지름 40), 폭 37.4 mm
+    - 좌우 바퀴 간격(폭 중심 간) 217.4 mm = 148 + 32 + 37.4 -&gt; y = ±0.1087
+    - 앞뒤 바퀴 축 간격 134.5 mm -&gt; x = ±0.06725
+    - 뒷바퀴 축 = 판 뒤 끝에서 39 mm 앞 -&gt; 바퀴 중심점 = 판 뒤 끝에서 106.25 mm
+      -&gt; 판 중심 x = 114 - 106.25 = +0.00775
+    - 바퀴 축 중심 = 판 아랫면에서 27 mm 아래 (사용자 확인) -&gt; 판 아랫면 z = +0.027, 판 중심 z = +0.028
+    - base_link: 네 바퀴 중심점, 높이는 바퀴 축 (바닥 + 40 mm)
+
+    2026-12-11 사용자 실측 반영 (차체를 단순 직육면체로 표현):
+    - 판 앞 끝 x = 0.00775 + 0.114 = +0.12175, 판 왼쪽 끝 y = +0.074 (base_link 기준)
+    - 차체 상자: 판 아랫면(z +0.027)에서 50 mm 아래(z -0.023)부터 높이 95 mm (윗면 z +0.072),
+      평면 크기는 판과 같게 228 x 148. 상자 밑면 = 바닥 + 17 mm
+    - LiDAR 받침: 94(좌우) x 78(앞뒤) x 42(높이), 상자 윗면 위. 94 mm 앞 모서리의 가운데가
+      좌우 가운데, 판 앞 끝에서 16 mm 뒤 -&gt; 중심 x = 0.12175 - 0.016 - 0.039 = +0.06675, z 0.072~0.114
+    - LiDAR: 받침 윗면 중앙에 놓임. C1 스캔면 = 바닥면 + 29.8 mm -&gt; laser z = 0.114 + 0.0298 = +0.1438
+    - IMU 메인 칩(4 x 5 mm): 좌상단(앞-왼쪽) 꼭짓점이 판 앞 끝에서 71 mm 뒤, 판 왼쪽 끝에서 72 mm 오른쪽,
+      높이는 상자 밑면 + 4 + 15 = 19 mm (z -0.004).
+      칩은 앞뒤 4 mm, 좌우 5 mm (사용자 확인) -&gt; 칩 중심 x = 0.12175 - 0.071 - 0.002 = +0.04875,
+      y = 0.074 - 0.072 - 0.0025 = -0.0005.
+      축 방향은 로봇과 같다고 둔다(2026-12-10 재장착 뒤 360° 회전 시험 정상).
+  --&gt;
+
+  &lt;material name="plate_gray"&gt;
+    &lt;color rgba="0.75 0.77 0.8 1.0"/&gt;
+  &lt;/material&gt;
+  &lt;material name="wheel_black"&gt;
+    &lt;color rgba="0.12 0.12 0.12 1.0"/&gt;
+  &lt;/material&gt;
+  &lt;material name="hub_yellow"&gt;
+    &lt;color rgba="0.95 0.75 0.1 1.0"/&gt;
+  &lt;/material&gt;
+  &lt;material name="laser_red"&gt;
+    &lt;color rgba="1 0 0 1"/&gt;
+  &lt;/material&gt;
+  &lt;material name="imu_green"&gt;
+    &lt;color rgba="0.1 0.8 0.2 1.0"/&gt;
+  &lt;/material&gt;
+
+  &lt;link name="base_link"/&gt;
+
+  &lt;link name="chassis_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="0 0 0"/&gt;
+      &lt;geometry&gt;
+        &lt;box size="0.228 0.148 0.095"/&gt;
+      &lt;/geometry&gt;
+      &lt;material name="plate_gray"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+
+  &lt;!-- 차체 상자 중심: x 0.00775, z = (-0.023 + 0.072) / 2 = 0.0245 --&gt;
+  &lt;joint name="chassis_joint" type="fixed"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="chassis_link"/&gt;
+    &lt;origin xyz="0.00775 0 0.0245" rpy="0 0 0"/&gt;
+  &lt;/joint&gt;
+
+  &lt;!-- 바퀴 4개: 원통(롤러 외곽) + 가운데 허브 표시 --&gt;
+  &lt;link name="front_left_wheel_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.04" length="0.0374"/&gt;&lt;/geometry&gt;
+      &lt;material name="wheel_black"/&gt;
+    &lt;/visual&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.022" length="0.039"/&gt;&lt;/geometry&gt;
+      &lt;material name="hub_yellow"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="front_left_wheel_joint" type="continuous"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="front_left_wheel_link"/&gt;
+    &lt;origin xyz="0.06725 0.1087 0" rpy="0 0 0"/&gt;
+    &lt;axis xyz="0 1 0"/&gt;
+  &lt;/joint&gt;
+
+  &lt;link name="front_right_wheel_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.04" length="0.0374"/&gt;&lt;/geometry&gt;
+      &lt;material name="wheel_black"/&gt;
+    &lt;/visual&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.022" length="0.039"/&gt;&lt;/geometry&gt;
+      &lt;material name="hub_yellow"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="front_right_wheel_joint" type="continuous"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="front_right_wheel_link"/&gt;
+    &lt;origin xyz="0.06725 -0.1087 0" rpy="0 0 0"/&gt;
+    &lt;axis xyz="0 1 0"/&gt;
+  &lt;/joint&gt;
+
+  &lt;link name="rear_left_wheel_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.04" length="0.0374"/&gt;&lt;/geometry&gt;
+      &lt;material name="wheel_black"/&gt;
+    &lt;/visual&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.022" length="0.039"/&gt;&lt;/geometry&gt;
+      &lt;material name="hub_yellow"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="rear_left_wheel_joint" type="continuous"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="rear_left_wheel_link"/&gt;
+    &lt;origin xyz="-0.06725 0.1087 0" rpy="0 0 0"/&gt;
+    &lt;axis xyz="0 1 0"/&gt;
+  &lt;/joint&gt;
+
+  &lt;link name="rear_right_wheel_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.04" length="0.0374"/&gt;&lt;/geometry&gt;
+      &lt;material name="wheel_black"/&gt;
+    &lt;/visual&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="1.570796 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.022" length="0.039"/&gt;&lt;/geometry&gt;
+      &lt;material name="hub_yellow"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="rear_right_wheel_joint" type="continuous"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="rear_right_wheel_link"/&gt;
+    &lt;origin xyz="-0.06725 -0.1087 0" rpy="0 0 0"/&gt;
+    &lt;axis xyz="0 1 0"/&gt;
+  &lt;/joint&gt;
+
+  &lt;!-- LiDAR 받침 94 x 78 x 42 --&gt;
+  &lt;link name="laser_mount_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="0 0 0"/&gt;
+      &lt;geometry&gt;&lt;box size="0.078 0.094 0.042"/&gt;&lt;/geometry&gt;
+      &lt;material name="plate_gray"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="laser_mount_joint" type="fixed"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="laser_mount_link"/&gt;
+    &lt;origin xyz="0.06675 0 0.093" rpy="0 0 0"/&gt;
+  &lt;/joint&gt;
+
+  &lt;!-- RPLIDAR C1: 받침 윗면 중앙, 방향은 뒤(yaw 180°, 2026-12-08 스캔 매칭으로 확인).
+       laser 프레임 = 스캔면(받침 윗면 + 29.8 mm). 본체 원통(높이 41.3)은 받침 윗면부터 --&gt;
+  &lt;link name="laser"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 -0.00915" rpy="0 0 0"/&gt;
+      &lt;geometry&gt;&lt;cylinder radius="0.0278" length="0.0413"/&gt;&lt;/geometry&gt;
+      &lt;material name="laser_red"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="laser_joint" type="fixed"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="laser"/&gt;
+    &lt;origin xyz="0.06675 0 0.1438" rpy="0 0 3.14159265"/&gt;
+  &lt;/joint&gt;
+
+  &lt;!-- BNO085 메인 칩 앞뒤 4 x 좌우 5 mm: 칩 중심, 축은 로봇과 같음 --&gt;
+  &lt;link name="imu_link"&gt;
+    &lt;visual&gt;
+      &lt;origin xyz="0 0 0" rpy="0 0 0"/&gt;
+      &lt;geometry&gt;&lt;box size="0.004 0.005 0.002"/&gt;&lt;/geometry&gt;
+      &lt;material name="imu_green"/&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+  &lt;joint name="imu_joint" type="fixed"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="imu_link"/&gt;
+    &lt;origin xyz="0.04875 -0.0005 -0.004" rpy="0 0 0"/&gt;
+  &lt;/joint&gt;
+
+&lt;/robot&gt;
+</code></pre>
+  </details>
+</div>
+<div class="codeblock">
+  <div class="codehead"><b>cmd_vel_receiver.py — 모터 브리지</b> <span class="by">사용자 원본 + Claude 수정</span></div>
+  <div class="explain">
+<h4>핵심</h4>
+<ul>
+<li>100 ms마다 <code>V=&lt;mm/s&gt; VY=&lt;mm/s&gt; W=&lt;mrad/s&gt;</code> 송신, 0.5 s 명령이 없으면 0.</li>
+<li>20 ms마다 telemetry를 읽어 <code>/odom</code>, TF, <code>/imu/data</code> 발행. 위치는 STM32가 적분한 값을 그대로 쓴다.</li>
+<li>회전 속도만 ROS에서 <code>(R − L) ÷ wheel_track_m</code>로 계산 → 메카넘에서는 좌우 + 앞뒤 간격이어야 한다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>cmd_vel_receiver.py</code> (335줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-5-code2">복사</button></div>
+    <pre><code id="ROS-5-code2" class="language-python">import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist, TransformStamped
+from tf2_ros import TransformBroadcaster
+from std_msgs.msg import Float64MultiArray
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Imu
+
+import time
+import math
+import serial
+
+
+# covariance (2026-11-21 실측 근거, 단위 SI). 6x6 행 우선: x y z roll pitch yaw.
+# /odom: 위치·yaw는 엔코더 적분(직진 30 cm에서 IMU 대비 yaw 1~2° 차이, 회전 시 ~1%).
+ODOM_POSE_VAR = (1e-3, 1e-3, 1e6, 1e6, 1e6, 2.5e-3)
+# 속도: 50 mm/s 주행 중 바퀴 속도 흔들림 약 ±5 mm/s, 각속도 엔코더-IMU 차 평균 ~11 mrad/s.
+# vy: 메카넘 옆 이동 속도(telemetry VY, 2026-12-10). vx와 같은 분산으로 둔다(실측 전 임시값).
+# z·roll·pitch는 2D라 사용 안 함(큰 분산).
+ODOM_TWIST_VAR = (1e-4, 1e-4, 1e6, 1e6, 1e6, 4e-4)
+# /imu/data: Game Rotation Vector 정지 노이즈 ~0.005°, 드리프트 ~0.1~0.3°/min.
+IMU_ORIENTATION_VAR = (1e-4, 1e-4, 1e-4)
+# 보정 자이로: 정지 표준편차 ~1 mrad/s, 모터 구동 중 ~8 mrad/s.
+IMU_ANGULAR_VELOCITY_VAR = (1e-4, 1e-4, 1e-4)
+
+
+def diagonal(values):
+    size = len(values)
+    matrix = [0.0] * (size * size)
+    for i, value in enumerate(values):
+        matrix[i * size + i] = value
+    return matrix
+
+
+class CmdVelReceiver(Node):
+    def __init__(self):
+        super().__init__("cmd_vel_receiver")
+
+        self.linear_mm_s = 0
+        self.side_mm_s = 0          # 메카넘 옆 이동 (linear.y, 왼쪽 +)
+        self.angular_mrad_s = 0
+
+        serial_port = self.declare_parameter(
+            "serial_port", "/dev/ttyACM0").value
+        baudrate = self.declare_parameter("baudrate", 115200).value
+
+        self.port = serial.Serial(
+                port=serial_port,
+                baudrate=baudrate,
+                timeout=0,
+                write_timeout=0.1,
+            )
+
+        self.port.reset_input_buffer()
+
+        self.subscription = self.create_subscription(
+            Twist,
+            "/cmd_vel",
+            self.on_cmd_vel,
+            10,
+        )
+
+        self.last_cmd_time = None
+        self.cmd_time_out = 0.5
+
+        self.rx_buffer = bytearray()
+
+        self.left_speed_mm_s = 0
+        self.right_speed_mm_s = 0
+        self.x_mm = 0
+        self.y_mm = 0
+        self.yaw_rad = 0
+        self.side_speed_mm_s = 0
+
+        self.wheel_speed_pub = self.create_publisher(Float64MultiArray, '/wheel_speeds', 10)
+
+        # 메카넘: 펌웨어 telemetry 계약상 WHEEL_TRACK_MM + WHEEL_BASE_MM
+        # (217.4 + 134.5 mm = 2 x k 175.95)이어야 한다. (2026-12-11, 이전 2륜 값 0.2431)
+        self.wheel_track_m = self.declare_parameter(
+            "wheel_track_m", 0.3519).value
+
+        self.odom_pub = self.create_publisher(Odometry, '/odom', 10)
+
+        # robot_localization EKF가 odom-&gt;base_link TF를 낼 때는 False로 둔다.
+        self.publish_tf = self.declare_parameter("publish_tf", True).value
+        self.tf_broadcaster = TransformBroadcaster(self)
+
+        # STM32 telemetry의 IS=1 IMU 필드(BNO085, 센서 자체 축)를 /imu/data로 발행
+        self.imu_frame_id = self.declare_parameter(
+            "imu_frame_id", "imu_link").value
+        self.imu_pub = self.create_publisher(Imu, '/imu/data', 10)
+        self.last_seq = None
+
+        # 명령 송신은 STM32 제어 주기와 같은 100 ms.
+        self.create_timer(0.1, self.send_command)
+        # 수신은 따로 20 ms마다 확인한다. 100 ms 송신 타이머에서 같이 읽으면
+        # MCU telemetry 주기와 위상이 겹칠 때 최대 100 ms 늦게 발행된다.
+        self.create_timer(0.02, self.receive_feedback)
+
+    def on_cmd_vel(self, msg):
+        linear = msg.linear.x
+        side = msg.linear.y
+        angular = msg.angular.z
+
+        if not(math.isfinite(linear) and math.isfinite(side)
+               and math.isfinite(angular)):
+            self.linear_mm_s = 0
+            self.side_mm_s = 0
+            self.angular_mrad_s = 0
+            self.last_cmd_time = None
+
+            self.get_logger().warning("Invalid velocity command: stopping")
+            return
+
+        linear = max(-0.2, min(linear, 0.2))
+        side = max(-0.2, min(side, 0.2))
+        angular = max(-0.5, min(angular, 0.5))
+
+        self.linear_mm_s = round(linear * 1000.0)
+        self.side_mm_s = round(side * 1000.0)
+        self.angular_mrad_s = round(angular * 1000.0)
+
+        self.last_cmd_time = time.monotonic()
+
+    def send_command(self):
+        now = time.monotonic()
+
+        if (self.last_cmd_time is None or now - self.last_cmd_time &gt;= self.cmd_time_out):
+            self.linear_mm_s = 0
+            self.side_mm_s = 0
+            self.angular_mrad_s = 0
+
+        # 펌웨어 형식 "V=&lt;mm/s&gt; VY=&lt;mm/s&gt; W=&lt;mrad/s&gt;" (mecanum_robot_project UART_ApplyCommand)
+        command = (
+            f"V={self.linear_mm_s} "
+            f"VY={self.side_mm_s} "
+            f"W={self.angular_mrad_s}\n"
+        )
+
+        self.port.write(command.encode("ascii"))
+        self.get_logger().debug(command.strip())
+
+    def receive_feedback(self):
+        # 20 ms 동안 들어오는 양은 telemetry 한 줄(최대 약 190바이트) 이하이므로 여유 있게 읽는다.
+        received = self.port.read(1024)
+        self.rx_buffer.extend(received)
+
+        while b"\n" in self.rx_buffer:
+            line, _, remaining = self.rx_buffer.partition(b"\n")
+            self.rx_buffer = bytearray(remaining)
+
+            text = line.decode(
+                "ascii",
+                errors="replace",
+            ).strip()
+
+            try:
+                values = self.parse_feedback(text)
+
+                left = values["L"]
+                right = values["R"]
+                x = values["X"]
+                y = values["Y"]
+                yaw = values["A"] / 1000.0
+
+            except (ValueError, KeyError):
+                self.get_logger().warning(
+                    f"Invalid feedback: {text}"
+                )
+                continue
+
+            self.left_speed_mm_s = left
+            self.right_speed_mm_s = right
+            self.x_mm = x
+            self.y_mm = y
+            self.yaw_rad = yaw
+            self.side_speed_mm_s = values.get("VY", 0)
+
+            self.publish_odom()
+
+            msg = Float64MultiArray()
+
+            msg.data = [
+                self.left_speed_mm_s / 1000.0,
+                self.right_speed_mm_s / 1000.0,
+            ]
+
+            self.wheel_speed_pub.publish(msg)
+
+            self.check_sequence(values.get("N"))
+            self.publish_imu(values)
+
+            self.get_logger().info(
+                f"L={self.left_speed_mm_s} mm/s, "
+                f"R={self.right_speed_mm_s} mm/s, "
+                f"X={self.x_mm} mm, Y={self.y_mm} mm "
+                f"A={self.yaw_rad:.3f} rad "
+                f"IMU={values.get('IS', 0)}",
+                throttle_duration_sec=1.0,
+            )
+
+    FEEDBACK_KEYS = (
+        "L", "R", "X", "Y", "A",          # 필수: 바퀴 속도·오도메트리
+        "T", "N",                         # MCU 시각(ms), 순번
+        "H", "VY",                        # 방향 유지 보정 mrad/s, 옆 속도 mm/s(왼쪽 +)
+        "IS", "QX", "QY", "QZ", "QW",     # IMU 유효 여부, 쿼터니언 x10000
+        "GX", "GY", "GZ", "QA", "GA",     # 각속도 mrad/s, 정확도 0~3
+    )
+    IMU_KEYS = ("QX", "QY", "QZ", "QW", "GX", "GY", "GZ")
+
+    def parse_feedback(self, text):
+        # 알려진 key만 해석하고, 이후 추가될 필드는 무시한다.
+        values = {}
+
+        for item in text.split():
+            key, sep, value = item.partition("=")
+
+            if not sep:
+                raise ValueError(f"no '=' in {item!r}")
+
+            if key in self.FEEDBACK_KEYS:
+                values[key] = int(value)
+
+        return values
+
+    def check_sequence(self, seq):
+        if seq is None:
+            return
+
+        if self.last_seq is not None and seq != self.last_seq + 1:
+            self.get_logger().warning(
+                f"Telemetry sequence jump: {self.last_seq} -&gt; {seq}",
+                throttle_duration_sec=1.0,
+            )
+
+        self.last_seq = seq
+
+    def publish_imu(self, values):
+        if values.get("IS") != 1:
+            return
+
+        if not all(key in values for key in self.IMU_KEYS):
+            self.get_logger().warning(
+                "IMU flag set but fields missing",
+                throttle_duration_sec=1.0,
+            )
+            return
+
+        msg = Imu()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = self.imu_frame_id
+
+        msg.orientation.x = values["QX"] / 10000.0
+        msg.orientation.y = values["QY"] / 10000.0
+        msg.orientation.z = values["QZ"] / 10000.0
+        msg.orientation.w = values["QW"] / 10000.0
+
+        msg.angular_velocity.x = values["GX"] / 1000.0
+        msg.angular_velocity.y = values["GY"] / 1000.0
+        msg.angular_velocity.z = values["GZ"] / 1000.0
+
+        # 가속도는 보내지 않으므로 REP-145에 따라 covariance[0] = -1로 표시한다.
+        msg.orientation_covariance = diagonal(IMU_ORIENTATION_VAR)
+        msg.angular_velocity_covariance = diagonal(IMU_ANGULAR_VELOCITY_VAR)
+        msg.linear_acceleration_covariance[0] = -1.0
+
+        self.imu_pub.publish(msg)
+
+    def publish_odom(self):
+        msg = Odometry()
+
+        # mcu의 시간을 받지 못함으로 node 시간을 활용
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = "odom"
+        msg.child_frame_id = "base_link"
+
+        # 위치 stm32의 mm값을 m로 변환
+        msg.pose.pose.position.x = self.x_mm / 1000.0
+        msg.pose.pose.position.y = self.y_mm / 1000.0
+
+        # 평면에서 방향각을 쿼터니안으로 계산
+        msg.pose.pose.orientation.z = math.sin(self.yaw_rad / 2.0)
+        msg.pose.pose.orientation.w = math.cos(self.yaw_rad / 2.0)
+
+        left_m_s = self.left_speed_mm_s / 1000.0
+        right_m_s = self.right_speed_mm_s / 1000.0
+
+        # 실제 차 속도 계산 (두바퀴 속도의 평균), z : 두 바퀴 속도 / 휠 크기
+        msg.twist.twist.linear.x = (left_m_s + right_m_s) / 2.0
+        msg.twist.twist.linear.y = self.side_speed_mm_s / 1000.0
+        msg.twist.twist.angular.z = ((right_m_s - left_m_s) / self.wheel_track_m)
+
+        msg.pose.covariance = diagonal(ODOM_POSE_VAR)
+        msg.twist.covariance = diagonal(ODOM_TWIST_VAR)
+
+        self.odom_pub.publish(msg)
+
+        if not self.publish_tf:
+            return
+
+        transform = TransformStamped()
+
+        # odom과 동일한 시각, 위치, 좌표계를 사용
+        transform.header = msg.header
+        transform.child_frame_id = msg.child_frame_id
+
+        transform.transform.translation.x = msg.pose.pose.position.x
+        transform.transform.translation.y = msg.pose.pose.position.y
+        transform.transform.translation.z = msg.pose.pose.position.z
+
+        transform.transform.rotation = msg.pose.pose.orientation
+
+        self.tf_broadcaster.sendTransform(transform)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = CmdVelReceiver()
+
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        try:
+            node.port.write(b"V=0 VY=0 W=0\n")
+        finally:
+            node.port.close()
+            node.destroy_node()
+            if rclpy.ok():
+                rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-ROS-5-E1" data-id="ROS-5-E1" hidden>
+  <div class="crumb">ROS-5 › 세부·오류</div>
+  <h2><code>wheel_track_m</code>이 구 2륜 값 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd><code>/odom</code> 회전 속도가 실제의 약 1.45배.</dd>
+    <dt>원인</dt><dd>펌웨어는 메카넘 값(k 175.95)으로 바뀌었는데 브리지 파라미터만 예전 값(0.2431)으로 남아 있었음. 위치·방향은 STM32 값을 그대로 써서 정상이었음.</dd>
+    <dt>조치</dt><dd>0.3519로 수정. 펌웨어 telemetry 주석의 계약(<code>WHEEL_TRACK_MM + WHEEL_BASE_MM</code>)과 일치.</dd>
+  </dl>
+  <p><a href="#ROS-5">← ROS-5 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-6" data-id="ROS-6" hidden>
+  <div class="crumb"><a href="#ROS">ROS</a> › ROS-6</div>
+  <h2>ROS-6 · Nav2 자율주행 <span class="badge warn">진행 중</span></h2>
+  <div class="date">기록 2026-12-14</div>
+  <h3>진행 요약</h3>
+  
+<p>젯슨에서 SLAM(slam_toolbox)과 Nav2를 함께 돌려, 지도를 그리면서 RViz의 목표점까지 주행한다. 첫 주행 성공(사용자 육안 확인).</p>
+<ul>
+<li>전역 계획 Smac 2D, 지역 제어 MPPI(<code>Omni</code>: 옆 이동 사용), velocity smoother.</li>
+<li>속도 제한: 앞 0.15 / 뒤 0.10 / 옆 0.15 m/s, 회전 0.5 rad/s (브리지 clamp ±0.2 m/s, ±0.5 rad/s보다 낮게).</li>
+<li>footprint: 바퀴 바깥 기준 약 0.25 × 0.27 m 사각형.</li>
+<li>SLAM을 젯슨으로 옮긴 이유: 와이파이 지연(일시적으로 핑 11 s) 때 노트북 SLAM이 스캔을 버림. 젯슨 안에서는 지연과 무관.</li>
+</ul>
+<p>다음: 진행 방향을 보고 가도록 MPPI 수정 → 같은 목표로 반복 측정 → 펌웨어 방향 유지 켬/끔 비교 → 저장 지도로 위치 추정 주행.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge warn">미해결</span> <a href="#ROS-6-E1">비스듬한 방향 그대로 대각선 이동</a></li><li><span class="badge warn">미해결</span> <a href="#ROS-6-E2">펌웨어 방향 유지와 Nav2를 같이 쓸지</a></li></ul>
+  <h3>코드</h3>
+  
+<div class="codeblock">
+  <div class="codehead"><b>nav2_params.yaml — 메카넘 Nav2 설정</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>구성</h4>
+<ul>
+<li><b>controller_server</b>: MPPI. 매 주기 1000개의 속도 궤적을 뽑아 비용(critic)이 가장 낮은 쪽으로 평균한다. critic 가중치가 "어떻게 움직이는 걸 좋아하나"를 정한다.</li>
+<li><b>planner_server</b>: Smac 2D. 격자 위 최단 경로. <code>allow_unknown: true</code>라 아직 안 그린 곳으로도 계획한다(탐사 중).</li>
+<li><b>costmap</b>: 지역(3 × 3 m, odom 기준)은 스캔만, 전역(map 기준)은 SLAM 지도 + 스캔. inflation 0.25 m.</li>
+<li><b>velocity_smoother</b>: 가속 제한으로 출발·정지를 부드럽게.</li>
+</ul>
+<h4>실행</h4>
+<p>젯슨: <code>ros2 launch robot_description slam.launch.py</code> → <code>ros2 launch nav2_bringup navigation_launch.py params_file:=…/nav2_params.yaml</code>. 노트북: RViz에서 2D Goal Pose.</p></div>
+  <details>
+    <summary>전체 코드 보기 — <code>nav2_params.yaml</code> (270줄)</summary>
+    <div class="codetools"><button class="copy" data-target="ROS-6-code1">복사</button></div>
+    <pre><code id="ROS-6-code1" class="language-yaml"># Nav2 설정: 메카넘 4륜 (2026-12-14 첫 설정, 실기 조정 전)
+# 실행 (Jetson, slam.launch.py가 켜진 상태에서):
+#   ros2 launch nav2_bringup navigation_launch.py params_file:=&lt;이 파일&gt;
+# - 지도: slam_toolbox가 내는 /map (map_server, AMCL 없음)
+# - 전역 계획: Smac 2D / 지역 제어: MPPI Omni(옆 이동 사용)
+# - 속도 제한은 모터 브리지 clamp(±0.2 m/s, ±0.5 rad/s)보다 낮게 둔다.
+# - footprint (base_link 기준, URDF 실측): 앞 차체 끝 x +0.122, 뒤 바퀴 끝 x -0.107,
+#   바퀴 바깥 y ±0.127 -&gt; 1 cm 여유를 둔 사각형.
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: false
+    global_frame: map
+    robot_base_frame: base_link
+    odom_topic: /odometry/filtered
+    bt_loop_duration: 10
+    default_server_timeout: 20
+
+controller_server:
+  ros__parameters:
+    use_sim_time: false
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    odom_topic: /odometry/filtered
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["general_goal_checker"]
+    controller_plugins: ["FollowPath"]
+
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.2
+      movement_time_allowance: 15.0
+
+    general_goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      stateful: true
+      xy_goal_tolerance: 0.10
+      yaw_goal_tolerance: 0.15
+
+    FollowPath:
+      plugin: "nav2_mppi_controller::MPPIController"
+      motion_model: "Omni"
+      time_steps: 56
+      model_dt: 0.05
+      batch_size: 1000
+      iteration_count: 1
+      vx_std: 0.2
+      vy_std: 0.2
+      wz_std: 0.4
+      vx_max: 0.15
+      vx_min: -0.10
+      vy_max: 0.15
+      wz_max: 0.5
+      temperature: 0.3
+      gamma: 0.015
+      prune_distance: 1.5
+      transform_tolerance: 0.2
+      reset_period: 1.0
+      regenerate_noises: false
+      visualize: false
+      TrajectoryVisualizer:
+        trajectory_step: 5
+        time_step: 3
+      critics: ["ConstraintCritic", "ObstaclesCritic", "GoalCritic", "GoalAngleCritic",
+                "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "TwirlingCritic"]
+      ConstraintCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0
+      GoalCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 1.0
+      GoalAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.0
+        threshold_to_consider: 0.5
+      ObstaclesCritic:
+        enabled: true
+        cost_power: 1
+        repulsion_weight: 1.5
+        critical_weight: 20.0
+        consider_footprint: true
+        collision_cost: 10000.0
+        collision_margin_distance: 0.05
+        near_goal_distance: 0.3
+        inflation_radius: 0.25       # 지역 costmap inflation과 같게
+        cost_scaling_factor: 6.0
+      PathAlignCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 14.0
+        max_path_occupancy_ratio: 0.05
+        trajectory_point_step: 3
+        threshold_to_consider: 0.5
+        offset_from_furthest: 20
+        use_path_orientations: false
+      PathFollowCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        offset_from_furthest: 5
+        threshold_to_consider: 1.0
+      PathAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 2.0
+        offset_from_furthest: 4
+        threshold_to_consider: 0.5
+        max_angle_to_furthest: 1.0
+        forward_preference: false    # 메카넘: 뒤·옆으로도 간다
+      TwirlingCritic:
+        enabled: true
+        twirling_cost_power: 1
+        twirling_cost_weight: 10.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: false
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_link
+      rolling_window: true
+      width: 3
+      height: 3
+      resolution: 0.05
+      footprint: "[[0.132, 0.137], [0.132, -0.137], [-0.117, -0.137], [-0.117, 0.137]]"
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"
+          marking: true
+          clearing: true
+          max_obstacle_height: 2.0
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 6.0
+        inflation_radius: 0.25
+      always_send_full_costmap: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: false
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_link
+      resolution: 0.05
+      track_unknown_space: true
+      footprint: "[[0.132, 0.137], [0.132, -0.137], [-0.117, -0.137], [-0.117, 0.137]]"
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"
+          marking: true
+          clearing: true
+          max_obstacle_height: 2.0
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 6.0
+        inflation_radius: 0.25
+      always_send_full_costmap: true
+
+planner_server:
+  ros__parameters:
+    use_sim_time: false
+    expected_planner_frequency: 5.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_smac_planner/SmacPlanner2D"
+      tolerance: 0.15
+      downsample_costmap: false
+      downsampling_factor: 1
+      allow_unknown: true
+      max_iterations: 1000000
+      max_on_approach_iterations: 1000
+      max_planning_time: 2.0
+      cost_travel_multiplier: 2.0
+      use_final_approach_orientation: false
+      smoother:
+        max_iterations: 1000
+        w_smooth: 0.3
+        w_data: 0.2
+        tolerance: 1.0e-10
+
+smoother_server:
+  ros__parameters:
+    use_sim_time: false
+    smoother_plugins: ["simple_smoother"]
+    simple_smoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 1.0e-10
+      max_its: 1000
+      do_refinement: true
+
+behavior_server:
+  ros__parameters:
+    use_sim_time: false
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait"]
+    spin:
+      plugin: "nav2_behaviors/Spin"
+    backup:
+      plugin: "nav2_behaviors/BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors/DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors/Wait"
+    global_frame: odom
+    robot_base_frame: base_link
+    transform_tolerance: 0.1
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 0.5
+    min_rotational_vel: 0.2
+    rotational_acc_lim: 1.0
+
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: false
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: true
+      waypoint_pause_duration: 200
+
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: false
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.15, 0.15, 0.5]
+    min_velocity: [-0.10, -0.15, -0.5]
+    max_accel: [0.3, 0.3, 1.0]
+    max_decel: [-0.5, -0.5, -1.5]
+    odom_topic: "odometry/filtered"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+</code></pre>
+  </details>
+</div>
+</section>
+<section class="panel" id="p-ROS-6-E1" data-id="ROS-6-E1" hidden>
+  <div class="crumb">ROS-6 › 세부·오류</div>
+  <h2>비스듬한 방향 그대로 대각선 이동 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>직진 경로에서도 로봇 앞이 경로 방향을 보지 않고 처음 방향 그대로 미끄러지듯 이동.</dd>
+    <dt>원인</dt><dd>MPPI <code>Omni</code> + 회전 억제(<code>TwirlingCritic</code>) + 진행 방향 맞추기 약함(<code>PathAngleCritic</code> 가중치 2, <code>forward_preference: false</code>). 펌웨어 방향 유지가 이를 보조.</dd>
+    <dt>조치</dt><dd>수정안: <code>forward_preference: true</code>, 가중치 5, <code>TwirlingCritic</code> 제거. 실기 확인 전.</dd>
+  </dl>
+  <p><a href="#ROS-6">← ROS-6 단계로</a></p>
+</section>
+<section class="panel" id="p-ROS-6-E2" data-id="ROS-6-E2" hidden>
+  <div class="crumb">ROS-6 › 세부·오류</div>
+  <h2>펌웨어 방향 유지와 Nav2를 같이 쓸지 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>펌웨어는 W=0일 때 엔코더+IMU로 방향을 고정한다. Nav2도 방향을 피드백으로 잡는다.</dd>
+    <dt>원인</dt><dd>두 제어가 겹칠 수 있음. MPPI는 W가 0 근처를 오가서 보정이 켜졌다 꺼졌다 할 수 있음(추정).</dd>
+    <dt>조치</dt><dd>켬/끔 비교 측정 예정. 끄기: SWD로 <code>robot.heading.max_corr_rad_s</code>(0x200002dc)를 0으로.</dd>
+  </dl>
+  <p><a href="#ROS-6">← ROS-6 단계로</a></p>
+</section>
 <section class="panel" id="p-ROS" data-id="ROS" hidden>
   <div class="crumb">단계 › ROS</div>
   <h2>ROS <span class="sub">— ROS 2 Humble · 통신 · SLAM · 탐사</span></h2>
   <p>젯슨이 LiDAR·모터 브리지를 돌리고, 노트북이 SLAM과 RViz를 돌린다(UPS 감시 연결 전까지). 아래 SLAM·탐사는 시험 단계이며 정식 bringup에는 아직 넣지 않았다.</p>
-  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#ROS-1">ROS-1</a></td><td>젯슨 ↔ 노트북 통신 (DDS)</td><td><span class="badge warn">문제 있음</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-2">ROS-2</a></td><td>SLAM 지도 만들기 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-3">ROS-3</a></td><td>반응형 장애물 회피 주행 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-4">ROS-4</a></td><td>Frontier 탐사 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr></table>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#ROS-1">ROS-1</a></td><td>젯슨 ↔ 노트북 통신 (DDS)</td><td><span class="badge warn">문제 있음</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-2">ROS-2</a></td><td>SLAM 지도 만들기 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-3">ROS-3</a></td><td>반응형 장애물 회피 주행 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-4">ROS-4</a></td><td>Frontier 탐사 (시험)</td><td><span class="badge test">시험만 됨</span></td><td>2026-12-08</td></tr><tr><td><a href="#ROS-5">ROS-5</a></td><td>URDF · 브리지 · EKF 정식 반영</td><td><span class="badge ok">완료</span></td><td>2026-12-14</td></tr><tr><td><a href="#ROS-6">ROS-6</a></td><td>Nav2 자율주행</td><td><span class="badge warn">진행 중</span></td><td>2026-12-14</td></tr></table>
 </section>
 <section class="panel" id="p-POWER-1" data-id="POWER-1" hidden>
   <div class="crumb"><a href="#POWER">POWER</a> › POWER-1</div>
-  <h2>POWER-1 · 젯슨 UPS 배터리 감시 <span class="badge warn">진행 중</span></h2>
-  <div class="date">기록 2026-11-27</div>
+  <h2>POWER-1 · 젯슨 UPS 배터리 감시 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-14</div>
   <h3>진행 요약</h3>
   
-<p>UPS 모듈의 INA219(I2C 버스 7, 주소 0x41)로 배터리 전압·전류를 읽어, 너무 낮으면 젯슨을 안전하게 끈다. 코드와 서비스 파일은 준비됐고, I2C 배선 연결을 기다리는 중이다.</p>
+<p>UPS 모듈의 INA219(I2C 버스 7, 주소 0x41, 션트 0.01 Ω)로 배터리 전압·전류를 읽어, 너무 낮으면 젯슨을 안전하게 끈다.
+읽는 방식과 퍼센트 식은 Waveshare 공식 예제(<code>ina219.py</code>)와 같다. 2026-12-14 서비스 등록, 부팅 시 자동 실행.</p>
 <ul>
-<li>경고: 10 s 평균 ≤ 10.8 V(셀당 3.6 V)</li>
-<li>종료: ≤ 10.5 V(셀당 3.5 V)가 30 s 이어지고 충전 중이 아니면 <code>systemctl poweroff</code></li>
+<li>경고: 10 s 평균 ≤ 10.5 V(셀당 3.5 V) → 로그 + wall 메시지</li>
+<li>종료: ≤ 9.9 V(셀당 3.3 V)가 30 s 이어지고 충전 중이 아니면 <code>systemctl poweroff</code></li>
+<li>상태: <code>/run/ups_status.json</code>(1초마다), 화면 보기: <code>ups_watch.py</code></li>
 </ul>
-<p>다음: I2C(SDA, SCL, GND) 연결 → <code>--dry-run</code>으로 확인 → 서비스 등록.</p>
-  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge warn">미해결</span> <a href="#POWER-1-E1">I2C 미연결</a></li></ul>
+<h4>젯슨 전력 측정 (2026-12-11, 배터리 쪽 INA219 기준)</h4>
+<table><tr><th>상태</th><th>배터리 출력</th><th>젯슨 모듈 VDD_IN</th></tr>
+<tr><td>대기 (화면 없음, ROS 없음)</td><td>약 8.6 W</td><td>4.6 W</td></tr>
+<tr><td>bringup (LiDAR·브리지) 10분</td><td>9.10 W (1.51 Wh)</td><td>4.85 W</td></tr></table>
+<p>모듈 밖(캐리어 보드·USB·와이파이·변환 손실)에서 약 4 W를 쓴다. 전압 하락 속도로 추정한 셀 용량은 약 31 Wh(정격의 약 73 %, 확정 아님),
+예상 사용 시간 약 3시간. 정확한 값은 완충→종료 전압 방전 시험으로 확인할 것.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#POWER-1-E1">I2C 미연결</a></li><li><span class="badge ok">해결</span> <a href="#POWER-1-E2">"1시간이면 배터리가 다 된다"</a></li><li><span class="badge ok">해결</span> <a href="#POWER-1-E3">서비스가 설치돼 있지 않았음</a></li></ul>
   <h3>코드</h3>
   
 <div class="codeblock">
@@ -4576,14 +5503,192 @@ WantedBy=multi-user.target
 </code></pre>
   </details>
 </div>
+<div class="codeblock">
+  <div class="codehead"><b>ups_watch.py — 배터리 실시간 보기</b> <span class="by">Claude 작성</span></div>
+  <div class="explain">
+<h4>무엇을 하나</h4>
+<p>서비스가 쓰는 JSON을 1초마다 읽어 전압·퍼센트·충전/방전·남은 시간(참고용)을 한 줄로 보여 준다. <code>--log</code>로 CSV 기록(방전 시험용).</p>
+<h4>핵심</h4>
+<ul>
+<li>I2C를 직접 읽지 않고 파일을 읽어서 감시 서비스와 충돌하지 않는다. 서비스가 꺼져 있을 때만 <code>--direct</code>로 칩을 읽는다(읽기만).</li>
+<li>전류 부호: + 충전, − 방전(공식 위키 기준). 어댑터가 꽂혀 있으면 젯슨은 어댑터로 돌고 배터리는 충전만 된다.</li>
+<li>충전 중에는 전압이 0.1–0.3 V 높게 나와 퍼센트가 실제보다 높게 보인다.</li>
+</ul></div>
+  <details>
+    <summary>전체 코드 보기 — <code>ups_watch.py</code> (141줄)</summary>
+    <div class="codetools"><button class="copy" data-target="POWER-1-code3">복사</button></div>
+    <pre><code id="POWER-1-code3" class="language-python">#!/usr/bin/env python3
+"""UPS Power Module (C) 배터리 실시간 보기 (2026-12-14).
+
+ups-monitor 서비스가 1초마다 쓰는 /run/ups_status.json을 읽어서 화면에 보여 준다.
+I2C를 직접 읽지 않으므로 서비스와 충돌하지 않는다.
+서비스가 꺼져 있으면 --direct로 INA219(버스 7, 0x41)를 직접 읽는다(읽기만, 레지스터 쓰기 없음).
+
+측정값의 뜻 (Waveshare 공식 위키·예제 ina219.py 기준):
+  - 전압: 배터리 3셀 직렬 전압. 전류 +: 배터리 충전, -: 배터리 방전(젯슨이 배터리로 동작)
+  - 퍼센트: 공식 예제 식 (V - 9) / 3.6 x 100. 전압만으로 계산한 추정값이라 오차가 크고,
+    충전 중에는 전압이 0.1~0.3 V 높게 나와 실제보다 높게 보인다.
+  - 남은 시간: 방전 중일 때만, 최근 평균 방전 전력으로 경고 전압(10.5 V)까지를 대략 계산한다(참고용).
+
+실행:
+  python3 ups_watch.py                 # 1초마다 갱신
+  python3 ups_watch.py --log bat.csv   # 화면 + CSV 기록 (방전 시험용)
+  python3 ups_watch.py --once          # 한 번만 출력
+"""
+import argparse
+import collections
+import csv
+import json
+import os
+import sys
+import time
+
+STATUS_FILES = ['/run/ups_status.json', '/tmp/ups_status.json']
+USABLE_WH = 31.0        # 2026-12-11 전압 하락 속도로 추정한 셀 용량 (정격 약 43 Wh의 약 73 %, 확정 아님)
+WARN_V = 10.5
+FULL_V, EMPTY_V = 12.6, 9.0
+
+
+def read_status_file():
+    for path in STATUS_FILES:
+        try:
+            with open(path) as f:
+                st = json.load(f)
+            if time.time() - st.get('time', 0) &lt; 5:
+                return st
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def read_direct(bus):
+    def word(reg):
+        v = bus.read_word_data(0x41, reg)
+        return ((v &amp; 0xFF) &lt;&lt; 8) | (v &gt;&gt; 8)
+    shunt = word(0x01)
+    if shunt &gt;= 0x8000:
+        shunt -= 0x10000
+    volt = (word(0x02) &gt;&gt; 3) * 0.004
+    amp = shunt * 10e-6 / 0.01
+    return {'time': time.time(), 'voltage': round(volt, 3), 'current': round(amp, 3),
+            'power': round(abs(volt * amp), 2), 'charging': amp &gt; 0.05, 'state': 'DIRECT'}
+
+
+def percent(volt):
+    return max(0.0, min(100.0, (volt - EMPTY_V) / (FULL_V - EMPTY_V) * 100.0))
+
+
+def bar(p, width=20):
+    n = int(round(p / 100 * width))
+    return '[' + '#' * n + '.' * (width - n) + ']'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--log', help='CSV 기록 파일')
+    ap.add_argument('--once', action='store_true')
+    ap.add_argument('--direct', action='store_true', help='서비스 없이 INA219 직접 읽기')
+    args = ap.parse_args()
+
+    bus = None
+    if args.direct:
+        from smbus2 import SMBus
+        bus = SMBus(7)
+
+    writer = None
+    if args.log:
+        new = not os.path.exists(args.log)
+        logf = open(args.log, 'a', newline='')
+        writer = csv.writer(logf)
+        if new:
+            writer.writerow(['time', 'voltage', 'current', 'power', 'percent', 'charging'])
+
+    recent = collections.deque(maxlen=60)       # 최근 60 s 방전 전력
+    t_start = time.time()
+    wh_used = 0.0
+    last_t = None
+
+    while True:
+        st = read_direct(bus) if bus else read_status_file()
+        if st is None:
+            print('\r상태 파일 없음: ups-monitor 서비스가 꺼져 있으면 --direct 로 실행하세요.   ', end='', flush=True)
+            if args.once:
+                print()
+                return 1
+            time.sleep(1)
+            continue
+
+        volt = st.get('voltage_avg', st['voltage'])
+        amp, pw = st['current'], st['power']
+        p = percent(volt)
+        charging = st['charging']
+        now = time.time()
+        if last_t is not None and not charging:
+            wh_used += pw * (now - last_t) / 3600.0
+        last_t = now
+
+        if charging:
+            recent.clear()
+            mode = f'충전 중  +{amp:.2f} A ({pw:.1f} W 충전)'
+            remain = '충전 중에는 퍼센트가 실제보다 높게 보임'
+        else:
+            recent.append(pw)
+            avg_p = sum(recent) / len(recent)
+            mode = f'배터리 사용  {amp:.2f} A ({pw:.1f} W, 최근 평균 {avg_p:.1f} W)'
+            frac = max(0.0, (volt - WARN_V)) / (FULL_V - WARN_V)
+            hours = frac * USABLE_WH / avg_p if avg_p &gt; 0.5 else 0
+            remain = f'{WARN_V} V까지 약 {hours * 60:.0f}분 (참고용 추정)'
+
+        line = (f'{time.strftime("%H:%M:%S")}  {volt:6.3f} V (셀 {volt / 3:.3f} V)  '
+                f'{bar(p)} {p:5.1f} %  | {mode} | {remain} | 상태 {st.get("state", "?")}'
+                f' | 시작 후 {(now - t_start) / 60:.0f}분, 사용 {wh_used:.2f} Wh')
+        if args.once:
+            print(line)
+            return 0
+        print('\r' + line + '   ', end='', flush=True)
+
+        if writer:
+            writer.writerow([round(now, 1), st['voltage'], amp, pw, round(p, 1), int(charging)])
+            logf.flush()
+        time.sleep(1)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print()
+</code></pre>
+  </details>
+</div>
 </section>
 <section class="panel" id="p-POWER-1-E1" data-id="POWER-1-E1" hidden>
   <div class="crumb">POWER-1 › 세부·오류</div>
-  <h2>I2C 미연결 <span class="badge warn">미해결</span></h2>
+  <h2>I2C 미연결 <span class="badge ok">해결</span></h2>
   <dl class="issue">
     <dt>증상</dt><dd>서비스 비활성, 젯슨 <code>VDD_IN</code>(약 5.26 V)은 내부 5 V 레일이라 배터리 전압이 아님.</dd>
-    <dt>원인</dt><dd>UPS 모듈의 I2C 선을 아직 젯슨에 연결하지 않음.</dd>
-    <dt>조치</dt><dd>배선 후 확인 예정. 그동안은 멀티미터로 직접 측정(11.38 V 확인).</dd>
+    <dt>원인</dt><dd>UPS 모듈의 I2C 선을 아직 젯슨에 연결하지 않았음.</dd>
+    <dt>조치</dt><dd>연결 후 버스 7 주소 0x41에서 INA219 확인, <code>--dry-run</code> 확인 뒤 서비스 등록(2026-12-14).</dd>
+  </dl>
+  <p><a href="#POWER-1">← POWER-1 단계로</a></p>
+</section>
+<section class="panel" id="p-POWER-1-E2" data-id="POWER-1-E2" hidden>
+  <div class="crumb">POWER-1 › 세부·오류</div>
+  <h2>"1시간이면 배터리가 다 된다" <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>완충 후 30분에 0.5–0.6 V가 떨어져 1시간이면 바닥난다고 판단.</dd>
+    <dt>원인</dt><dd>리튬이온은 완충 직후 구간(12.6→12.0 V)에서 전압이 빨리 떨어진다. 실제 소비는 약 9 W.</dd>
+    <dt>조치</dt><dd>배터리 쪽 전력을 직접 측정해 예상 시간 약 3시간으로 정정. 전압이 아니라 Wh로 판단한다.</dd>
+  </dl>
+  <p><a href="#POWER-1">← POWER-1 단계로</a></p>
+</section>
+<section class="panel" id="p-POWER-1-E3" data-id="POWER-1-E3" hidden>
+  <div class="crumb">POWER-1 › 세부·오류</div>
+  <h2>서비스가 설치돼 있지 않았음 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd><code>systemctl is-active ups-monitor</code> → inactive, unit 파일 없음.</dd>
+    <dt>원인</dt><dd>스크립트만 복사하고 systemd 등록을 하지 않았음.</dd>
+    <dt>조치</dt><dd><code>sudo cp ups-monitor.service /etc/systemd/system/ && sudo systemctl enable --now ups-monitor</code></dd>
   </dl>
   <p><a href="#POWER-1">← POWER-1 단계로</a></p>
 </section>
@@ -4613,29 +5718,78 @@ WantedBy=multi-user.target
   <div class="crumb">단계 › POWER</div>
   <h2>POWER <span class="sub">— 전원 · 배터리</span></h2>
   <p>젯슨은 UPS (C) 모듈(21700 3개)로, 모터는 1층 트레이의 3S 배터리로 따로 전원을 받는다.</p>
-  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#POWER-1">POWER-1</a></td><td>젯슨 UPS 배터리 감시</td><td><span class="badge warn">진행 중</span></td><td>2026-11-27</td></tr><tr><td><a href="#POWER-2">POWER-2</a></td><td>주행 배터리 배선</td><td><span class="badge warn">진행 중</span></td><td>2026-12-09</td></tr></table>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#POWER-1">POWER-1</a></td><td>젯슨 UPS 배터리 감시</td><td><span class="badge ok">완료</span></td><td>2026-12-14</td></tr><tr><td><a href="#POWER-2">POWER-2</a></td><td>주행 배터리 배선</td><td><span class="badge warn">진행 중</span></td><td>2026-12-09</td></tr></table>
 </section>
 <section class="panel" id="p-CAMERA-1" data-id="CAMERA-1" hidden>
   <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-1</div>
-  <h2>CAMERA-1 · 카메라 선택 <span class="badge todo">예정</span></h2>
-  <div class="date">기록 2026-12-09</div>
+  <h2>CAMERA-1 · 카메라 선택 <span class="badge ok">완료</span></h2>
+  <div class="date">기록 2026-12-14</div>
   <h3>진행 요약</h3>
   
-<p>보류. 후보 비교 결과 Orbbec Astra Pro가 유력.</p>
+<p>Orbbec Astra Pro로 결정, 물품 도착.</p>
 <ul>
 <li>Astra Pro: 깊이 0.6–8 m, RGB가 일반 웹캠(UVC)으로도 잡힘, 젯슨 + Humble 커뮤니티 사례 있음.</li>
-<li>Carmine 1.09: 깊이 0.35–1.4 m(근거리 정밀), 단종, 젯슨 ROS 2 사례 못 찾음, USB 3 문제 보고, RGB가 OpenNI 경유.</li>
+<li>Carmine 1.09(탈락): 깊이 0.35–1.4 m, 단종, 젯슨 ROS 2 사례 못 찾음, USB 3 문제 보고.</li>
 <li>근거리(0.6 m 안쪽)는 LiDAR가 보고 있어서 Astra Pro의 사각지대 영향이 작다.</li>
 </ul>
   
   <h3>코드</h3>
   <p class="sub">이 단계에는 올린 코드가 없다.</p>
 </section>
+<section class="panel" id="p-CAMERA-2" data-id="CAMERA-2" hidden>
+  <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-2</div>
+  <h2>CAMERA-2 · 젯슨 연결과 드라이버 <span class="badge todo">예정</span></h2>
+  <div class="date">기록 2026-12-14</div>
+  <h3>진행 요약</h3>
+  
+<p>할 일: 젯슨 USB에 연결해 장치 인식(<code>lsusb</code>) 확인 → udev 권한 → Orbbec ROS 2 드라이버 빌드 → 깊이·RGB 토픽 확인.
+RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량도 INA219로 측정한다.</p>
+<p>통과 기준: 깊이·RGB 토픽이 젯슨에서 안정된 주기로 나오고, 노트북 RViz에서 보인다. 추가 전력 기록.</p>
+  
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-CAMERA-3" data-id="CAMERA-3" hidden>
+  <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-3</div>
+  <h2>CAMERA-3 · 장착 위치와 URDF · TF <span class="badge todo">예정</span></h2>
+  <div class="date">기록 2026-12-14</div>
+  <h3>진행 요약</h3>
+  
+<p>할 일: 장착 위치·높이·방향 실측 → URDF에 <code>camera_link</code> 추가 → 깊이 점군이 LiDAR 스캔과 같은 벽에 겹치는지 확인.</p>
+<p>통과 기준: RViz에서 깊이 점군과 LiDAR 스캔이 같은 벽 위에 놓인다(어긋남 수 cm 이내).</p>
+  
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-CAMERA-4" data-id="CAMERA-4" hidden>
+  <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-4</div>
+  <h2>CAMERA-4 · 사람 인식 <span class="badge todo">예정</span></h2>
+  <div class="date">기록 2026-12-14</div>
+  <h3>진행 요약</h3>
+  
+<p>할 일: RGB 영상에서 사람 검출(젯슨 GPU 사용 모델) → 깊이로 사람까지 거리·방향 계산 → ROS 토픽으로 발행.</p>
+<p>통과 기준: 1–4 m 안의 사람을 검출하고 거리 오차를 실측과 비교해 기록. 젯슨 처리 속도(FPS)와 전력 기록.</p>
+  
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-CAMERA-5" data-id="CAMERA-5" hidden>
+  <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-5</div>
+  <h2>CAMERA-5 · 깊이 장애물을 Nav2에 추가 <span class="badge todo">예정</span></h2>
+  <div class="date">기록 2026-12-14</div>
+  <h3>진행 요약</h3>
+  
+<p>할 일: LiDAR 평면(바닥 + 184 mm)보다 낮거나 높은 장애물을 깊이로 잡아 Nav2 costmap에 넣는다.</p>
+<p>통과 기준: LiDAR에 안 보이는 낮은 물체 앞에서 Nav2가 멈추거나 돌아간다.</p>
+  
+  <h3>코드</h3>
+  <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
 <section class="panel" id="p-CAMERA" data-id="CAMERA" hidden>
   <div class="crumb">단계 › CAMERA</div>
-  <h2>CAMERA <span class="sub">— 사람 인식 · 3D 장애물</span></h2>
-  <p>사람 인식과 LiDAR 평면 밖 장애물 감지를 위한 카메라. 아직 시작 전.</p>
-  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#CAMERA-1">CAMERA-1</a></td><td>카메라 선택</td><td><span class="badge todo">예정</span></td><td>2026-12-09</td></tr></table>
+  <h2>CAMERA <span class="sub">— Orbbec Astra Pro · 사람 인식 · 3D 장애물</span></h2>
+  <p>Orbbec Astra Pro(깊이 + RGB) 도착(2026-12-14). 정규 과정: 연결 → ROS 토픽 → 장착·TF → 사람 인식 → 깊이 장애물.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#CAMERA-1">CAMERA-1</a></td><td>카메라 선택</td><td><span class="badge ok">완료</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-2">CAMERA-2</a></td><td>젯슨 연결과 드라이버</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-3">CAMERA-3</a></td><td>장착 위치와 URDF · TF</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-4">CAMERA-4</a></td><td>사람 인식</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-5">CAMERA-5</a></td><td>깊이 장애물을 Nav2에 추가</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr></table>
 </section>
 </main>
 </div>

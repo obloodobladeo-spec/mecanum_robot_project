@@ -482,6 +482,77 @@ GPIO_InitStruct.Alternate = GPIO_AF1_TIM1;</code></pre>
 </ul>'''),
                 ],
             },
+            {
+                'id': 'ROS-5', 'title': 'URDF · 브리지 · EKF 정식 반영', 'status': 'ok', 'date': '2026-12-14',
+                'summary': '''
+<p>시험용으로 쓰던 값을 정식 작업 공간(<code>robot_description</code>, <code>motor_bridge</code>)에 반영하고 젯슨에 배포했다.</p>
+<ul>
+<li><b>URDF</b>: 차체 상자 228 × 148 × 95 mm(바닥 + 17 mm부터), LiDAR 받침 94 × 78 × 42 mm, LiDAR 스캔면 z +143.8 mm·yaw 180°,
+IMU 칩 중심 (48.75, −0.5, −4) mm. 모두 사용자 실측(2026-12-11).</li>
+<li><b>브리지</b>: <code>/cmd_vel</code>의 옆 속도(<code>linear.y</code>)를 STM32로 보냄(<code>V= VY= W=</code>), <code>/odom</code>에 옆 속도 발행,
+<code>wheel_track_m</code> 0.2431(구 2륜) → 0.3519(= 좌우 217.4 + 앞뒤 134.5 mm, 펌웨어 k 175.95 × 2).</li>
+<li><b>EKF</b>: <code>use_ekf:=true</code>면 EKF가 odom TF를 내고 브리지는 TF를 끈다. 방향은 IMU, 거리는 엔코더.</li>
+<li>확인: 젯슨에서 <code>wheel_track_m</code> 0.3519, TF <code>base_link→laser</code> (0.067, 0, 0.144) yaw 180°.</li>
+</ul>
+<h4>주행 실측 (2026-12-10, 500 mm × 5회씩)</h4>
+<table><tr><th>방향</th><th>실측 / 엔코더</th></tr>
+<tr><td>앞</td><td>0.9998</td></tr><tr><td>뒤</td><td>0.9941</td></tr>
+<tr><td>왼쪽</td><td>0.983</td></tr><tr><td>오른쪽</td><td>0.962</td></tr>
+<tr><td>회전 360° (IMU 대비)</td><td>엔코더가 약 0.85 % 작게 잼</td></tr></table>
+<p>앞뒤는 보정 불필요. 옆 이동 오차는 롤러 미끄러짐이라 SLAM이 보정하므로 지금은 보정하지 않음.</p>''',
+                'issues': [
+                    {'title': '<code>wheel_track_m</code>이 구 2륜 값', 'status': 'fixed',
+                     'symptom': '<code>/odom</code> 회전 속도가 실제의 약 1.45배.',
+                     'cause': '펌웨어는 메카넘 값(k 175.95)으로 바뀌었는데 브리지 파라미터만 예전 값(0.2431)으로 남아 있었음. 위치·방향은 STM32 값을 그대로 써서 정상이었음.',
+                     'fix': '0.3519로 수정. 펌웨어 telemetry 주석의 계약(<code>WHEEL_TRACK_MM + WHEEL_BASE_MM</code>)과 일치.'},
+                ],
+                'code': [
+                    code('robot.urdf — 메카넘 차체', f'{WS}/src/robot_description/urdf/robot.urdf', 'xml', BY_CLAUDE, '''
+<p><code>base_link</code> = 바퀴 4개 중심, 높이는 바퀴 축(바닥 + 40 mm). 모든 위치는 판 앞 끝(x +121.75 mm)과 왼쪽 끝(y +74 mm)에서 실측값을 빼서 계산했다.
+LiDAR를 뒤로 달았기 때문에 <code>laser_joint</code>의 yaw가 π다. SLAM·Nav2는 이 TF로 스캔을 로봇 기준으로 돌려 쓴다.</p>'''),
+                    code('cmd_vel_receiver.py — 모터 브리지', f'{WS}/src/motor_bridge/motor_bridge/cmd_vel_receiver.py', 'python', BY_SHARED, '''
+<h4>핵심</h4>
+<ul>
+<li>100 ms마다 <code>V=&lt;mm/s&gt; VY=&lt;mm/s&gt; W=&lt;mrad/s&gt;</code> 송신, 0.5 s 명령이 없으면 0.</li>
+<li>20 ms마다 telemetry를 읽어 <code>/odom</code>, TF, <code>/imu/data</code> 발행. 위치는 STM32가 적분한 값을 그대로 쓴다.</li>
+<li>회전 속도만 ROS에서 <code>(R − L) ÷ wheel_track_m</code>로 계산 → 메카넘에서는 좌우 + 앞뒤 간격이어야 한다.</li>
+</ul>'''),
+                ],
+            },
+            {
+                'id': 'ROS-6', 'title': 'Nav2 자율주행', 'status': 'wip', 'date': '2026-12-14',
+                'summary': '''
+<p>젯슨에서 SLAM(slam_toolbox)과 Nav2를 함께 돌려, 지도를 그리면서 RViz의 목표점까지 주행한다. 첫 주행 성공(사용자 육안 확인).</p>
+<ul>
+<li>전역 계획 Smac 2D, 지역 제어 MPPI(<code>Omni</code>: 옆 이동 사용), velocity smoother.</li>
+<li>속도 제한: 앞 0.15 / 뒤 0.10 / 옆 0.15 m/s, 회전 0.5 rad/s (브리지 clamp ±0.2 m/s, ±0.5 rad/s보다 낮게).</li>
+<li>footprint: 바퀴 바깥 기준 약 0.25 × 0.27 m 사각형.</li>
+<li>SLAM을 젯슨으로 옮긴 이유: 와이파이 지연(일시적으로 핑 11 s) 때 노트북 SLAM이 스캔을 버림. 젯슨 안에서는 지연과 무관.</li>
+</ul>
+<p>다음: 진행 방향을 보고 가도록 MPPI 수정 → 같은 목표로 반복 측정 → 펌웨어 방향 유지 켬/끔 비교 → 저장 지도로 위치 추정 주행.</p>''',
+                'issues': [
+                    {'title': '비스듬한 방향 그대로 대각선 이동', 'status': 'open',
+                     'symptom': '직진 경로에서도 로봇 앞이 경로 방향을 보지 않고 처음 방향 그대로 미끄러지듯 이동.',
+                     'cause': 'MPPI <code>Omni</code> + 회전 억제(<code>TwirlingCritic</code>) + 진행 방향 맞추기 약함(<code>PathAngleCritic</code> 가중치 2, <code>forward_preference: false</code>). 펌웨어 방향 유지가 이를 보조.',
+                     'fix': '수정안: <code>forward_preference: true</code>, 가중치 5, <code>TwirlingCritic</code> 제거. 실기 확인 전.'},
+                    {'title': '펌웨어 방향 유지와 Nav2를 같이 쓸지', 'status': 'open',
+                     'symptom': '펌웨어는 W=0일 때 엔코더+IMU로 방향을 고정한다. Nav2도 방향을 피드백으로 잡는다.',
+                     'cause': '두 제어가 겹칠 수 있음. MPPI는 W가 0 근처를 오가서 보정이 켜졌다 꺼졌다 할 수 있음(추정).',
+                     'fix': '켬/끔 비교 측정 예정. 끄기: SWD로 <code>robot.heading.max_corr_rad_s</code>(0x200002dc)를 0으로.'},
+                ],
+                'code': [
+                    code('nav2_params.yaml — 메카넘 Nav2 설정', f'{WS}/src/robot_description/config/nav2_params.yaml', 'yaml', BY_CLAUDE, '''
+<h4>구성</h4>
+<ul>
+<li><b>controller_server</b>: MPPI. 매 주기 1000개의 속도 궤적을 뽑아 비용(critic)이 가장 낮은 쪽으로 평균한다. critic 가중치가 "어떻게 움직이는 걸 좋아하나"를 정한다.</li>
+<li><b>planner_server</b>: Smac 2D. 격자 위 최단 경로. <code>allow_unknown: true</code>라 아직 안 그린 곳으로도 계획한다(탐사 중).</li>
+<li><b>costmap</b>: 지역(3 × 3 m, odom 기준)은 스캔만, 전역(map 기준)은 SLAM 지도 + 스캔. inflation 0.25 m.</li>
+<li><b>velocity_smoother</b>: 가속 제한으로 출발·정지를 부드럽게.</li>
+</ul>
+<h4>실행</h4>
+<p>젯슨: <code>ros2 launch robot_description slam.launch.py</code> → <code>ros2 launch nav2_bringup navigation_launch.py params_file:=…/nav2_params.yaml</code>. 노트북: RViz에서 2D Goal Pose.</p>'''),
+                ],
+            },
         ],
     },
     # ------------------------------------------------------------------ POWER
@@ -490,19 +561,34 @@ GPIO_InitStruct.Alternate = GPIO_AF1_TIM1;</code></pre>
         'desc': '젯슨은 UPS (C) 모듈(21700 3개)로, 모터는 1층 트레이의 3S 배터리로 따로 전원을 받는다.',
         'stages': [
             {
-                'id': 'POWER-1', 'title': '젯슨 UPS 배터리 감시', 'status': 'wip', 'date': '2026-11-27',
+                'id': 'POWER-1', 'title': '젯슨 UPS 배터리 감시', 'status': 'ok', 'date': '2026-12-14',
                 'summary': '''
-<p>UPS 모듈의 INA219(I2C 버스 7, 주소 0x41)로 배터리 전압·전류를 읽어, 너무 낮으면 젯슨을 안전하게 끈다. 코드와 서비스 파일은 준비됐고, I2C 배선 연결을 기다리는 중이다.</p>
+<p>UPS 모듈의 INA219(I2C 버스 7, 주소 0x41, 션트 0.01 Ω)로 배터리 전압·전류를 읽어, 너무 낮으면 젯슨을 안전하게 끈다.
+읽는 방식과 퍼센트 식은 Waveshare 공식 예제(<code>ina219.py</code>)와 같다. 2026-12-14 서비스 등록, 부팅 시 자동 실행.</p>
 <ul>
-<li>경고: 10 s 평균 ≤ 10.8 V(셀당 3.6 V)</li>
-<li>종료: ≤ 10.5 V(셀당 3.5 V)가 30 s 이어지고 충전 중이 아니면 <code>systemctl poweroff</code></li>
+<li>경고: 10 s 평균 ≤ 10.5 V(셀당 3.5 V) → 로그 + wall 메시지</li>
+<li>종료: ≤ 9.9 V(셀당 3.3 V)가 30 s 이어지고 충전 중이 아니면 <code>systemctl poweroff</code></li>
+<li>상태: <code>/run/ups_status.json</code>(1초마다), 화면 보기: <code>ups_watch.py</code></li>
 </ul>
-<p>다음: I2C(SDA, SCL, GND) 연결 → <code>--dry-run</code>으로 확인 → 서비스 등록.</p>''',
+<h4>젯슨 전력 측정 (2026-12-11, 배터리 쪽 INA219 기준)</h4>
+<table><tr><th>상태</th><th>배터리 출력</th><th>젯슨 모듈 VDD_IN</th></tr>
+<tr><td>대기 (화면 없음, ROS 없음)</td><td>약 8.6 W</td><td>4.6 W</td></tr>
+<tr><td>bringup (LiDAR·브리지) 10분</td><td>9.10 W (1.51 Wh)</td><td>4.85 W</td></tr></table>
+<p>모듈 밖(캐리어 보드·USB·와이파이·변환 손실)에서 약 4 W를 쓴다. 전압 하락 속도로 추정한 셀 용량은 약 31 Wh(정격의 약 73 %, 확정 아님),
+예상 사용 시간 약 3시간. 정확한 값은 완충→종료 전압 방전 시험으로 확인할 것.</p>''',
                 'issues': [
-                    {'title': 'I2C 미연결', 'status': 'open',
+                    {'title': 'I2C 미연결', 'status': 'fixed',
                      'symptom': '서비스 비활성, 젯슨 <code>VDD_IN</code>(약 5.26 V)은 내부 5 V 레일이라 배터리 전압이 아님.',
-                     'cause': 'UPS 모듈의 I2C 선을 아직 젯슨에 연결하지 않음.',
-                     'fix': '배선 후 확인 예정. 그동안은 멀티미터로 직접 측정(11.38 V 확인).'},
+                     'cause': 'UPS 모듈의 I2C 선을 아직 젯슨에 연결하지 않았음.',
+                     'fix': '연결 후 버스 7 주소 0x41에서 INA219 확인, <code>--dry-run</code> 확인 뒤 서비스 등록(2026-12-14).'},
+                    {'title': '"1시간이면 배터리가 다 된다"', 'status': 'fixed',
+                     'symptom': '완충 후 30분에 0.5–0.6 V가 떨어져 1시간이면 바닥난다고 판단.',
+                     'cause': '리튬이온은 완충 직후 구간(12.6→12.0 V)에서 전압이 빨리 떨어진다. 실제 소비는 약 9 W.',
+                     'fix': '배터리 쪽 전력을 직접 측정해 예상 시간 약 3시간으로 정정. 전압이 아니라 Wh로 판단한다.'},
+                    {'title': '서비스가 설치돼 있지 않았음', 'status': 'fixed',
+                     'symptom': '<code>systemctl is-active ups-monitor</code> → inactive, unit 파일 없음.',
+                     'cause': '스크립트만 복사하고 systemd 등록을 하지 않았음.',
+                     'fix': '<code>sudo cp ups-monitor.service /etc/systemd/system/ && sudo systemctl enable --now ups-monitor</code>'},
                 ],
                 'code': [
                     code('ups_monitor.py — 저전압 감시·종료', f'{WS}/tools/jetson/ups_monitor.py', 'python', BY_CLAUDE, '''
@@ -522,6 +608,15 @@ GPIO_InitStruct.Alternate = GPIO_AF1_TIM1;</code></pre>
                     code('ups-monitor.service — systemd 서비스', f'{WS}/tools/jetson/ups-monitor.service', 'ini', BY_CLAUDE, '''
 <p>부팅 때 자동으로 <code>ups_monitor.py</code>를 root로 실행한다(종료 명령에 root 권한 필요). 죽으면 5초 뒤 다시 띄운다(<code>Restart=always</code>).
 로그는 <code>journalctl -u ups-monitor -f</code>, 상태는 <code>cat /run/ups_status.json</code>.</p>'''),
+                    code('ups_watch.py — 배터리 실시간 보기', f'{WS}/tools/jetson/ups_watch.py', 'python', BY_CLAUDE, '''
+<h4>무엇을 하나</h4>
+<p>서비스가 쓰는 JSON을 1초마다 읽어 전압·퍼센트·충전/방전·남은 시간(참고용)을 한 줄로 보여 준다. <code>--log</code>로 CSV 기록(방전 시험용).</p>
+<h4>핵심</h4>
+<ul>
+<li>I2C를 직접 읽지 않고 파일을 읽어서 감시 서비스와 충돌하지 않는다. 서비스가 꺼져 있을 때만 <code>--direct</code>로 칩을 읽는다(읽기만).</li>
+<li>전류 부호: + 충전, − 방전(공식 위키 기준). 어댑터가 꽂혀 있으면 젯슨은 어댑터로 돌고 배터리는 충전만 된다.</li>
+<li>충전 중에는 전압이 0.1–0.3 V 높게 나와 퍼센트가 실제보다 높게 보인다.</li>
+</ul>'''),
                 ],
             },
             {
@@ -546,24 +641,225 @@ GPIO_InitStruct.Alternate = GPIO_AF1_TIM1;</code></pre>
     },
     # ------------------------------------------------------------------ CAMERA
     {
-        'id': 'CAMERA', 'title': 'CAMERA', 'sub': '사람 인식 · 3D 장애물',
-        'desc': '사람 인식과 LiDAR 평면 밖 장애물 감지를 위한 카메라. 아직 시작 전.',
+        'id': 'CAMERA', 'title': 'CAMERA', 'sub': 'Orbbec Astra Pro · 사람 인식 · 3D 장애물',
+        'desc': 'Orbbec Astra Pro(깊이 + RGB) 도착(2026-12-14). 정규 과정: 연결 → ROS 토픽 → 장착·TF → 사람 인식 → 깊이 장애물.',
         'stages': [
             {
-                'id': 'CAMERA-1', 'title': '카메라 선택', 'status': 'todo', 'date': '2026-12-09',
+                'id': 'CAMERA-1', 'title': '카메라 선택', 'status': 'ok', 'date': '2026-12-14',
                 'summary': '''
-<p>보류. 후보 비교 결과 Orbbec Astra Pro가 유력.</p>
+<p>Orbbec Astra Pro로 결정, 물품 도착.</p>
 <ul>
 <li>Astra Pro: 깊이 0.6–8 m, RGB가 일반 웹캠(UVC)으로도 잡힘, 젯슨 + Humble 커뮤니티 사례 있음.</li>
-<li>Carmine 1.09: 깊이 0.35–1.4 m(근거리 정밀), 단종, 젯슨 ROS 2 사례 못 찾음, USB 3 문제 보고, RGB가 OpenNI 경유.</li>
+<li>Carmine 1.09(탈락): 깊이 0.35–1.4 m, 단종, 젯슨 ROS 2 사례 못 찾음, USB 3 문제 보고.</li>
 <li>근거리(0.6 m 안쪽)는 LiDAR가 보고 있어서 Astra Pro의 사각지대 영향이 작다.</li>
 </ul>''',
+                'issues': [],
+                'code': [],
+            },
+            {
+                'id': 'CAMERA-2', 'title': '젯슨 연결과 드라이버', 'status': 'todo', 'date': '2026-12-14',
+                'summary': '''
+<p>할 일: 젯슨 USB에 연결해 장치 인식(<code>lsusb</code>) 확인 → udev 권한 → Orbbec ROS 2 드라이버 빌드 → 깊이·RGB 토픽 확인.
+RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량도 INA219로 측정한다.</p>
+<p>통과 기준: 깊이·RGB 토픽이 젯슨에서 안정된 주기로 나오고, 노트북 RViz에서 보인다. 추가 전력 기록.</p>''',
+                'issues': [],
+                'code': [],
+            },
+            {
+                'id': 'CAMERA-3', 'title': '장착 위치와 URDF · TF', 'status': 'todo', 'date': '2026-12-14',
+                'summary': '''
+<p>할 일: 장착 위치·높이·방향 실측 → URDF에 <code>camera_link</code> 추가 → 깊이 점군이 LiDAR 스캔과 같은 벽에 겹치는지 확인.</p>
+<p>통과 기준: RViz에서 깊이 점군과 LiDAR 스캔이 같은 벽 위에 놓인다(어긋남 수 cm 이내).</p>''',
+                'issues': [],
+                'code': [],
+            },
+            {
+                'id': 'CAMERA-4', 'title': '사람 인식', 'status': 'todo', 'date': '2026-12-14',
+                'summary': '''
+<p>할 일: RGB 영상에서 사람 검출(젯슨 GPU 사용 모델) → 깊이로 사람까지 거리·방향 계산 → ROS 토픽으로 발행.</p>
+<p>통과 기준: 1–4 m 안의 사람을 검출하고 거리 오차를 실측과 비교해 기록. 젯슨 처리 속도(FPS)와 전력 기록.</p>''',
+                'issues': [],
+                'code': [],
+            },
+            {
+                'id': 'CAMERA-5', 'title': '깊이 장애물을 Nav2에 추가', 'status': 'todo', 'date': '2026-12-14',
+                'summary': '''
+<p>할 일: LiDAR 평면(바닥 + 184 mm)보다 낮거나 높은 장애물을 깊이로 잡아 Nav2 costmap에 넣는다.</p>
+<p>통과 기준: LiDAR에 안 보이는 낮은 물체 앞에서 Nav2가 멈추거나 돌아간다.</p>''',
                 'issues': [],
                 'code': [],
             },
         ],
     },
 ]
+
+
+# ---------------------------------------------------------------- 커리큘럼 (순서)
+# 과정을 순서대로 따라간다. 각 과정 = 목표 + 할 일(체크) + 통과 기준. 통과해야 다음 과정으로.
+# 할 일: (완료 여부, 내용, 관련 단계 ID 또는 None)
+CURRICULUM = [
+    {'title': '하드웨어와 펌웨어 기초', 'stages': ['MCU-1', 'MCU-2', 'MCU-3'],
+     'goal': '바퀴 4개를 원하는 속도로 돌리고, 상위 컴퓨터와 명령·상태를 주고받는다.',
+     'tasks': [(True, '메카넘 역기구학과 바퀴별 PI 속도 제어', 'MCU-1'),
+               (True, 'serial 명령(V, VY, W)과 telemetry', 'MCU-2'),
+               (True, '엔코더 풀업·방향 점검, CPR 실측', 'MCU-3')],
+     'gate': '바퀴를 띄운 상태와 바닥에서 목표 속도를 따라가고, 통신이 끊기지 않는다.'},
+    {'title': '자세 센서 (IMU)', 'stages': ['IMU-1', 'IMU-2'],
+     'goal': 'BNO085로 로봇 방향을 정확히 알고, 직진할 때 방향을 유지한다.',
+     'tasks': [(True, 'BNO085 연결, yaw 배율 보정', 'IMU-1'),
+               (True, 'IMU 기준 정밀 회전', 'IMU-2'),
+               (True, '방향 유지(heading hold): 엔코더 P + IMU P·I', 'MCU-1'),
+               (True, '1층 재장착 후 정지·회전·직진 잡음 확인 (2026-12-11, 12-14)', None)],
+     'gate': '제자리 360° 왕복에서 IMU 오차 1° 이내, 직진 500 mm에서 방향 변화 ±0.1°.'},
+    {'title': 'LiDAR', 'stages': ['SCAN-1', 'SCAN-2'],
+     'goal': 'C1 스캔을 ROS에서 받고, 장착 방향을 측정한다.',
+     'tasks': [(True, 'C1 연결, RViz 확인', 'SCAN-1'),
+               (True, '장착 방향 측정 (뒤 방향, yaw 약 180°)', 'SCAN-2')],
+     'gate': 'RViz에서 스캔이 실제 벽 방향과 맞는다.'},
+    {'title': '주행 실측과 보정', 'stages': ['MCU-4', 'ROS-5'],
+     'goal': '엔코더로 잰 거리·회전이 실제와 맞는지 확인한다.',
+     'tasks': [(True, '십자·사각·원·대각선 주행 시험', 'MCU-4'),
+               (True, '앞뒤 500 mm × 5회씩: 배율 0.997 → 바퀴 둘레 유지', 'ROS-5'),
+               (True, '좌우 500 mm × 5회씩: 2–4 % 덜 감 → SLAM에 맡김', 'ROS-5'),
+               (True, '회전 360°: 엔코더가 약 0.85 % 작게 잼 → IMU로 보정', 'ROS-5')],
+     'gate': '앞뒤 오차 1 % 이내. 남는 오차의 원인을 알고 있다.'},
+    {'title': '젯슨 운영 (통신·전원)', 'stages': ['ROS-1', 'POWER-1', 'POWER-2'],
+     'goal': '젯슨을 화면 없이 원격으로 쓰고, 배터리로 안전하게 돌린다.',
+     'tasks': [(True, '젯슨 ↔ 노트북 DDS 통신, SSH 별칭, 와이파이 전환 스크립트', 'ROS-1'),
+               (True, 'UPS 배터리 감시·자동 종료 서비스, 실시간 보기', 'POWER-1'),
+               (True, '젯슨 전력 측정: 약 9 W, 예상 약 3시간', 'POWER-1'),
+               (False, '주행 배터리 배선 정리 (스위치·퓨즈·충전 포트)', 'POWER-2'),
+               (False, '젯슨 배터리 방전 시험 (완충 → 종료 전압, Wh 확정)', 'POWER-1')],
+     'gate': '배터리로 SLAM·Nav2를 돌리는 동안 꺼지지 않고, 낮아지면 안전하게 종료된다.'},
+    {'title': 'ROS 정식 구성 (URDF · 브리지 · EKF)', 'stages': ['ROS-5'],
+     'goal': '시험용 값을 정식 패키지에 반영해, TF와 odom이 실제 로봇과 맞게 한다.',
+     'tasks': [(True, 'URDF: 차체·LiDAR·IMU 실측 위치', 'ROS-5'),
+               (True, '브리지: 옆 이동(VY), wheel_track_m 0.3519', 'ROS-5'),
+               (True, 'EKF: 방향은 IMU, 거리는 엔코더', 'ROS-5'),
+               (True, '젯슨 배포와 TF 확인', 'ROS-5')],
+     'gate': 'RViz의 로봇 모델·스캔·odom이 실물과 같은 위치·방향을 가리킨다.'},
+    {'title': 'SLAM 지도', 'stages': ['ROS-2'],
+     'goal': '젯슨에서 지도를 만들고 저장한다.',
+     'tasks': [(True, '노트북 SLAM 시험', 'ROS-2'),
+               (True, 'SLAM을 젯슨으로 이동 (와이파이 지연에 강하게)', 'ROS-6'),
+               (True, '지도 저장 (room1)', None),
+               (False, '저장 지도로 위치 추정 모드 (localization)', None)],
+     'gate': '같은 방을 다시 돌아도 벽이 두 겹으로 그려지지 않는다.'},
+    {'title': 'Nav2 자율주행', 'stages': ['ROS-6'], 'current': True,
+     'goal': 'RViz에서 찍은 목표점까지 장애물을 피해 간다.',
+     'tasks': [(True, '메카넘 Nav2 설정 (Smac 2D + MPPI Omni), 첫 주행', 'ROS-6'),
+               (False, '진행 방향을 보고 가도록 MPPI 수정', 'ROS-6'),
+               (False, '같은 목표로 반복 측정 (도착 오차, 경로 추종, 시간)', 'ROS-6'),
+               (False, '펌웨어 방향 유지 켬/끔 비교', 'ROS-6'),
+               (False, 'collision monitor (가까운 장애물 비상 정지)', None),
+               (False, '저장 지도 + 위치 추정으로 주행', None)],
+     'gate': '목표 3곳에 각각 3회 도착, 도착 오차 10 cm · 10° 이내, 충돌 없음.'},
+    {'title': '카메라 (Orbbec Astra Pro)', 'stages': ['CAMERA-1', 'CAMERA-2', 'CAMERA-3', 'CAMERA-4', 'CAMERA-5'],
+     'goal': '사람을 알아보고, LiDAR가 못 보는 높이의 장애물을 피한다.',
+     'tasks': [(True, '카메라 선택 · 도착', 'CAMERA-1'),
+               (False, '젯슨 연결, 드라이버, 깊이·RGB 토픽, 전력 측정', 'CAMERA-2'),
+               (False, '장착 위치 실측, URDF camera_link, 점군-스캔 정합', 'CAMERA-3'),
+               (False, '사람 인식 + 깊이로 거리·방향', 'CAMERA-4'),
+               (False, '깊이 장애물을 Nav2 costmap에 추가', 'CAMERA-5')],
+     'gate': '사람까지 거리를 실측과 비교해 기록하고, 낮은 장애물 앞에서 Nav2가 멈춘다.'},
+    {'title': '통합: 탐사와 임무', 'stages': ['ROS-3', 'ROS-4'],
+     'goal': '노트북 없이 스스로 지도를 만들고, 사람을 찾아가거나 따라간다.',
+     'tasks': [(True, '반응형 회피 주행 시험', 'ROS-3'),
+               (True, 'Frontier 탐사 시험', 'ROS-4'),
+               (False, '탐사 막힘 복구 (후진·회전)', 'ROS-4'),
+               (False, 'Nav2 기반 탐사로 전환', None),
+               (False, '사람 찾아가기 / 따라가기', None)],
+     'gate': '처음 보는 방을 혼자 탐사해 지도를 완성하고, 지정한 사람 앞까지 간다.'},
+]
+
+
+def build_curriculum():
+    ids = {s['id']: (c['title'], s['status']) for c in CATEGORIES for s in c['stages']}
+    with open(os.path.join(HERE, 'index.html'), encoding='utf-8') as f:
+        idx = f.read()
+    head = idx[:idx.index('</style>')].replace('<title>메카넘 로봇 프로젝트 로드맵</title>',
+                                              '<title>커리큘럼 — 메카넘 로봇</title>')
+    total = sum(len(ph['tasks']) for ph in CURRICULUM)
+    done = sum(1 for ph in CURRICULUM for t in ph['tasks'] if t[0])
+    navs, body = [], []
+    for n, ph in enumerate(CURRICULUM, 1):
+        d = sum(1 for t in ph['tasks'] if t[0])
+        k = len(ph['tasks'])
+        if d == k:
+            st, cls = '완료', 'ok'
+        elif ph.get('current'):
+            st, cls = '지금 여기', 'now'
+        elif d:
+            st, cls = '진행 중', 'warn'
+        else:
+            st, cls = '예정', 'todo'
+        navs.append(f'<a href="#c{n}"><span class="dot2 {cls}"></span>{n}. {ph["title"]}</a>')
+        rows = ''
+        for ok, text, sid in ph['tasks']:
+            link = f' <a class="sid" href="stages.html#{sid}">{sid}</a>' if sid and sid in ids else ''
+            rows += f'<li class="{"done" if ok else ""}"><span class="box">{"✓" if ok else ""}</span>{text}{link}</li>'
+        stl = ' · '.join(f'<a href="stages.html#{x}">{x}</a>' for x in ph['stages'] if x in ids)
+        body.append(f'''
+<section class="phase {cls}" id="c{n}">
+  <div class="phead"><span class="num">{n}</span><h2>{ph['title']}</h2><span class="pst {cls}">{st}</span>
+  <span class="cnt2">{d} / {k}</span></div>
+  <p><b>목표</b> {ph['goal']}</p>
+  <ul class="tasks">{rows}</ul>
+  <p class="gate2"><b>통과 기준</b> {ph['gate']}</p>
+  <p class="sub">관련 단계: {stl}</p>
+</section>''')
+    pct = round(done / total * 100)
+    out = head + f'''
+  .phase {{ border: 1px solid var(--line); border-radius: 10px; padding: 4px 18px 10px; margin: 18px 0; background: var(--card); }}
+  .phase.now {{ border: 2px solid var(--accent); }}
+  .phead {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
+  .phead h2 {{ border: 0; margin: 12px 0 4px; padding: 0; font-size: 19px; }}
+  .num {{ display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--code); font-weight: 700; }}
+  .phase.ok .num {{ background: var(--ok); color: #fff; }} .phase.now .num {{ background: var(--accent); color: #fff; }}
+  .pst {{ font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; }}
+  .pst.ok {{ color: var(--ok); }} .pst.now {{ color: var(--accent); }} .pst.warn {{ color: var(--warn); }} .pst.todo {{ color: var(--todo); }}
+  .cnt2 {{ color: var(--muted); font-size: 13px; }}
+  ul.tasks {{ list-style: none; padding: 0; margin: 6px 0; }}
+  ul.tasks li {{ display: flex; gap: 8px; align-items: baseline; padding: 2px 0; max-width: none; }}
+  ul.tasks .box {{ flex: 0 0 18px; height: 18px; border: 1.5px solid var(--line); border-radius: 4px; text-align: center;
+    line-height: 16px; font-size: 13px; color: #fff; }}
+  ul.tasks li.done .box {{ background: var(--ok); border-color: var(--ok); }}
+  ul.tasks li.done {{ color: var(--muted); }}
+  a.sid {{ font-size: 12px; color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }}
+  .gate2 {{ border-left: 3px solid var(--accent); padding: 4px 10px; background: color-mix(in srgb, var(--accent) 6%, transparent); }}
+  .dot2 {{ display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--line); }}
+  .dot2.ok {{ background: var(--ok); }} .dot2.now {{ background: var(--accent); }} .dot2.warn {{ background: var(--warn); }}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">메카넘 로봇 로드맵</div>
+  <a href="index.html">로드맵</a>
+  <a href="curriculum.html"><b>커리큘럼</b></a>
+  <a href="stages.html">단계 페이지 →</a>
+  <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+  {''.join(navs)}
+  <div class="progress">전체 할 일 {done} / {total}<div class="bar"><div style="width:{pct}%"></div></div></div>
+</nav>
+<main>
+<header class="hero">
+  <div class="kicker">커리큘럼 · 순서대로 따라가는 과정</div>
+  <h1>메카넘 로봇 커리큘럼</h1>
+  <div class="sub">각 과정은 목표 → 할 일 → 통과 기준 순서다. 통과 기준을 실측으로 확인해야 다음 과정으로 넘어간다.
+  할 일 옆의 단계 ID를 누르면 그 단계의 진행 요약과 코드로 간다.</div>
+</header>
+{''.join(body)}
+<footer>완료 표시는 실제로 확인한 것만 적는다. 새 작업이 생기면 해당 과정의 할 일에 추가한다.</footer>
+</main>
+</div>
+</body>
+</html>
+'''
+    with open(os.path.join(HERE, 'curriculum.html'), 'w', encoding='utf-8') as f:
+        f.write(out)
+    print(f'curriculum.html: 과정 {len(CURRICULUM)}, 할 일 {done}/{total}')
 
 
 # ---------------------------------------------------------------------- 렌더링
@@ -696,3 +992,4 @@ def esc_title(t):
 
 if __name__ == '__main__':
     build()
+    build_curriculum()
