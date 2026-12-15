@@ -106,7 +106,7 @@
 <aside>
   <ul class="lvl1">
     <li><a class="node" href="#home" data-id="home">전체 보기</a></li>
-    <li><a class="node cat-node" href="#MCU" data-id="MCU"><span class="caret">▸</span>MCU <span class="csub2">STM32 펌웨어 · 모터 구동</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#MCU-1" data-id="MCU-1"><span class="dot ok"></span>MCU-1 메카넘 기구학과 바퀴 속도 제어 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-1-E1" data-id="MCU-1-E1"><span class="dot warn"></span>오른쪽 횡이동에서 heading 보정량이 큼</a></li></ul></li><li><a class="node stage-node" href="#MCU-2" data-id="MCU-2"><span class="dot ok"></span>MCU-2 명령 수신과 telemetry (serial 통신) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-2-E1" data-id="MCU-2-E1"><span class="dot ok"></span>USB 케이블 불량으로 통신 끊김</a></li></ul></li><li><a class="node stage-node" href="#MCU-3" data-id="MCU-3"><span class="dot ok"></span>MCU-3 엔코더 풀업과 방향 점검 <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-3-E1" data-id="MCU-3-E1"><span class="dot ok"></span>떠 있는 입력이 잡음을 받음</a></li><li><a class="node issue-node" href="#MCU-3-E2" data-id="MCU-3-E2"><span class="dot ok"></span>왼쪽 엔코더 두 개 방향 반대</a></li><li><a class="node issue-node" href="#MCU-3-E3" data-id="MCU-3-E3"><span class="dot ok"></span>FR 바퀴 폭주(−350 mm/s)</a></li><li><a class="node issue-node" href="#MCU-3-E4" data-id="MCU-3-E4"><span class="dot ok"></span>바퀴를 옮겨 돌릴 때 "판단 불가" 표시</a></li></ul></li><li><a class="node stage-node" href="#MCU-4" data-id="MCU-4"><span class="dot warn"></span>MCU-4 주행 시험 (십자·사각·원·대각선) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-4-E1" data-id="MCU-4-E1"><span class="dot warn"></span>대각선에서 FL·RR 미끄러짐</a></li><li><a class="node issue-node" href="#MCU-4-E2" data-id="MCU-4-E2"><span class="dot ok"></span>안전 정지 기준이 너무 느슨했음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#IMU" data-id="IMU"><span class="caret">▸</span>IMU <span class="csub2">BNO085 자세 센서</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#IMU-1" data-id="IMU-1"><span class="dot ok"></span>IMU-1 BNO085 연결과 yaw 보정 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-1-E1" data-id="IMU-1-E1"><span class="dot ok"></span>젯슨에서 IS=0 (IMU 안 잡힘)</a></li><li><a class="node issue-node" href="#IMU-1-E2" data-id="IMU-1-E2"><span class="dot ok"></span>회전 중 yaw가 108° → 0°로 튐</a></li></ul></li><li><a class="node stage-node" href="#IMU-2" data-id="IMU-2"><span class="dot ok"></span>IMU-2 IMU 기준 정밀 회전 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-2-E1" data-id="IMU-2-E1"><span class="dot ok"></span>회전 후 관성으로 더 돎</a></li><li><a class="node issue-node" href="#IMU-2-E2" data-id="IMU-2-E2"><span class="dot ok"></span>잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다"</a></li></ul></li></ul></li><li><a class="node cat-node" href="#SCAN" data-id="SCAN"><span class="caret">▸</span>SCAN <span class="csub2">C1 LiDAR</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#SCAN-1" data-id="SCAN-1"><span class="dot ok"></span>SCAN-1 LiDAR 연결과 RViz 확인</a></li><li><a class="node stage-node" href="#SCAN-2" data-id="SCAN-2"><span class="dot ok"></span>SCAN-2 장착 방향 측정 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#SCAN-2-E1" data-id="SCAN-2-E1"><span class="dot ok"></span>scipy가 numpy 2.2와 호환되지 않음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#ROS" data-id="ROS"><span class="caret">▸</span>ROS <span class="csub2">ROS 2 Humble · 통신 · SLAM · 탐사</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#ROS-1" data-id="ROS-1"><span class="dot warn"></span>ROS-1 젯슨 ↔ 노트북 통신 (DDS) <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-1-E1" data-id="ROS-1-E1"><span class="dot ok"></span>핫스팟에서 노드끼리 못 찾음</a></li><li><a class="node issue-node" href="#ROS-1-E2" data-id="ROS-1-E2"><span class="dot ok"></span>ssh를 끊으면 노드가 같이 죽음</a></li><li><a class="node issue-node" href="#ROS-1-E3" data-id="ROS-1-E3"><span class="dot ok"></span>pgrep/pkill이 자기 자신을 잡음</a></li><li><a class="node issue-node" href="#ROS-1-E4" data-id="ROS-1-E4"><span class="dot warn"></span>와이파이가 바뀌면 연결 끊김</a></li></ul></li><li><a class="node stage-node" href="#ROS-2" data-id="ROS-2"><span class="dot test"></span>ROS-2 SLAM 지도 만들기 (시험) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-2-E1" data-id="ROS-2-E1"><span class="dot ok"></span>노트북 SLAM이 스캔을 못 받음</a></li></ul></li><li><a class="node stage-node" href="#ROS-3" data-id="ROS-3"><span class="dot test"></span>ROS-3 반응형 장애물 회피 주행 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-3-E1" data-id="ROS-3-E1"><span class="dot ok"></span>좁은 곳에서 갇힘</a></li><li><a class="node issue-node" href="#ROS-3-E2" data-id="ROS-3-E2"><span class="dot ok"></span>목표 없이 돌아다님</a></li></ul></li><li><a class="node stage-node" href="#ROS-4" data-id="ROS-4"><span class="dot test"></span>ROS-4 Frontier 탐사 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-4-E1" data-id="ROS-4-E1"><span class="dot warn"></span>지도에 벽이 두 줄로 생김</a></li><li><a class="node issue-node" href="#ROS-4-E2" data-id="ROS-4-E2"><span class="dot warn"></span>아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m)</a></li></ul></li><li><a class="node stage-node" href="#ROS-5" data-id="ROS-5"><span class="dot ok"></span>ROS-5 URDF · 브리지 · EKF 정식 반영 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-5-E1" data-id="ROS-5-E1"><span class="dot ok"></span>wheel_track_m이 구 2륜 값</a></li></ul></li><li><a class="node stage-node" href="#ROS-6" data-id="ROS-6"><span class="dot warn"></span>ROS-6 Nav2 자율주행 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-6-E1" data-id="ROS-6-E1"><span class="dot warn"></span>비스듬한 방향 그대로 대각선 이동</a></li><li><a class="node issue-node" href="#ROS-6-E2" data-id="ROS-6-E2"><span class="dot warn"></span>펌웨어 방향 유지와 Nav2를 같이 쓸지</a></li></ul></li></ul></li><li><a class="node cat-node" href="#POWER" data-id="POWER"><span class="caret">▸</span>POWER <span class="csub2">전원 · 배터리</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#POWER-1" data-id="POWER-1"><span class="dot ok"></span>POWER-1 젯슨 UPS 배터리 감시 <span class=cnt>3</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#POWER-1-E1" data-id="POWER-1-E1"><span class="dot ok"></span>I2C 미연결</a></li><li><a class="node issue-node" href="#POWER-1-E2" data-id="POWER-1-E2"><span class="dot ok"></span>"1시간이면 배터리가 다 된다"</a></li><li><a class="node issue-node" href="#POWER-1-E3" data-id="POWER-1-E3"><span class="dot ok"></span>서비스가 설치돼 있지 않았음</a></li></ul></li><li><a class="node stage-node" href="#POWER-2" data-id="POWER-2"><span class="dot warn"></span>POWER-2 주행 배터리 배선</a></li></ul></li><li><a class="node cat-node" href="#CAMERA" data-id="CAMERA"><span class="caret">▸</span>CAMERA <span class="csub2">Orbbec Astra Pro · 사람 인식 · 3D 장애물</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#CAMERA-1" data-id="CAMERA-1"><span class="dot ok"></span>CAMERA-1 카메라 선택</a></li><li><a class="node stage-node" href="#CAMERA-2" data-id="CAMERA-2"><span class="dot todo"></span>CAMERA-2 젯슨 연결과 드라이버</a></li><li><a class="node stage-node" href="#CAMERA-3" data-id="CAMERA-3"><span class="dot todo"></span>CAMERA-3 장착 위치와 URDF · TF</a></li><li><a class="node stage-node" href="#CAMERA-4" data-id="CAMERA-4"><span class="dot todo"></span>CAMERA-4 사람 인식</a></li><li><a class="node stage-node" href="#CAMERA-5" data-id="CAMERA-5"><span class="dot todo"></span>CAMERA-5 깊이 장애물을 Nav2에 추가</a></li></ul></li>
+    <li><a class="node cat-node" href="#MCU" data-id="MCU"><span class="caret">▸</span>MCU <span class="csub2">STM32 펌웨어 · 모터 구동</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#MCU-1" data-id="MCU-1"><span class="dot ok"></span>MCU-1 메카넘 기구학과 바퀴 속도 제어 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-1-E1" data-id="MCU-1-E1"><span class="dot warn"></span>오른쪽 횡이동에서 heading 보정량이 큼</a></li></ul></li><li><a class="node stage-node" href="#MCU-2" data-id="MCU-2"><span class="dot ok"></span>MCU-2 명령 수신과 telemetry (serial 통신) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-2-E1" data-id="MCU-2-E1"><span class="dot ok"></span>USB 케이블 불량으로 통신 끊김</a></li></ul></li><li><a class="node stage-node" href="#MCU-3" data-id="MCU-3"><span class="dot ok"></span>MCU-3 엔코더 풀업과 방향 점검 <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-3-E1" data-id="MCU-3-E1"><span class="dot ok"></span>떠 있는 입력이 잡음을 받음</a></li><li><a class="node issue-node" href="#MCU-3-E2" data-id="MCU-3-E2"><span class="dot ok"></span>왼쪽 엔코더 두 개 방향 반대</a></li><li><a class="node issue-node" href="#MCU-3-E3" data-id="MCU-3-E3"><span class="dot ok"></span>FR 바퀴 폭주(−350 mm/s)</a></li><li><a class="node issue-node" href="#MCU-3-E4" data-id="MCU-3-E4"><span class="dot ok"></span>바퀴를 옮겨 돌릴 때 "판단 불가" 표시</a></li></ul></li><li><a class="node stage-node" href="#MCU-4" data-id="MCU-4"><span class="dot warn"></span>MCU-4 주행 시험 (십자·사각·원·대각선) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#MCU-4-E1" data-id="MCU-4-E1"><span class="dot warn"></span>대각선에서 FL·RR 미끄러짐</a></li><li><a class="node issue-node" href="#MCU-4-E2" data-id="MCU-4-E2"><span class="dot ok"></span>안전 정지 기준이 너무 느슨했음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#IMU" data-id="IMU"><span class="caret">▸</span>IMU <span class="csub2">BNO085 자세 센서</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#IMU-1" data-id="IMU-1"><span class="dot ok"></span>IMU-1 BNO085 연결과 yaw 보정 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-1-E1" data-id="IMU-1-E1"><span class="dot ok"></span>젯슨에서 IS=0 (IMU 안 잡힘)</a></li><li><a class="node issue-node" href="#IMU-1-E2" data-id="IMU-1-E2"><span class="dot ok"></span>회전 중 yaw가 108° → 0°로 튐</a></li></ul></li><li><a class="node stage-node" href="#IMU-2" data-id="IMU-2"><span class="dot ok"></span>IMU-2 IMU 기준 정밀 회전 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#IMU-2-E1" data-id="IMU-2-E1"><span class="dot ok"></span>회전 후 관성으로 더 돎</a></li><li><a class="node issue-node" href="#IMU-2-E2" data-id="IMU-2-E2"><span class="dot ok"></span>잘못된 판단: "엔코더가 회전을 1.8% 적게 잰다"</a></li></ul></li></ul></li><li><a class="node cat-node" href="#SCAN" data-id="SCAN"><span class="caret">▸</span>SCAN <span class="csub2">C1 LiDAR</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#SCAN-1" data-id="SCAN-1"><span class="dot ok"></span>SCAN-1 LiDAR 연결과 RViz 확인</a></li><li><a class="node stage-node" href="#SCAN-2" data-id="SCAN-2"><span class="dot ok"></span>SCAN-2 장착 방향 측정 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#SCAN-2-E1" data-id="SCAN-2-E1"><span class="dot ok"></span>scipy가 numpy 2.2와 호환되지 않음</a></li></ul></li></ul></li><li><a class="node cat-node" href="#ROS" data-id="ROS"><span class="caret">▸</span>ROS <span class="csub2">ROS 2 Humble · 통신 · SLAM · 탐사</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#ROS-1" data-id="ROS-1"><span class="dot warn"></span>ROS-1 젯슨 ↔ 노트북 통신 (DDS) <span class=cnt>4</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-1-E1" data-id="ROS-1-E1"><span class="dot ok"></span>핫스팟에서 노드끼리 못 찾음</a></li><li><a class="node issue-node" href="#ROS-1-E2" data-id="ROS-1-E2"><span class="dot ok"></span>ssh를 끊으면 노드가 같이 죽음</a></li><li><a class="node issue-node" href="#ROS-1-E3" data-id="ROS-1-E3"><span class="dot ok"></span>pgrep/pkill이 자기 자신을 잡음</a></li><li><a class="node issue-node" href="#ROS-1-E4" data-id="ROS-1-E4"><span class="dot warn"></span>와이파이가 바뀌면 연결 끊김</a></li></ul></li><li><a class="node stage-node" href="#ROS-2" data-id="ROS-2"><span class="dot test"></span>ROS-2 SLAM 지도 만들기 (시험) <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-2-E1" data-id="ROS-2-E1"><span class="dot ok"></span>노트북 SLAM이 스캔을 못 받음</a></li></ul></li><li><a class="node stage-node" href="#ROS-3" data-id="ROS-3"><span class="dot test"></span>ROS-3 반응형 장애물 회피 주행 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-3-E1" data-id="ROS-3-E1"><span class="dot ok"></span>좁은 곳에서 갇힘</a></li><li><a class="node issue-node" href="#ROS-3-E2" data-id="ROS-3-E2"><span class="dot ok"></span>목표 없이 돌아다님</a></li></ul></li><li><a class="node stage-node" href="#ROS-4" data-id="ROS-4"><span class="dot test"></span>ROS-4 Frontier 탐사 (시험) <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-4-E1" data-id="ROS-4-E1"><span class="dot warn"></span>지도에 벽이 두 줄로 생김</a></li><li><a class="node issue-node" href="#ROS-4-E2" data-id="ROS-4-E2"><span class="dot warn"></span>아래쪽 열린 곳에서 반복해서 막힘 (0.27–0.29 m)</a></li></ul></li><li><a class="node stage-node" href="#ROS-5" data-id="ROS-5"><span class="dot ok"></span>ROS-5 URDF · 브리지 · EKF 정식 반영 <span class=cnt>1</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-5-E1" data-id="ROS-5-E1"><span class="dot ok"></span>wheel_track_m이 구 2륜 값</a></li></ul></li><li><a class="node stage-node" href="#ROS-6" data-id="ROS-6"><span class="dot warn"></span>ROS-6 Nav2 자율주행 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#ROS-6-E1" data-id="ROS-6-E1"><span class="dot warn"></span>비스듬한 방향 그대로 대각선 이동</a></li><li><a class="node issue-node" href="#ROS-6-E2" data-id="ROS-6-E2"><span class="dot warn"></span>펌웨어 방향 유지와 Nav2를 같이 쓸지</a></li></ul></li></ul></li><li><a class="node cat-node" href="#POWER" data-id="POWER"><span class="caret">▸</span>POWER <span class="csub2">전원 · 배터리</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#POWER-1" data-id="POWER-1"><span class="dot ok"></span>POWER-1 젯슨 UPS 배터리 감시 <span class=cnt>3</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#POWER-1-E1" data-id="POWER-1-E1"><span class="dot ok"></span>I2C 미연결</a></li><li><a class="node issue-node" href="#POWER-1-E2" data-id="POWER-1-E2"><span class="dot ok"></span>"1시간이면 배터리가 다 된다"</a></li><li><a class="node issue-node" href="#POWER-1-E3" data-id="POWER-1-E3"><span class="dot ok"></span>서비스가 설치돼 있지 않았음</a></li></ul></li><li><a class="node stage-node" href="#POWER-2" data-id="POWER-2"><span class="dot warn"></span>POWER-2 주행 배터리 배선</a></li></ul></li><li><a class="node cat-node" href="#CAMERA" data-id="CAMERA"><span class="caret">▸</span>CAMERA <span class="csub2">Orbbec Astra Pro · 사람 인식 · 3D 장애물</span></a><ul class="lvl2" hidden><li><a class="node stage-node" href="#CAMERA-1" data-id="CAMERA-1"><span class="dot ok"></span>CAMERA-1 카메라 선택</a></li><li><a class="node stage-node" href="#CAMERA-2" data-id="CAMERA-2"><span class="dot warn"></span>CAMERA-2 젯슨 연결과 드라이버 <span class=cnt>2</span></a><ul class="lvl3" hidden><li><a class="node issue-node" href="#CAMERA-2-E1" data-id="CAMERA-2-E1"><span class="dot ok"></span>백그라운드 실행한 launch가 SIGINT를 무시</a></li><li><a class="node issue-node" href="#CAMERA-2-E2" data-id="CAMERA-2-E2"><span class="dot warn"></span>노드를 꺼도 LiDAR 모터가 계속 돎</a></li></ul></li><li><a class="node stage-node" href="#CAMERA-3" data-id="CAMERA-3"><span class="dot todo"></span>CAMERA-3 장착 위치와 URDF · TF</a></li><li><a class="node stage-node" href="#CAMERA-4" data-id="CAMERA-4"><span class="dot todo"></span>CAMERA-4 사람 인식</a></li><li><a class="node stage-node" href="#CAMERA-5" data-id="CAMERA-5"><span class="dot todo"></span>CAMERA-5 깊이 장애물을 Nav2에 추가</a></li></ul></li>
   </ul>
 </aside>
 <main>
@@ -4968,7 +4968,7 @@ if __name__ == "__main__":
 <h4>실행</h4>
 <p>젯슨: <code>ros2 launch robot_description slam.launch.py</code> → <code>ros2 launch nav2_bringup navigation_launch.py params_file:=…/nav2_params.yaml</code>. 노트북: RViz에서 2D Goal Pose.</p></div>
   <details>
-    <summary>전체 코드 보기 — <code>nav2_params.yaml</code> (270줄)</summary>
+    <summary>전체 코드 보기 — <code>nav2_params.yaml</code> (287줄)</summary>
     <div class="codetools"><button class="copy" data-target="ROS-6-code1">복사</button></div>
     <pre><code id="ROS-6-code1" class="language-yaml"># Nav2 설정: 메카넘 4륜 (2026-12-14 첫 설정, 실기 조정 전)
 # 실행 (Jetson, slam.launch.py가 켜진 상태에서):
@@ -5013,18 +5013,28 @@ controller_server:
       yaw_goal_tolerance: 0.15
 
     FollowPath:
-      plugin: "nav2_mppi_controller::MPPIController"
+      # 2026-12-14: 방향 차이가 크면 먼저 제자리 회전 -&gt; 방향이 맞으면 MPPI로 주행.
+      # (DiffDrive MPPI만 쓰면 제자리 회전 대신 큰 곡선 + 후진으로 방향을 맞췄다)
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "nav2_mppi_controller::MPPIController"
+      angular_dist_threshold: 0.785      # 45° 넘게 어긋나면 제자리 회전
+      forward_sampling_distance: 0.5
+      rotate_to_heading_angular_vel: 0.5
+      max_angular_accel: 1.0
+      simulate_ahead_time: 1.0
+      # 2026-12-14: Omni(옆 이동 사용)에서 vy 0.15였을 때 명령의 70 %가 옆 성분(몸과 50° 어긋나 미끄러지듯 이동).
+      # -&gt; 옆 이동은 작은 보정용(vy 0.05)으로만 허용하고, 주행 방향은 PathAngleCritic으로 강하게 맞춘다.
       motion_model: "Omni"
       time_steps: 56
       model_dt: 0.05
       batch_size: 1000
       iteration_count: 1
       vx_std: 0.2
-      vy_std: 0.2
+      vy_std: 0.05                   # 2026-12-14: 0.2 -&gt; 0.05 (옆 이동 샘플을 좁게)
       wz_std: 0.4
       vx_max: 0.15
       vx_min: -0.10
-      vy_max: 0.15
+      vy_max: 0.05                   # 2026-12-14: 0.15 -&gt; 0.05 (옆 이동은 보정용)
       wz_max: 0.5
       temperature: 0.3
       gamma: 0.015
@@ -5036,8 +5046,15 @@ controller_server:
       TrajectoryVisualizer:
         trajectory_step: 5
         time_step: 3
+      # 2026-12-14: 진행 방향을 보고 가게 TwirlingCritic(이동 중 회전 억제)을 뺐다.
+      # 넣으면 몸을 돌리지 않고 비스듬한 채로 대각선 이동을 고른다.
       critics: ["ConstraintCritic", "ObstaclesCritic", "GoalCritic", "GoalAngleCritic",
-                "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "TwirlingCritic"]
+                "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"]
+      PreferForwardCritic:           # 2026-12-14: 후진에 비용 (뒤로 크게 빼는 동작 줄이기)
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 0.5
       ConstraintCritic:
         enabled: true
         cost_power: 1
@@ -5051,7 +5068,7 @@ controller_server:
         enabled: true
         cost_power: 1
         cost_weight: 3.0
-        threshold_to_consider: 0.5
+        threshold_to_consider: 0.12  # 2026-12-14: 0.5 -&gt; 0.12, 목표 방향은 거의 도착한 뒤에 맞춤
       ObstaclesCritic:
         enabled: true
         cost_power: 1
@@ -5081,11 +5098,11 @@ controller_server:
       PathAngleCritic:
         enabled: true
         cost_power: 1
-        cost_weight: 2.0
+        cost_weight: 10.0            # 2026-12-14: 2.0 -&gt; 5.0 -&gt; 10.0, 로봇 앞이 경로 방향을 향하게
         offset_from_furthest: 4
         threshold_to_consider: 0.5
         max_angle_to_furthest: 1.0
-        forward_preference: false    # 메카넘: 뒤·옆으로도 간다
+        forward_preference: true     # 2026-12-14: false -&gt; true (옆 이동은 장애물·미세 조정에만)
       TwirlingCritic:
         enabled: true
         twirling_cost_power: 1
@@ -5232,8 +5249,8 @@ velocity_smoother:
     smoothing_frequency: 20.0
     scale_velocities: false
     feedback: "OPEN_LOOP"
-    max_velocity: [0.15, 0.15, 0.5]
-    min_velocity: [-0.10, -0.15, -0.5]
+    max_velocity: [0.15, 0.05, 0.5]     # 옆(y) 0.05: 보정용 (2026-12-14)
+    min_velocity: [-0.10, -0.05, -0.5]
     max_accel: [0.3, 0.3, 1.0]
     max_decel: [-0.5, -0.5, -1.5]
     odom_topic: "odometry/filtered"
@@ -5738,16 +5755,55 @@ if __name__ == '__main__':
 </section>
 <section class="panel" id="p-CAMERA-2" data-id="CAMERA-2" hidden>
   <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-2</div>
-  <h2>CAMERA-2 · 젯슨 연결과 드라이버 <span class="badge todo">예정</span></h2>
-  <div class="date">기록 2026-12-14</div>
+  <h2>CAMERA-2 · 젯슨 연결과 드라이버 <span class="badge warn">진행 중</span></h2>
+  <div class="date">기록 2026-12-15</div>
   <h3>진행 요약</h3>
   
-<p>할 일: 젯슨 USB에 연결해 장치 인식(<code>lsusb</code>) 확인 → udev 권한 → Orbbec ROS 2 드라이버 빌드 → 깊이·RGB 토픽 확인.
-RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량도 INA219로 측정한다.</p>
-<p>통과 기준: 깊이·RGB 토픽이 젯슨에서 안정된 주기로 나오고, 노트북 RViz에서 보인다. 추가 전력 기록.</p>
-  
+<p>젯슨에 <code>orbbec/ros2_astra_camera</code>(<code>~/astra_ws</code>) 설치·빌드 완료(Release, 약 2분 34초). 패키지 <code>libuvc-dev</code>, <code>ros-humble-image-publisher</code>, <code>ros-humble-camera-info-manager</code>, udev 규칙 <code>56-orbbec-usb.rules</code>.</p>
+<p>토픽 주기(젯슨, SLAM + Nav2 동시 실행, 10초 측정):</p>
+<table>
+<tr><th>토픽</th><th>젯슨</th><th>노트북</th></tr>
+<tr><td>컬러</td><td>25.7 Hz</td><td>30.1 Hz</td></tr>
+<tr><td>깊이</td><td>25.1 Hz (최대 간격 419 ms)</td><td>29.7 Hz</td></tr>
+<tr><td>IR</td><td>29.3 Hz</td><td>29.7 Hz</td></tr>
+<tr><td>점군</td><td>15.2 Hz</td><td>29.7 Hz</td></tr>
+</table>
+<p>SSD 온도(로봇 정지, 각 약 15분):</p>
+<table>
+<tr><th>조건</th><th>SSD 쓰기</th><th>SSD 온도</th><th>CPU</th></tr>
+<tr><td>SLAM + Nav2</td><td>평균 12 KB/s</td><td>39–41 °C</td><td>16 %</td></tr>
+<tr><td>+ 카메라</td><td>평균 11 KB/s</td><td>41–44 °C (한 번 60 °C, 원인 미확인)</td><td>29 %</td></tr>
+<tr><td>+ 센서 전체 rosbag 기록</td><td>평균 64 MB/s</td><td>403초 만에 75 °C (안전 기준)</td><td>86 %</td></tr>
+</table>
+<ul>
+<li>주행(SLAM·Nav2·카메라)만으로는 SSD 온도 문제 없음. 영상·점군 원본을 계속 기록하는 것은 방열 없이 불가.</li>
+<li>드라이버(<code>astra_camera_node</code>)가 코어 1개의 약 53%를 씀. 점군 1장 4.92 MB, 깊이 영상 1장 0.61 MB(약 8배).</li>
+</ul>
+<p>남은 것: 점군 끄고(<code>enable_point_cloud:=false</code>) CPU·MPPI 주기 누락 측정, 노트북 RViz 확인(압축 영상), 충전기 뺀 상태의 추가 전력.</p>
+<p>통과 기준: 깊이·RGB 토픽이 젯슨에서 안정된 주기로 나오고, 카메라를 켜도 MPPI 주기 누락이 늘지 않는다. 추가 전력 기록.</p>
+  <h3>세부·오류</h3><ul class="issuelist"><li><span class="badge ok">해결</span> <a href="#CAMERA-2-E1">백그라운드 실행한 launch가 SIGINT를 무시</a></li><li><span class="badge warn">미해결</span> <a href="#CAMERA-2-E2">노드를 꺼도 LiDAR 모터가 계속 돎</a></li></ul>
   <h3>코드</h3>
   <p class="sub">이 단계에는 올린 코드가 없다.</p>
+</section>
+<section class="panel" id="p-CAMERA-2-E1" data-id="CAMERA-2-E1" hidden>
+  <div class="crumb">CAMERA-2 › 세부·오류</div>
+  <h2>백그라운드 실행한 launch가 SIGINT를 무시 <span class="badge ok">해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd>Ctrl+C와 같은 SIGINT를 보내도 카메라·SLAM·Nav2 launch가 꺼지지 않음.</dd>
+    <dt>원인</dt><dd>셸에서 <code>&amp;</code>로 띄운 프로세스는 SIGINT가 무시되도록 설정되고 하위 노드에 이어짐.</dd>
+    <dt>조치</dt><dd>SIGTERM으로 launch → 남은 노드 순서로 종료. 카메라 노드는 끈 뒤 남았는지 확인.</dd>
+  </dl>
+  <p><a href="#CAMERA-2">← CAMERA-2 단계로</a></p>
+</section>
+<section class="panel" id="p-CAMERA-2-E2" data-id="CAMERA-2-E2" hidden>
+  <div class="crumb">CAMERA-2 › 세부·오류</div>
+  <h2>노드를 꺼도 LiDAR 모터가 계속 돎 <span class="badge warn">미해결</span></h2>
+  <dl class="issue">
+    <dt>증상</dt><dd><code>sllidar_node</code> 종료, <code>/stop_motor</code> 호출(응답 정상) 후에도 C1이 계속 회전.</dd>
+    <dt>원인</dt><dd>미확인. C1이 소프트웨어 모터 정지를 지원하는지 확인 안 함.</dd>
+    <dt>조치</dt><dd>USB를 뽑아 정지. 운용 방법 결정 필요.</dd>
+  </dl>
+  <p><a href="#CAMERA-2">← CAMERA-2 단계로</a></p>
 </section>
 <section class="panel" id="p-CAMERA-3" data-id="CAMERA-3" hidden>
   <div class="crumb"><a href="#CAMERA">CAMERA</a> › CAMERA-3</div>
@@ -5768,6 +5824,13 @@ RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량�
   <h3>진행 요약</h3>
   
 <p>할 일: RGB 영상에서 사람 검출(젯슨 GPU 사용 모델) → 깊이로 사람까지 거리·방향 계산 → ROS 토픽으로 발행.</p>
+<ul>
+<li>검출은 처음부터 GPU(TensorRT). CPU 검출은 동작 확인용으로만 쓴다(CPU를 차지하면 SLAM·제어가 같이 느려짐).</li>
+<li>거리는 점군이 아니라 검출 박스 안 깊이 값의 중앙값으로 구한다.</li>
+<li>추론이 느리면 프레임을 쌓지 않고 버린다(큐 1 + 처리 중 표시).</li>
+<li>CPU·GPU 백엔드가 같은 토픽·메시지(<code>vision_msgs/Detection2DArray</code>)를 내게 해서 뒤 단계가 바뀌지 않게 한다.</li>
+<li>사람 앞 정지는 LiDAR 정지·명령 타임아웃·비상 정지 위에 얹는 보조 층으로 둔다.</li>
+</ul>
 <p>통과 기준: 1–4 m 안의 사람을 검출하고 거리 오차를 실측과 비교해 기록. 젯슨 처리 속도(FPS)와 전력 기록.</p>
   
   <h3>코드</h3>
@@ -5780,7 +5843,15 @@ RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량�
   <h3>진행 요약</h3>
   
 <p>할 일: LiDAR 평면(바닥 + 184 mm)보다 낮거나 높은 장애물을 깊이로 잡아 Nav2 costmap에 넣는다.</p>
-<p>통과 기준: LiDAR에 안 보이는 낮은 물체 앞에서 Nav2가 멈추거나 돌아간다.</p>
+<ul>
+<li>드라이버의 전체 해상도 점군(30만 점)은 끄고, 깊이 영상에서 줄인 점군을 따로 만든다(예: 1/4 → 160×120). 바닥 근처 점은 버린다.</li>
+<li>주기는 5–10 Hz로 낮춘다(0.2 m/s에서 10 Hz면 한 번에 2 cm).</li>
+<li>먼저 <code>depthimage_to_laserscan</code>(한 높이 띠)으로 가볍게 시작하고, 낮은 장애물이 필요하면 줄인 점군 + voxel layer로 바꾼다. Nav2가 받는 토픽 이름을 먼저 정해 두어 바꿔도 Nav2 설정만 바뀌게 한다.</li>
+<li>판정: 줄이는 순서(주기 → 해상도)를 다 써도 MPPI 주기 누락이 늘면 카메라 장애물 입력을 뺀다.</li>
+<li>시험에 LiDAR가 못 보는 낮은 물체와 카메라가 못 보는 유리·검은 물체를 둘 다 넣는다.</li>
+</ul>
+<p>통과 기준: LiDAR에 안 보이는 낮은 물체 앞에서 Nav2가 멈추거나 돌아간다. 카메라 입력을 켜도 MPPI 주기 누락이 늘지 않는다.</p>
+<p>3D 지도(RTAB-Map 등)는 그 뒤 단계: 지도 만들 때만 쓰고 주행은 저장 지도로 하는 방식을 측정 후 결정.</p>
   
   <h3>코드</h3>
   <p class="sub">이 단계에는 올린 코드가 없다.</p>
@@ -5788,8 +5859,8 @@ RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량�
 <section class="panel" id="p-CAMERA" data-id="CAMERA" hidden>
   <div class="crumb">단계 › CAMERA</div>
   <h2>CAMERA <span class="sub">— Orbbec Astra Pro · 사람 인식 · 3D 장애물</span></h2>
-  <p>Orbbec Astra Pro(깊이 + RGB) 도착(2026-12-14). 정규 과정: 연결 → ROS 토픽 → 장착·TF → 사람 인식 → 깊이 장애물.</p>
-  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#CAMERA-1">CAMERA-1</a></td><td>카메라 선택</td><td><span class="badge ok">완료</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-2">CAMERA-2</a></td><td>젯슨 연결과 드라이버</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-3">CAMERA-3</a></td><td>장착 위치와 URDF · TF</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-4">CAMERA-4</a></td><td>사람 인식</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-5">CAMERA-5</a></td><td>깊이 장애물을 Nav2에 추가</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr></table>
+  <p>Orbbec Astra Pro(깊이 + RGB) 도착(2026-12-14). 정규 과정: 연결 → ROS 토픽 → 장착·TF → 사람 인식 → 깊이 장애물. 원칙(2026-12-16): 카메라 기능은 MPPI 제어 주기(20 Hz)를 지키는 범위에서만 넣는다. 전체 해상도 점군은 만들지 않는다.</p>
+  <table><tr><th>ID</th><th>단계</th><th>상태</th><th>기록</th></tr><tr><td><a href="#CAMERA-1">CAMERA-1</a></td><td>카메라 선택</td><td><span class="badge ok">완료</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-2">CAMERA-2</a></td><td>젯슨 연결과 드라이버</td><td><span class="badge warn">진행 중</span></td><td>2026-12-15</td></tr><tr><td><a href="#CAMERA-3">CAMERA-3</a></td><td>장착 위치와 URDF · TF</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-4">CAMERA-4</a></td><td>사람 인식</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr><tr><td><a href="#CAMERA-5">CAMERA-5</a></td><td>깊이 장애물을 Nav2에 추가</td><td><span class="badge todo">예정</span></td><td>2026-12-14</td></tr></table>
 </section>
 </main>
 </div>

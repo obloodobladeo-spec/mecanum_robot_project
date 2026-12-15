@@ -93,7 +93,7 @@
   <a href="stages.html">단계 페이지 →</a>
   <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
   <a href="#c1"><span class="dot2 ok"></span>1. 하드웨어와 펌웨어 기초</a><a href="#c2"><span class="dot2 ok"></span>2. 자세 센서 (IMU)</a><a href="#c3"><span class="dot2 ok"></span>3. LiDAR</a><a href="#c4"><span class="dot2 ok"></span>4. 주행 실측과 보정</a><a href="#c5"><span class="dot2 warn"></span>5. 젯슨 운영 (통신·전원)</a><a href="#c6"><span class="dot2 ok"></span>6. ROS 정식 구성 (URDF · 브리지 · EKF)</a><a href="#c7"><span class="dot2 warn"></span>7. SLAM 지도</a><a href="#c8"><span class="dot2 now"></span>8. Nav2 자율주행</a><a href="#c9"><span class="dot2 warn"></span>9. 카메라 (Orbbec Astra Pro)</a><a href="#c10"><span class="dot2 warn"></span>10. 통합: 탐사와 임무</a>
-  <div class="progress">전체 할 일 27 / 42<div class="bar"><div style="width:64%"></div></div></div>
+  <div class="progress">전체 할 일 28 / 44<div class="bar"><div style="width:64%"></div></div></div>
 </nav>
 <main>
 <header class="hero">
@@ -169,10 +169,10 @@
 </section>
 <section class="phase warn" id="c9">
   <div class="phead"><span class="num">9</span><h2>카메라 (Orbbec Astra Pro)</h2><span class="pst warn">진행 중</span>
-  <span class="cnt2">1 / 5</span></div>
+  <span class="cnt2">2 / 7</span></div>
   <p><b>목표</b> 사람을 알아보고, LiDAR가 못 보는 높이의 장애물을 피한다.</p>
-  <ul class="tasks"><li class="done"><span class="box">✓</span>카메라 선택 · 도착 <a class="sid" href="stages.html#CAMERA-1">CAMERA-1</a></li><li class=""><span class="box"></span>젯슨 연결, 드라이버, 깊이·RGB 토픽, 전력 측정 <a class="sid" href="stages.html#CAMERA-2">CAMERA-2</a></li><li class=""><span class="box"></span>장착 위치 실측, URDF camera_link, 점군-스캔 정합 <a class="sid" href="stages.html#CAMERA-3">CAMERA-3</a></li><li class=""><span class="box"></span>사람 인식 + 깊이로 거리·방향 <a class="sid" href="stages.html#CAMERA-4">CAMERA-4</a></li><li class=""><span class="box"></span>깊이 장애물을 Nav2 costmap에 추가 <a class="sid" href="stages.html#CAMERA-5">CAMERA-5</a></li></ul>
-  <p class="gate2"><b>통과 기준</b> 사람까지 거리를 실측과 비교해 기록하고, 낮은 장애물 앞에서 Nav2가 멈춘다.</p>
+  <ul class="tasks"><li class="done"><span class="box">✓</span>카메라 선택 · 도착 <a class="sid" href="stages.html#CAMERA-1">CAMERA-1</a></li><li class="done"><span class="box">✓</span>젯슨 드라이버 설치·빌드, 토픽 주기, SSD 온도 측정 <a class="sid" href="stages.html#CAMERA-2">CAMERA-2</a></li><li class=""><span class="box"></span>드라이버 점군 끄고 CPU·MPPI 주기 누락 측정, 추가 전력 <a class="sid" href="stages.html#CAMERA-2">CAMERA-2</a></li><li class=""><span class="box"></span>장착 위치 실측, URDF camera_link, 점군-스캔 정합 <a class="sid" href="stages.html#CAMERA-3">CAMERA-3</a></li><li class=""><span class="box"></span>사람 인식(GPU) + 박스 안 깊이로 거리·방향 <a class="sid" href="stages.html#CAMERA-4">CAMERA-4</a></li><li class=""><span class="box"></span>깊이 장애물을 Nav2 costmap에 추가 (가상 스캔 → 줄인 점군, 5–10 Hz) <a class="sid" href="stages.html#CAMERA-5">CAMERA-5</a></li><li class=""><span class="box"></span>3D 지도 (지도 만들 때만, 측정 후 결정)</li></ul>
+  <p class="gate2"><b>통과 기준</b> 사람까지 거리를 실측과 비교해 기록하고, 낮은 장애물 앞에서 Nav2가 멈춘다. 카메라를 켜도 MPPI 주기 누락이 늘지 않는다.</p>
   <p class="sub">관련 단계: <a href="stages.html#CAMERA-1">CAMERA-1</a> · <a href="stages.html#CAMERA-2">CAMERA-2</a> · <a href="stages.html#CAMERA-3">CAMERA-3</a> · <a href="stages.html#CAMERA-4">CAMERA-4</a> · <a href="stages.html#CAMERA-5">CAMERA-5</a></p>
 </section>
 <section class="phase warn" id="c10">

@@ -642,7 +642,8 @@ LiDAR를 뒤로 달았기 때문에 <code>laser_joint</code>의 yaw가 π다. SL
     # ------------------------------------------------------------------ CAMERA
     {
         'id': 'CAMERA', 'title': 'CAMERA', 'sub': 'Orbbec Astra Pro · 사람 인식 · 3D 장애물',
-        'desc': 'Orbbec Astra Pro(깊이 + RGB) 도착(2026-12-14). 정규 과정: 연결 → ROS 토픽 → 장착·TF → 사람 인식 → 깊이 장애물.',
+        'desc': 'Orbbec Astra Pro(깊이 + RGB) 도착(2026-12-14). 정규 과정: 연결 → ROS 토픽 → 장착·TF → 사람 인식 → 깊이 장애물. '
+                '원칙(2026-12-16): 카메라 기능은 MPPI 제어 주기(20 Hz)를 지키는 범위에서만 넣는다. 전체 해상도 점군은 만들지 않는다.',
         'stages': [
             {
                 'id': 'CAMERA-1', 'title': '카메라 선택', 'status': 'ok', 'date': '2026-12-14',
@@ -657,12 +658,40 @@ LiDAR를 뒤로 달았기 때문에 <code>laser_joint</code>의 yaw가 π다. SL
                 'code': [],
             },
             {
-                'id': 'CAMERA-2', 'title': '젯슨 연결과 드라이버', 'status': 'todo', 'date': '2026-12-14',
+                'id': 'CAMERA-2', 'title': '젯슨 연결과 드라이버', 'status': 'wip', 'date': '2026-12-15',
                 'summary': '''
-<p>할 일: 젯슨 USB에 연결해 장치 인식(<code>lsusb</code>) 확인 → udev 권한 → Orbbec ROS 2 드라이버 빌드 → 깊이·RGB 토픽 확인.
-RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량도 INA219로 측정한다.</p>
-<p>통과 기준: 깊이·RGB 토픽이 젯슨에서 안정된 주기로 나오고, 노트북 RViz에서 보인다. 추가 전력 기록.</p>''',
-                'issues': [],
+<p>젯슨에 <code>orbbec/ros2_astra_camera</code>(<code>~/astra_ws</code>) 설치·빌드 완료(Release, 약 2분 34초). 패키지 <code>libuvc-dev</code>, <code>ros-humble-image-publisher</code>, <code>ros-humble-camera-info-manager</code>, udev 규칙 <code>56-orbbec-usb.rules</code>.</p>
+<p>토픽 주기(젯슨, SLAM + Nav2 동시 실행, 10초 측정):</p>
+<table>
+<tr><th>토픽</th><th>젯슨</th><th>노트북</th></tr>
+<tr><td>컬러</td><td>25.7 Hz</td><td>30.1 Hz</td></tr>
+<tr><td>깊이</td><td>25.1 Hz (최대 간격 419 ms)</td><td>29.7 Hz</td></tr>
+<tr><td>IR</td><td>29.3 Hz</td><td>29.7 Hz</td></tr>
+<tr><td>점군</td><td>15.2 Hz</td><td>29.7 Hz</td></tr>
+</table>
+<p>SSD 온도(로봇 정지, 각 약 15분):</p>
+<table>
+<tr><th>조건</th><th>SSD 쓰기</th><th>SSD 온도</th><th>CPU</th></tr>
+<tr><td>SLAM + Nav2</td><td>평균 12 KB/s</td><td>39–41 °C</td><td>16 %</td></tr>
+<tr><td>+ 카메라</td><td>평균 11 KB/s</td><td>41–44 °C (한 번 60 °C, 원인 미확인)</td><td>29 %</td></tr>
+<tr><td>+ 센서 전체 rosbag 기록</td><td>평균 64 MB/s</td><td>403초 만에 75 °C (안전 기준)</td><td>86 %</td></tr>
+</table>
+<ul>
+<li>주행(SLAM·Nav2·카메라)만으로는 SSD 온도 문제 없음. 영상·점군 원본을 계속 기록하는 것은 방열 없이 불가.</li>
+<li>드라이버(<code>astra_camera_node</code>)가 코어 1개의 약 53%를 씀. 점군 1장 4.92 MB, 깊이 영상 1장 0.61 MB(약 8배).</li>
+</ul>
+<p>남은 것: 점군 끄고(<code>enable_point_cloud:=false</code>) CPU·MPPI 주기 누락 측정, 노트북 RViz 확인(압축 영상), 충전기 뺀 상태의 추가 전력.</p>
+<p>통과 기준: 깊이·RGB 토픽이 젯슨에서 안정된 주기로 나오고, 카메라를 켜도 MPPI 주기 누락이 늘지 않는다. 추가 전력 기록.</p>''',
+                'issues': [
+                    {'title': '백그라운드 실행한 launch가 SIGINT를 무시', 'status': 'fixed',
+                     'symptom': 'Ctrl+C와 같은 SIGINT를 보내도 카메라·SLAM·Nav2 launch가 꺼지지 않음.',
+                     'cause': '셸에서 <code>&amp;</code>로 띄운 프로세스는 SIGINT가 무시되도록 설정되고 하위 노드에 이어짐.',
+                     'fix': 'SIGTERM으로 launch → 남은 노드 순서로 종료. 카메라 노드는 끈 뒤 남았는지 확인.'},
+                    {'title': '노드를 꺼도 LiDAR 모터가 계속 돎', 'status': 'open',
+                     'symptom': '<code>sllidar_node</code> 종료, <code>/stop_motor</code> 호출(응답 정상) 후에도 C1이 계속 회전.',
+                     'cause': '미확인. C1이 소프트웨어 모터 정지를 지원하는지 확인 안 함.',
+                     'fix': 'USB를 뽑아 정지. 운용 방법 결정 필요.'},
+                ],
                 'code': [],
             },
             {
@@ -677,6 +706,13 @@ RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량�
                 'id': 'CAMERA-4', 'title': '사람 인식', 'status': 'todo', 'date': '2026-12-14',
                 'summary': '''
 <p>할 일: RGB 영상에서 사람 검출(젯슨 GPU 사용 모델) → 깊이로 사람까지 거리·방향 계산 → ROS 토픽으로 발행.</p>
+<ul>
+<li>검출은 처음부터 GPU(TensorRT). CPU 검출은 동작 확인용으로만 쓴다(CPU를 차지하면 SLAM·제어가 같이 느려짐).</li>
+<li>거리는 점군이 아니라 검출 박스 안 깊이 값의 중앙값으로 구한다.</li>
+<li>추론이 느리면 프레임을 쌓지 않고 버린다(큐 1 + 처리 중 표시).</li>
+<li>CPU·GPU 백엔드가 같은 토픽·메시지(<code>vision_msgs/Detection2DArray</code>)를 내게 해서 뒤 단계가 바뀌지 않게 한다.</li>
+<li>사람 앞 정지는 LiDAR 정지·명령 타임아웃·비상 정지 위에 얹는 보조 층으로 둔다.</li>
+</ul>
 <p>통과 기준: 1–4 m 안의 사람을 검출하고 거리 오차를 실측과 비교해 기록. 젯슨 처리 속도(FPS)와 전력 기록.</p>''',
                 'issues': [],
                 'code': [],
@@ -685,7 +721,15 @@ RGB는 UVC라 깊이 드라이버와 따로 잡힐 수 있다. 전력 증가량�
                 'id': 'CAMERA-5', 'title': '깊이 장애물을 Nav2에 추가', 'status': 'todo', 'date': '2026-12-14',
                 'summary': '''
 <p>할 일: LiDAR 평면(바닥 + 184 mm)보다 낮거나 높은 장애물을 깊이로 잡아 Nav2 costmap에 넣는다.</p>
-<p>통과 기준: LiDAR에 안 보이는 낮은 물체 앞에서 Nav2가 멈추거나 돌아간다.</p>''',
+<ul>
+<li>드라이버의 전체 해상도 점군(30만 점)은 끄고, 깊이 영상에서 줄인 점군을 따로 만든다(예: 1/4 → 160×120). 바닥 근처 점은 버린다.</li>
+<li>주기는 5–10 Hz로 낮춘다(0.2 m/s에서 10 Hz면 한 번에 2 cm).</li>
+<li>먼저 <code>depthimage_to_laserscan</code>(한 높이 띠)으로 가볍게 시작하고, 낮은 장애물이 필요하면 줄인 점군 + voxel layer로 바꾼다. Nav2가 받는 토픽 이름을 먼저 정해 두어 바꿔도 Nav2 설정만 바뀌게 한다.</li>
+<li>판정: 줄이는 순서(주기 → 해상도)를 다 써도 MPPI 주기 누락이 늘면 카메라 장애물 입력을 뺀다.</li>
+<li>시험에 LiDAR가 못 보는 낮은 물체와 카메라가 못 보는 유리·검은 물체를 둘 다 넣는다.</li>
+</ul>
+<p>통과 기준: LiDAR에 안 보이는 낮은 물체 앞에서 Nav2가 멈추거나 돌아간다. 카메라 입력을 켜도 MPPI 주기 누락이 늘지 않는다.</p>
+<p>3D 지도(RTAB-Map 등)는 그 뒤 단계: 지도 만들 때만 쓰고 주행은 저장 지도로 하는 방식을 측정 후 결정.</p>''',
                 'issues': [],
                 'code': [],
             },
@@ -757,11 +801,13 @@ CURRICULUM = [
     {'title': '카메라 (Orbbec Astra Pro)', 'stages': ['CAMERA-1', 'CAMERA-2', 'CAMERA-3', 'CAMERA-4', 'CAMERA-5'],
      'goal': '사람을 알아보고, LiDAR가 못 보는 높이의 장애물을 피한다.',
      'tasks': [(True, '카메라 선택 · 도착', 'CAMERA-1'),
-               (False, '젯슨 연결, 드라이버, 깊이·RGB 토픽, 전력 측정', 'CAMERA-2'),
+               (True, '젯슨 드라이버 설치·빌드, 토픽 주기, SSD 온도 측정', 'CAMERA-2'),
+               (False, '드라이버 점군 끄고 CPU·MPPI 주기 누락 측정, 추가 전력', 'CAMERA-2'),
                (False, '장착 위치 실측, URDF camera_link, 점군-스캔 정합', 'CAMERA-3'),
-               (False, '사람 인식 + 깊이로 거리·방향', 'CAMERA-4'),
-               (False, '깊이 장애물을 Nav2 costmap에 추가', 'CAMERA-5')],
-     'gate': '사람까지 거리를 실측과 비교해 기록하고, 낮은 장애물 앞에서 Nav2가 멈춘다.'},
+               (False, '사람 인식(GPU) + 박스 안 깊이로 거리·방향', 'CAMERA-4'),
+               (False, '깊이 장애물을 Nav2 costmap에 추가 (가상 스캔 → 줄인 점군, 5–10 Hz)', 'CAMERA-5'),
+               (False, '3D 지도 (지도 만들 때만, 측정 후 결정)', None)],
+     'gate': '사람까지 거리를 실측과 비교해 기록하고, 낮은 장애물 앞에서 Nav2가 멈춘다. 카메라를 켜도 MPPI 주기 누락이 늘지 않는다.'},
     {'title': '통합: 탐사와 임무', 'stages': ['ROS-3', 'ROS-4'],
      'goal': '노트북 없이 스스로 지도를 만들고, 사람을 찾아가거나 따라간다.',
      'tasks': [(True, '반응형 회피 주행 시험', 'ROS-3'),
